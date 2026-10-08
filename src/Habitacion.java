@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Habitacion
+public abstract class Habitacion
 {
 
     // Relaciones
@@ -11,17 +11,14 @@ public class Habitacion
     // Atributos
     private int idHabitacion;
     private int numeroHabitacion;
-    private CategoriaHabitacion categoria;
     private int capacidad;
     private double precioPorNoche;
 
     public Habitacion(int idHabitacion, int numeroHabitacion,
-                      CategoriaHabitacion categoria,
                       int capacidad, double precioPorNoche) {
 
         this.idHabitacion = idHabitacion;
         this.numeroHabitacion = numeroHabitacion;
-        this.categoria = categoria;
         this.capacidad = capacidad;
         this.precioPorNoche = precioPorNoche;
     }
@@ -66,14 +63,6 @@ public class Habitacion
         this.numeroHabitacion = numeroHabitacion;
     }
 
-    public CategoriaHabitacion getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(CategoriaHabitacion categoria) {
-        this.categoria = categoria;
-    }
-
     public int getCapacidad() {
         return capacidad;
     }
@@ -95,7 +84,6 @@ public class Habitacion
         return "Habitacion{" +
                 "idHabitacion=" + idHabitacion +
                 ", numeroHabitacion=" + numeroHabitacion +
-                ", categoria=" + categoria +
                 ", capacidad=" + capacidad +
                 ", precioPorNoche=" + precioPorNoche +
                 '}';
