@@ -1,4 +1,4 @@
-package SourcePackages;
+package dbsuite;
 
 public class DobleTerraza extends Habitacion
 {
@@ -35,7 +35,7 @@ public class DobleTerraza extends Habitacion
     @Override
     public String toString()
     {
-        return "SourcePackages.DobleTerraza{" +
+        return "DobleTerraza{" +
                 "balcon=" + balcon +
                 ", terraza=" + terraza +
                 "} " + super.toString();

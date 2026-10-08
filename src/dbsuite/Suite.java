@@ -1,33 +1,33 @@
-package SourcePackages;
+package dbsuite;
 
 public class Suite extends Habitacion
 {
-    private Boolean kingBed;
-    private Boolean twinBed;
+    private boolean kingBed;
+    private boolean twinBed;
 
-    public Suite(Boolean kingBed, Boolean twinBed, int idHabitacion, int numeroHabitacion,
+    public Suite(boolean kingBed, boolean twinBed, int idHabitacion, int numeroHabitacion,
                  int capacidad, double precioPorNoche){
         super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
         this.kingBed = kingBed;
         this.twinBed = twinBed;
     }
 
-    public Boolean getKingBed()
+    public boolean isKingBed()
     {
         return kingBed;
     }
 
-    public void setKingBed(Boolean kingBed)
+    public void setKingBed(boolean kingBed)
     {
         this.kingBed = kingBed;
     }
 
-    public Boolean getTwinBed()
+    public boolean isTwinBed()
     {
         return twinBed;
     }
 
-    public void setTwinBed(Boolean twinBed)
+    public void setTwinBed(boolean twinBed)
     {
         this.twinBed = twinBed;
     }
@@ -35,7 +35,7 @@ public class Suite extends Habitacion
     @Override
     public String toString()
     {
-        return "SourcePackages.Suite{" +
+        return "Suite{" +
                 "kingBed=" + kingBed +
                 ", twinBed=" + twinBed +
                 "} " + super.toString();

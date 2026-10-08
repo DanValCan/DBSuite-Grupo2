@@ -1,4 +1,4 @@
-package SourcePackages;
+package dbsuite;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -82,8 +82,9 @@ public abstract class Habitacion
     }
 
     @Override
-    public String toString() {
-        return "SourcePackages.Habitacion{" +
+    public String toString()
+    {
+        return "Habitacion{" +
                 "idHabitacion=" + idHabitacion +
                 ", numeroHabitacion=" + numeroHabitacion +
                 ", capacidad=" + capacidad +
