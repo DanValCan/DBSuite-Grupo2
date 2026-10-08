@@ -1,3 +1,4 @@
+package SourcePackages;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -114,7 +115,7 @@ public class Cliente
 
     @Override
     public String toString() {
-        return "Cliente{" +
+        return "SourcePackages.Cliente{" +
                 "idCliente=" + idCliente +
                 ", nombre='" + nombre + '\'' +
                 ", apellido='" + apellido + '\'' +

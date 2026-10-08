@@ -1,3 +1,5 @@
+package SourcePackages;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -85,7 +87,7 @@ public class Hotel
     @Override
     public String toString()
     {
-        return "Hotel{" +
+        return "SourcePackages.Hotel{" +
                 "habitaciones=" + habitaciones +
                 ", reservas=" + reservas +
                 ", idHotel=" + idHotel +

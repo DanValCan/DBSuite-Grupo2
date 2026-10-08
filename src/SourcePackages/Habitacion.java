@@ -1,3 +1,5 @@
+package SourcePackages;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -81,7 +83,7 @@ public abstract class Habitacion
 
     @Override
     public String toString() {
-        return "Habitacion{" +
+        return "SourcePackages.Habitacion{" +
                 "idHabitacion=" + idHabitacion +
                 ", numeroHabitacion=" + numeroHabitacion +
                 ", capacidad=" + capacidad +

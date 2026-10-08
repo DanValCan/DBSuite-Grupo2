@@ -1,3 +1,5 @@
+package SourcePackages;
+
 public class DobleTerraza extends Habitacion
 {
     private boolean balcon;
@@ -33,7 +35,7 @@ public class DobleTerraza extends Habitacion
     @Override
     public String toString()
     {
-        return "DobleTerraza{" +
+        return "SourcePackages.DobleTerraza{" +
                 "balcon=" + balcon +
                 ", terraza=" + terraza +
                 "} " + super.toString();

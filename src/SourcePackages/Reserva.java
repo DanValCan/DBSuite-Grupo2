@@ -1,3 +1,5 @@
+package SourcePackages;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -128,7 +130,7 @@ public class Reserva
 
     @Override
     public String toString() {
-        return "Reserva{" +
+        return "SourcePackages.Reserva{" +
                 "idReserva=" + idReserva +
                 ", fechaEntrada=" + formatearFechaEspana(fechaEntrada) +
                 ", fechaSalida=" + formatearFechaEspana(fechaSalida) +
