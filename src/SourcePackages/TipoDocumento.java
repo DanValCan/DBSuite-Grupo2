@@ -1,3 +1,5 @@
+package SourcePackages;
+
 public enum TipoDocumento
 {
     DNI,

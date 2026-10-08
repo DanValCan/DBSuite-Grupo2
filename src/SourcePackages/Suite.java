@@ -1,3 +1,5 @@
+package SourcePackages;
+
 public class Suite extends Habitacion
 {
     private Boolean kingBed;
@@ -33,7 +35,7 @@ public class Suite extends Habitacion
     @Override
     public String toString()
     {
-        return "Suite{" +
+        return "SourcePackages.Suite{" +
                 "kingBed=" + kingBed +
                 ", twinBed=" + twinBed +
                 "} " + super.toString();
