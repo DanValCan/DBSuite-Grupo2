@@ -96,4 +96,23 @@ public class Hotel
                 ", codigoPostal='" + codigoPostal + '\'' +
                 '}';
     }
+
+    public void imprimirHoteles(){
+
+        if(idHotel>0){
+            if(idHotel == 1){
+                System.out.println("");
+                System.out.println("    Listado de Hoteles: ");
+                System.out.println("    ------------------");
+            }
+            System.out.println("    Id: " + idHotel);
+            System.out.println("    Nombre: " + nombre);
+            System.out.println("    Ciudad: " + ciudad);
+            System.out.println("    Código Postal: " + codigoPostal);
+            System.out.println("");
+        }
+        else{
+            System.out.println(" No existen hoteles en el sistema. ");
+        }
+    }
 }

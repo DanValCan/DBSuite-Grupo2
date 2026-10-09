@@ -126,4 +126,27 @@ public class Cliente
                 ", numeroDocumento='" + numeroDocumento + '\'' +
                 '}';
     }
+
+    public void imprimirClientes(){
+
+        if(idCliente>0){
+            if(idCliente == 1){
+                System.out.println("");
+                System.out.println("    Listado de Clientes: ");
+                System.out.println("    ------------------");
+            }
+            System.out.println("    Id: " + idCliente);
+            System.out.println("    Nombre: " + nombre);
+            System.out.println("    Apellido: " + apellido);
+            System.out.println("    Telefono: " + telefono);
+            System.out.println("    Email: " + email);
+            System.out.println("    CodigoPostal: " + codigoPostal);
+            System.out.println("    TipoDocumento: " + tipoDocumento);
+            System.out.println("    NumeroDocumento: " + numeroDocumento);
+            System.out.println("");
+        }
+        else{
+            System.out.println(" No existen clientes en el sistema. ");
+        }
+    }
 }
