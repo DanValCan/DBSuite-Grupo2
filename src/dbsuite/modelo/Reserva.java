@@ -1,4 +1,4 @@
-package dbsuite;
+package dbsuite.modelo;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;

@@ -1,12 +1,13 @@
 package dbsuite;
 
-import java.time.LocalDate;
+import dbsuite.controlador.Controlador;
+import dbsuite.vista.VistaClientes;
 
 public class Main{
 
     public static void main(String[] args){
 
-        Hotel hotel1 = new Hotel(1, "Hotel desilusión", "Palma", "07010");
+        /*Hotel hotel1 = new Hotel(1, "Hotel desilusión", "Palma", "07010");
         Hotel hotel2 = new Hotel(2, "Hotel BCN", "Barcelona", "08800");
 
         hotel1.imprimirHoteles();
@@ -28,6 +29,12 @@ public class Main{
                 "juan36@palomo.com", "47300", TipoDocumento.NIE, "X52968741");
 
         cliente1.imprimirClientes();
-        cliente2.imprimirClientes();
+        cliente2.imprimirClientes();*/
+
+        Controlador controlador = new Controlador();
+        VistaClientes vistaClientes = new VistaClientes(controlador);
+
+        vistaClientes.agregarCliente();
+        vistaClientes.listarClientes();
     }
 }

@@ -1,4 +1,4 @@
-package dbsuite;
+package dbsuite.modelo;
 
 public class DobleTerraza extends Habitacion
 {
