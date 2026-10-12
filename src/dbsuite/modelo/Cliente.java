@@ -1,4 +1,4 @@
-package dbsuite;
+package dbsuite.modelo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -115,15 +115,13 @@ public class Cliente
 
     @Override
     public String toString() {
-        return "SourcePackages.Cliente{" +
-                "idCliente=" + idCliente +
-                ", nombre='" + nombre + '\'' +
-                ", apellido='" + apellido + '\'' +
-                ", telefono='" + telefono + '\'' +
-                ", email='" + email + '\'' +
-                ", codigoPostal='" + codigoPostal + '\'' +
-                ", tipoDocumento=" + tipoDocumento +
-                ", numeroDocumento='" + numeroDocumento + '\'' +
-                '}';
+        return  "Id: " + idCliente + "\n" +
+                "Nombre: " + nombre + "\n" +
+                "Apellido: " + apellido + "\n" +
+                "Telefono: " + telefono + "\n" +
+                "Email: " + email + "\n" +
+                "Codigo Postal: " + codigoPostal + "\n" +
+                "Tipo Documento: " + tipoDocumento + "\n" +
+                "Numero Documento: " + numeroDocumento + "\n";
     }
 }

@@ -1,4 +1,4 @@
-package dbsuite;
+package dbsuite.modelo;
 
 import java.util.ArrayList;
 import java.util.List;

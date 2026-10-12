@@ -1,4 +1,4 @@
-package dbsuite;
+package dbsuite.modelo;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -138,5 +138,26 @@ public class Reserva
                 ", importeTotal=" + importeTotal +
                 ", estado=" + estado +
                 '}';
+    }
+
+    public void imprimirReservas(){
+
+        if(idReserva>0){
+            if(idReserva == 1){
+                System.out.println("");
+                System.out.println("    Listado de Reservas: ");
+                System.out.println("    ------------------");
+            }
+            System.out.println("    Id: " + idReserva);
+            System.out.println("    Fecha de entrada: " + formatearFechaEspana(fechaEntrada));
+            System.out.println("    Fecha de salida: " + formatearFechaEspana(fechaSalida));
+            System.out.println("    Numero de personas: " + numeroPersonas);
+            System.out.println("    Importe total: " + importeTotal);
+            System.out.println("    Estado reserva: " + estado);
+            System.out.println("");
+        }
+        else{
+            System.out.println(" No existen reservas en el sistema. ");
+        }
     }
 }
