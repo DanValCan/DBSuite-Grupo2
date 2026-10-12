@@ -1,10 +1,8 @@
 package dbsuite.controlador;
 
-import dbsuite.modelo.Cliente;
-import dbsuite.modelo.Hotel;
-import dbsuite.modelo.TipoDocumento;
-import dbsuite.modelo.Datos;
+import dbsuite.modelo.*;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Controlador {
@@ -12,11 +10,13 @@ public class Controlador {
     //Declarar Variables
     private Datos datosCliente;
     private Datos datosHotel;
+    private Datos datosReserva;
 
     //Constructor.
     public Controlador() {
         datosCliente = new Datos();
         datosHotel = new Datos();
+        datosReserva = new Datos();
     }
 
     //method para agregar un cliente.
@@ -35,6 +35,14 @@ public class Controlador {
         datosHotel.agregarHotel(hotel);
     }
 
+    //method para agregar una reserva.
+    public void agregarReserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas, double importeTotal, EstadoReserva estadoReserva) {
+
+        Reserva reserva = new Reserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
+
+        datosReserva.agregarReserva(reserva);
+    }
+
     //method para listar los clientes.
     public ArrayList<Cliente> listarClientes() {
         return datosCliente.getClientes();
@@ -42,5 +50,8 @@ public class Controlador {
 
     //method para listar los hoteles.
     public ArrayList<Hotel> listarHoteles() { return datosHotel.getHoteles(); }
+
+    //method para listar las reservas.
+    public ArrayList<Reserva> listarReservas() { return datosReserva.getReservas(); }
 
 }
