@@ -2,6 +2,7 @@ package dbsuite;
 
 import dbsuite.controlador.Controlador;
 import dbsuite.vista.VistaClientes;
+import dbsuite.vista.VistaHoteles;
 
 public class Main{
 
@@ -33,8 +34,12 @@ public class Main{
 
         Controlador controlador = new Controlador();
         VistaClientes vistaClientes = new VistaClientes(controlador);
+        VistaHoteles vistaHoteles = new VistaHoteles(controlador);
 
         vistaClientes.agregarCliente();
         vistaClientes.listarClientes();
+
+        vistaHoteles.agregarHotel();
+        vistaHoteles.listarHoteles();
     }
 }

@@ -9,14 +9,17 @@ import java.util.Scanner;
 
 public class VistaClientes {
 
+    //Declaración Variables.
     private Controlador controlador;
     private Scanner scanner;
 
+    //Constructor.
     public VistaClientes(Controlador controlador) {
         this.controlador = controlador;
         this.scanner = new Scanner(System.in);
     }
 
+    //method para agregar un cliente.
     public void agregarCliente() {
 
         TipoDocumento tipoDocumento;
@@ -72,6 +75,7 @@ public class VistaClientes {
 
     }
 
+    //method para listar los clientes.
     public void listarClientes() {
 
         ArrayList<Cliente> clientes =
@@ -95,9 +99,9 @@ public class VistaClientes {
             System.out.println("Id: " + cliente.getIdCliente());
             System.out.println("Nombre: " + cliente.getNombre());
             System.out.println("Apellido: " + cliente.getApellido());
-            System.out.println("Telefono: " + cliente.getTelefono());
+            System.out.println("Teléfono: " + cliente.getTelefono());
             System.out.println("Email: " + cliente.getEmail());
-            System.out.println("Codigo Postal: " + cliente.getCodigoPostal());
+            System.out.println("Código Postal: " + cliente.getCodigoPostal());
             System.out.println("Tipo Documento: " + cliente.getTipoDocumento());
             System.out.println("Numero Documento: " + cliente.getNumeroDocumento());
             System.out.println(" ");
