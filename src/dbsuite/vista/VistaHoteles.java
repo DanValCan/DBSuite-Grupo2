@@ -23,6 +23,7 @@ public class VistaHoteles {
     public void agregarHotel() {
 
         //int idHotel, String nombre, String ciudad, String codigoPostal
+        System.out.println();
         System.out.printf("IdHotel:");
         int idHotel = scanner.nextInt();
         scanner.nextLine();

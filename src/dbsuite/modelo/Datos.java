@@ -7,11 +7,13 @@ public class Datos {
     //Declaración Variables.
     private ArrayList<Cliente> clientes;
     private ArrayList<Hotel> hoteles;
+    private ArrayList<Reserva> reservas;
 
     //Controlador.
     public Datos() {
         clientes = new ArrayList<>();
         hoteles = new ArrayList<>();
+        reservas = new ArrayList<>();
     }
 
     //method para agregar un cliente.
@@ -24,6 +26,11 @@ public class Datos {
         hoteles.add(hotel);
     }
 
+    //method para agregar una reserva.
+    public void agregarReserva(Reserva reserva) {
+        reservas.add(reserva);
+    }
+
     //method para listar los clientes.
     public ArrayList<Cliente> getClientes() {
         return clientes;
@@ -31,4 +38,9 @@ public class Datos {
 
     //method para listar los hoteles.
     public ArrayList<Hotel> getHoteles() { return hoteles; }
+
+    //method para listar los reservas.
+    public ArrayList<Reserva> getReservas() {
+        return reservas;
+    }
 }
