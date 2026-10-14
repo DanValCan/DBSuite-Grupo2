@@ -3,6 +3,7 @@ package dbsuite;
 import dbsuite.controlador.Controlador;
 import dbsuite.vista.VistaClientes;
 import dbsuite.vista.VistaHoteles;
+import dbsuite.vista.VistaMenu;
 import dbsuite.vista.VistaReserva;
 
 public class Main{
@@ -43,8 +44,11 @@ public class Main{
         vistaHoteles.agregarHotel();
         vistaHoteles.listarHoteles();
         */
-        VistaReserva vistaReserva = new VistaReserva(controlador);
-        vistaReserva.agregarReserva();
-        vistaReserva.listarReservas();
+        //VistaReserva vistaReserva = new VistaReserva(controlador);
+        //vistaReserva.agregarReserva();
+        //vistaReserva.listarReservas();
+
+        VistaMenu vistaMenu = new VistaMenu();
+        vistaMenu.menuPrincipal();
     }
 }
