@@ -48,7 +48,7 @@ public class Main{
         //vistaReserva.agregarReserva();
         //vistaReserva.listarReservas();
 
-        VistaMenu vistaMenu = new VistaMenu();
+        VistaMenu vistaMenu = new VistaMenu(controlador);
         vistaMenu.menuPrincipal();
     }
 }

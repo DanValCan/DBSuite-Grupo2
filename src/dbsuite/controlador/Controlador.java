@@ -8,23 +8,19 @@ import java.util.ArrayList;
 public class Controlador {
 
     //Declarar Variables
-    private Datos datosCliente;
-    private Datos datosHotel;
-    private Datos datosReserva;
+    private Datos datos;
 
     //Constructor.
     public Controlador() {
-        datosCliente = new Datos();
-        datosHotel = new Datos();
-        datosReserva = new Datos();
+        datos = new Datos();
     }
 
     //method para agregar un cliente.
     public void agregarCliente(int idCliente, String nombre, String apellido, String direccion, String telefono, String email, String codigoPostal, TipoDocumento tipoDocumento, String numDocumento) {
 
-        Cliente cliente = new Cliente(idCliente, nombre, apellido, telefono, email,codigoPostal, tipoDocumento, numDocumento);
+        Cliente cliente = new Cliente(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numDocumento);
 
-        datosCliente.agregarCliente(cliente);
+        datos.agregarCliente(cliente);
     }
 
     //method para agregar un hotel.
@@ -32,7 +28,7 @@ public class Controlador {
 
         Hotel hotel = new Hotel(idHotel, nombre, ciudad, codigoPostal);
 
-        datosHotel.agregarHotel(hotel);
+        datos.agregarHotel(hotel);
     }
 
     //method para agregar una reserva.
@@ -40,18 +36,21 @@ public class Controlador {
 
         Reserva reserva = new Reserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
 
-        datosReserva.agregarReserva(reserva);
+        datos.agregarReserva(reserva);
     }
 
     //method para listar los clientes.
     public ArrayList<Cliente> listarClientes() {
-        return datosCliente.getClientes();
+        return datos.getClientes();
     }
 
     //method para listar los hoteles.
-    public ArrayList<Hotel> listarHoteles() { return datosHotel.getHoteles(); }
+    public ArrayList<Hotel> listarHoteles() {
+        return datos.getHoteles();
+    }
 
     //method para listar las reservas.
-    public ArrayList<Reserva> listarReservas() { return datosReserva.getReservas(); }
-
+    public ArrayList<Reserva> listarReservas() {
+        return datos.getReservas();
+    }
 }

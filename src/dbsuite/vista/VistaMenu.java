@@ -9,9 +9,9 @@ public class VistaMenu {
     private Controlador controlador;
     private Scanner scanner;
 
-    public VistaMenu() {
-        this.controlador = new Controlador();
-        this.scanner = new Scanner(System.in);
+    public VistaMenu(Controlador controlador) {
+        this.controlador = controlador;
+        this.scanner = new Scanner (System.in);
     }
 
     public void menuPrincipal(){
