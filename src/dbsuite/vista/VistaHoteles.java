@@ -24,16 +24,18 @@ public class VistaHoteles {
 
         //int idHotel, String nombre, String ciudad, String codigoPostal
         System.out.println();
-        System.out.printf("IdHotel:");
+        System.out.println("         Agregar hotel ");
+        System.out.println("        ---------------");
+        System.out.printf("         > IdHotel:");
         int idHotel = scanner.nextInt();
         scanner.nextLine();
-        System.out.printf("Nombre:");
-        String nombre = scanner.next();
-        scanner.nextLine();
-        System.out.printf("Ciudad:");
+        System.out.printf("         > Nombre:");
+        String nombre = scanner.nextLine();
+        //scanner.nextLine();
+        System.out.printf("         > Ciudad:");
         String ciudad = scanner.next();
         scanner.nextLine();
-        System.out.printf("CodigoPostal:");
+        System.out.printf("         > Código Postal:");
         String codigoPostal = scanner.next();
         scanner.nextLine();
 
@@ -48,24 +50,26 @@ public class VistaHoteles {
 
         if (hoteles.isEmpty()) {
 
-            System.out.println(
-                    "\nNo existen clientes en el sistema."
-            );
+            System.out.println();
+            System.out.println("    *****************************");
+            System.out.println("    *       No existen          *");
+            System.out.println("    *   hoteles en el sistema   *");
+            System.out.println("    *****************************");
 
             return;
         }
 
         System.out.println();
-        System.out.println("Listado de Hoteles");
-        System.out.println("-------------------");
+        System.out.println("        Listado de Hoteles ");
+        System.out.println("       ----------------------");
 
         for (Hotel hotel : hoteles) {
 
-            System.out.println("Id: " + hotel.getIdHotel());
-            System.out.println("Nombre: " + hotel.getNombre());
-            System.out.println("Ciudad: " + hotel.getCiudad());
-            System.out.println("Código Postal: " + hotel.getCodigoPostal());
-            System.out.println(" ");
+            System.out.println("        + IdCliente: " + hotel.getIdHotel());
+            System.out.println("        + Nombre: " + hotel.getNombre());
+            System.out.println("        + Ciudad: " + hotel.getCiudad());
+            System.out.println("        + Código Postal: " + hotel.getCodigoPostal());
+
         }
     }
 }
