@@ -1,28 +1,42 @@
 package dbsuite.vista;
 
-import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Hotel;
-import dbsuite.controlador.Controlador;
+import dbsuite.controlador.ControladorHoteles;
 
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class VistaHoteles {
 
-    //Declaración Variables.
-    private Controlador controlador;
+//--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
+    private ControladorHoteles controlador;
     private Scanner scanner;
 
-    //Constructor.
-    public VistaHoteles(Controlador controlador) {
+//--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
+    public VistaHoteles(ControladorHoteles controlador) {
         this.controlador = controlador;
-        this.scanner = new Scanner (System.in);
+        this.scanner = new Scanner(System.in);
     }
 
-    //method para agregar un hotel.
+//--GETTERS------------------------------------------------------------------------------------------------------------
+    public ControladorHoteles getControlador() {
+        return controlador;
+    }
+    public Scanner getScanner() {
+        return scanner;
+    }
+
+//--SETTERS------------------------------------------------------------------------------------------------------------
+    public void setControlador(ControladorHoteles controlador) {
+        this.controlador = controlador;
+    }
+    public void setScanner(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+    //--MÉTODOS------------------------------------------------------------------------------------------------------------
     public void agregarHotel() {
 
-        //int idHotel, String nombre, String ciudad, String codigoPostal
         System.out.println();
         System.out.println("         Agregar hotel ");
         System.out.println("        ---------------");
@@ -31,7 +45,6 @@ public class VistaHoteles {
         scanner.nextLine();
         System.out.printf("         > Nombre:");
         String nombre = scanner.nextLine();
-        //scanner.nextLine();
         System.out.printf("         > Ciudad:");
         String ciudad = scanner.next();
         scanner.nextLine();
@@ -41,12 +54,9 @@ public class VistaHoteles {
 
         controlador.agregarHotel(idHotel, nombre, ciudad, codigoPostal);
     }
-
-    //method para listar los hoteles.
     public void listarHoteles() {
 
-        ArrayList<Hotel> hoteles =
-                controlador.listarHoteles();
+        ArrayList<Hotel> hoteles = controlador.listarHoteles();
 
         if (hoteles.isEmpty()) {
 
@@ -55,7 +65,6 @@ public class VistaHoteles {
             System.out.println("    *       No existen          *");
             System.out.println("    *   hoteles en el sistema   *");
             System.out.println("    *****************************");
-
             return;
         }
 
@@ -69,7 +78,7 @@ public class VistaHoteles {
             System.out.println("        + Nombre: " + hotel.getNombre());
             System.out.println("        + Ciudad: " + hotel.getCiudad());
             System.out.println("        + Código Postal: " + hotel.getCodigoPostal());
-
         }
     }
+
 }
