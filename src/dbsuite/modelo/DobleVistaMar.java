@@ -2,9 +2,12 @@ package dbsuite.modelo;
 
 public class DobleVistaMar extends Habitacion
 {
+
+    //--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
     private boolean playaGrande;
     private boolean playaPequena;
 
+    //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
     public DobleVistaMar(boolean playaGrande, boolean playaPequena, int idHabitacion, int numeroHabitacion,
                           int capacidad, double precioPorNoche){
         super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
@@ -12,29 +15,29 @@ public class DobleVistaMar extends Habitacion
         this.playaPequena = playaPequena;
     }
 
+    //--GETTERS------------------------------------------------------------------------------------------------------------
     public boolean isPlayaGrande()
     {
         return playaGrande;
     }
-
-    public void setPlayaGrande(boolean playaGrande)
-    {
-        this.playaGrande = playaGrande;
-    }
-
     public boolean isPlayaPequena()
     {
         return playaPequena;
     }
 
+    //--SETTERS------------------------------------------------------------------------------------------------------------
+    public void setPlayaGrande(boolean playaGrande)
+    {
+        this.playaGrande = playaGrande;
+    }
     public void setPlayaPequena(boolean playaPequena)
     {
         this.playaPequena = playaPequena;
     }
 
+//--TO STRING----------------------------------------------------------------------------------------------------------
     @Override
-    public String toString()
-    {
+    public String toString() {
         return "DobleVistaMar{" +
                 "playaGrande=" + playaGrande +
                 ", playaPequena=" + playaPequena +

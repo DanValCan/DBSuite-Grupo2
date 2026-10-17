@@ -1,16 +1,18 @@
 package dbsuite.modelo;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class Datos {
+public class Datos
+{
 
-    //Declaración Variables.
+//--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
     private ArrayList<Cliente> clientes;
     private ArrayList<Hotel> hoteles;
     private ArrayList<Reserva> reservas;
     private ArrayList<Habitacion> habitaciones;
 
-    //Controlador.
+//--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
     public Datos() {
         clientes = new ArrayList<>();
         hoteles = new ArrayList<>();
@@ -18,39 +20,80 @@ public class Datos {
         habitaciones = new ArrayList<>();
     }
 
-    //method para agregar un cliente.
-    public void agregarCliente(Cliente cliente) {
-        clientes.add(cliente);
-    }
-
-    //method para agregar un hotel.
-    public void agregarHotel(Hotel hotel) {
-        hoteles.add(hotel);
-    }
-
-    //method para agregar una reserva.
-    public void agregarReserva(Reserva reserva) {
-        reservas.add(reserva);
-    }
-
-    public void agregarHabitacion(Habitacion habitacion) {
-        habitaciones.add(habitacion);
-    }
-
-    //method para listar los clientes.
+//--GETTERS------------------------------------------------------------------------------------------------------------
     public ArrayList<Cliente> getClientes() {
         return clientes;
     }
-
-    //method para listar los hoteles.
     public ArrayList<Hotel> getHoteles() { return hoteles; }
-
-    //method para listar los reservas.
     public ArrayList<Reserva> getReservas() {
         return reservas;
     }
-
     public ArrayList<Habitacion> getHabitaciones() {
         return habitaciones;
+    }
+
+//--SETTERS------------------------------------------------------------------------------------------------------------
+    public void setClientes(ArrayList<Cliente> clientes) {
+        this.clientes = clientes;
+    }
+    public void setHoteles(ArrayList<Hotel> hoteles) {
+        this.hoteles = hoteles;
+    }
+    public void setReservas(ArrayList<Reserva> reservas) {
+        this.reservas = reservas;
+    }
+    public void setHabitaciones(ArrayList<Habitacion> habitaciones) {
+        this.habitaciones = habitaciones;
+    }
+
+//--MÉTODOS------------------------------------------------------------------------------------------------------------
+    public void agregarCliente(Cliente cliente) {
+        clientes.add(cliente);
+    }
+    public void agregarHotel(Hotel hotel) {
+        hoteles.add(hotel);
+    }
+    public void agregarReserva(Reserva reserva) {
+        reservas.add(reserva);
+    }
+    public void agregarHabitacion(Habitacion habitacion) {
+        habitaciones.add(habitacion);
+    }
+    public ArrayList<Habitacion> buscarDisponibilidadPorFechas(LocalDate fechaEntrada, LocalDate fechaSalida) {
+
+        ArrayList<Habitacion> disponibles = new ArrayList<>();
+
+        for (Habitacion habitacion : habitaciones) {
+
+            boolean ocupada = false;
+
+            for (Reserva reserva : reservas) {
+
+                if (reserva.getHabitaciones().contains(habitacion)) {
+
+                    if (fechaEntrada.isBefore(reserva.getFechaSalida()) && fechaSalida.isAfter(reserva.getFechaEntrada())) {
+                        ocupada = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!ocupada) {
+                disponibles.add(habitacion);
+            }
+        }
+
+        return disponibles;
+    }
+
+//--TO STRING----------------------------------------------------------------------------------------------------------
+    @Override
+    public String toString() {
+        return "Datos{" +
+                "clientes=" + clientes +
+                ", hoteles=" + hoteles +
+                ", reservas=" + reservas +
+                ", habitaciones=" + habitaciones +
+                '}';
     }
 }

@@ -18,7 +18,7 @@ public class VistaReserva {
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
     public VistaReserva(ControladorReservas controladorReservas) {
         this.controladorReservas = controladorReservas;
-        this.scanner = scanner;
+        this.scanner = new Scanner(System.in);
     }
 
 //--GETTERS------------------------------------------------------------------------------------------------------------
@@ -40,30 +40,30 @@ public class VistaReserva {
 //--MÉTODOS------------------------------------------------------------------------------------------------------------
     public void agregarReserva(){
 
-        EstadoReserva estadoReserva;
+        EstadoReserva estadoReserva = null;
         String fecha;
         LocalDate fechaEntrada;
         LocalDate fechaSalida;
         DateTimeFormatter formato  = DateTimeFormatter.ofPattern("dd-MM-yyyy"); //Formato fecha española
 
-        System.out.printf("IdReserva: ");
-        int idReserva = Integer.parseInt(scanner.next());
-        System.out.printf("Fecha de entrada: ");
+        System.out.printf("         IdReserva: ");
+        int idReserva = Integer.parseInt(scanner.nextLine());
+        System.out.printf("         Fecha de entrada: ");
         fecha = scanner.next();
         fechaEntrada = LocalDate.parse(fecha, formato);
-        System.out.printf("Fecha de salida: ");
+        System.out.printf("         Fecha de salida: ");
         fecha = scanner.next();
         fechaSalida = LocalDate.parse(fecha, formato);
-        System.out.printf("Número de personas: ");
+        System.out.printf("         Número de personas: ");
         int numeroPersonas = Integer.parseInt(scanner.next());
-        System.out.printf("Importe total:");
+        System.out.printf("         Importe total:");
         double importeTotal = Double.parseDouble(scanner.next());
-        System.out.printf("Estado reserva: ");
-        System.out.println("--------------");
-        System.out.println("1. CONFIRMADA");
-        System.out.println("2. CANCELADA");
-        System.out.println("3. PENDIENTE");
-        System.out.printf("Opción: ");
+        System.out.println("         Estado reserva: ");
+        System.out.println("         --------------");
+        System.out.println("         1. CONFIRMADA");
+        System.out.println("         2. CANCELADA");
+        System.out.println("         3. PENDIENTE");
+        System.out.printf("          #  Opción: ");
         int opcion = Integer.parseInt(scanner.next());
 
         switch (opcion) {
@@ -77,7 +77,11 @@ public class VistaReserva {
                 estadoReserva = EstadoReserva.PENDIENTE;
                 break;
             default:
-                throw new IllegalArgumentException("Estado reserva no válido");
+                System.out.println();
+                System.out.println("    ***************************");
+                System.out.println("    *      Estado reserva     *");
+                System.out.println("    *         no válido       *");
+                System.out.println("    ***************************");
         }
 
         controladorReservas.agregarReserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
@@ -85,14 +89,15 @@ public class VistaReserva {
     }
     public void listarReservas() {
 
-        ArrayList<Reserva> reservas =
-                controladorReservas.listarReservas();
+        ArrayList<Reserva> reservas = controladorReservas.listarReservas();
 
         if (reservas.isEmpty()) {
 
-            System.out.println(
-                    "\nNo existen reservas en el sistema."
-            );
+            System.out.println();
+            System.out.println("    *********************************");
+            System.out.println("    *           No existen          *");
+            System.out.println("    *     reservas en el sistema    *");
+            System.out.println("    *********************************");
 
             return;
         }

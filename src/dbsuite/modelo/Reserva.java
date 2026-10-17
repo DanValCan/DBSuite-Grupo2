@@ -8,12 +8,12 @@ import java.util.List;
 public class Reserva
 {
 
-    // Relaciones
+//--RELACIONES---------------------------------------------------------------------------------------------------------
     private Cliente cliente;
     private Hotel hotel;
-    private List<Habitacion> habitaciones = new ArrayList<>();
+    private ArrayList<Habitacion> habitaciones = new ArrayList<>();
 
-    // Atributos
+//--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
     private int idReserva;
     private LocalDate fechaEntrada;
     private LocalDate fechaSalida;
@@ -21,13 +21,8 @@ public class Reserva
     private double importeTotal;
     private EstadoReserva estado;
 
-    public Reserva(int idReserva,
-                   LocalDate fechaEntrada,
-                   LocalDate fechaSalida,
-                   int numeroPersonas,
-                   double importeTotal,
-                   EstadoReserva estado) {
-
+//--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
+    public Reserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas, double importeTotal, EstadoReserva estado) {
         this.idReserva = idReserva;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
@@ -36,107 +31,95 @@ public class Reserva
         this.estado = estado;
     }
 
-    public void addHabitacion(Habitacion habitacion) {
-        habitaciones.add(habitacion);
-    }
-
-    public void removeHabitacion(Habitacion habitacion) {
-        habitaciones.remove(habitacion);
-    }
-
-    private String formatearFechaEspana(LocalDate fecha) {
-
-        if (fecha == null) {
-            return "";
-        }
-
-        DateTimeFormatter formato =
-                DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
-        return fecha.format(formato);
-    }
-
+//--GETTERS------------------------------------------------------------------------------------------------------------
     public Cliente getCliente() {
         return cliente;
     }
-
-    public void setCliente(Cliente cliente) {
-        this.cliente = cliente;
-    }
-
     public Hotel getHotel() {
         return hotel;
     }
-
-    public void setHotel(Hotel hotel) {
-        this.hotel = hotel;
-    }
-
     public List<Habitacion> getHabitaciones() {
         return habitaciones;
     }
-
-    public void setHabitaciones(List<Habitacion> habitaciones) {
-        this.habitaciones = habitaciones;
-    }
-
     public int getIdReserva() {
         return idReserva;
     }
-
-    public void setIdReserva(int idReserva) {
-        this.idReserva = idReserva;
-    }
-
     public LocalDate getFechaEntrada() {
         return fechaEntrada;
     }
-
-    public void setFechaEntrada(LocalDate fechaEntrada) {
-        this.fechaEntrada = fechaEntrada;
-    }
-
     public LocalDate getFechaSalida() {
         return fechaSalida;
     }
-
-    public void setFechaSalida(LocalDate fechaSalida) {
-        this.fechaSalida = fechaSalida;
-    }
-
     public int getNumeroPersonas() {
         return numeroPersonas;
     }
-
-    public void setNumeroPersonas(int numeroPersonas) {
-        this.numeroPersonas = numeroPersonas;
-    }
-
     public double getImporteTotal() {
         return importeTotal;
     }
-
-    public void setImporteTotal(double importeTotal) {
-        this.importeTotal = importeTotal;
-    }
-
     public EstadoReserva getEstado() {
         return estado;
     }
 
+
+//--SETTERS------------------------------------------------------------------------------------------------------------
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+    public void setHotel(Hotel hotel) {
+        this.hotel = hotel;
+    }
+    public void setHabitaciones(ArrayList<Habitacion> habitaciones) {
+        this.habitaciones = habitaciones;
+    }
+    public void setIdReserva(int idReserva) {
+        this.idReserva = idReserva;
+    }
+    public void setFechaEntrada(LocalDate fechaEntrada) {
+        this.fechaEntrada = fechaEntrada;
+    }
+    public void setFechaSalida(LocalDate fechaSalida) {
+        this.fechaSalida = fechaSalida;
+    }
+    public void setNumeroPersonas(int numeroPersonas) {
+        this.numeroPersonas = numeroPersonas;
+    }
+    public void setImporteTotal(double importeTotal) {
+        this.importeTotal = importeTotal;
+    }
     public void setEstado(EstadoReserva estado) {
         this.estado = estado;
     }
 
+//--TO STRING----------------------------------------------------------------------------------------------------------
     @Override
     public String toString() {
-        return "SourcePackages.Reserva{" +
-                "idReserva=" + idReserva +
-                ", fechaEntrada=" + formatearFechaEspana(fechaEntrada) +
-                ", fechaSalida=" + formatearFechaEspana(fechaSalida) +
+        return "Reserva{" +
+                "cliente=" + cliente +
+                ", hotel=" + hotel +
+                ", habitaciones=" + habitaciones +
+                ", idReserva=" + idReserva +
+                ", fechaEntrada=" + fechaEntrada +
+                ", fechaSalida=" + fechaSalida +
                 ", numeroPersonas=" + numeroPersonas +
                 ", importeTotal=" + importeTotal +
                 ", estado=" + estado +
                 '}';
+    }
+
+//--MÉTODOS------------------------------------------------------------------------------------------------------------
+    public void addHabitacion(Habitacion habitacion) {
+        habitaciones.add(habitacion);
+    }
+    public void removeHabitacion(Habitacion habitacion) {
+        habitaciones.remove(habitacion);
+    }
+    private String formatearFechaEspana(LocalDate fecha) {
+        if (fecha == null) {
+            return "";
+        }
+        DateTimeFormatter formato =
+                DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        return fecha.format(formato);
     }
 }

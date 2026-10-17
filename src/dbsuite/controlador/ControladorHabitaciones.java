@@ -2,6 +2,7 @@ package dbsuite.controlador;
 
 import dbsuite.modelo.*;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,11 +35,12 @@ public class ControladorHabitaciones {
             };
         };
         datosHabitacion.agregarHabitacion(habitacion);
-
-
     }
     public ArrayList<Habitacion> listarHabitaciones() {
         return datosHabitacion.getHabitaciones();
+    }
+    public ArrayList<Habitacion> buscarDisponibilidadPorFechas(LocalDate fechaEntrada, LocalDate fechaSalida) {
+        return datosHabitacion.buscarDisponibilidadPorFechas(fechaEntrada,fechaSalida);
     }
 
 }

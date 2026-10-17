@@ -3,6 +3,8 @@ package dbsuite.vista;
 import dbsuite.controlador.ControladorHabitaciones;
 import dbsuite.modelo.Habitacion;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -14,7 +16,7 @@ public class VistaHabitaciones {
 
     //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
     public VistaHabitaciones(ControladorHabitaciones controladorHabitaciones) {
-        this.controladorHabitaciones = controladorHabitaciones;
+        this.controladorHabitaciones = new ControladorHabitaciones();
         this.scanner = new Scanner(System.in);
     }
 
@@ -58,16 +60,15 @@ public class VistaHabitaciones {
     }
     public void listarHabitaciones() {
 
-        ArrayList<Habitacion> habitaciones =
-                controladorHabitaciones.listarHabitaciones();
+        ArrayList<Habitacion> habitaciones = controladorHabitaciones.listarHabitaciones();
 
         if (habitaciones.isEmpty()) {
 
             System.out.println();
-            System.out.println("    *****************************");
-            System.out.println("    *         No existen        *");
-            System.out.println("    *   clientes en el sistema  *");
-            System.out.println("    *****************************");
+            System.out.println("    *********************************");
+            System.out.println("    *           No existen          *");
+            System.out.println("    *   habitaciones en el sistema  *");
+            System.out.println("    *********************************");
 
             return;
         }
@@ -85,5 +86,60 @@ public class VistaHabitaciones {
 
         }
     }
+    public void buscarDisponibilidadPorFechas() {
+
+        String fecha;
+        LocalDate fechaEntrada;
+        LocalDate fechaSalida;
+        DateTimeFormatter formato  = DateTimeFormatter.ofPattern("dd-MM-yyyy"); //Formato fecha española
+
+        System.out.println("\n=== BUSCAR HABITACIONES DISPONIBLES ===");
+
+            try {
+                System.out.print("Fecha de entrada (dd-MM-yyyy): ");
+                fecha = scanner.nextLine();
+                fechaEntrada = LocalDate.parse(fecha, formato);
+
+                System.out.print("Fecha de salida (dd-MM-yyyy): ");
+                fecha = scanner.nextLine();
+                fechaSalida = LocalDate.parse(fecha, formato);
+
+                ArrayList<Habitacion> habitaciones = controladorHabitaciones.buscarDisponibilidadPorFechas(fechaEntrada, fechaSalida);
+
+                if (habitaciones.isEmpty()) {
+
+                    System.out.println();
+                    System.out.println("    *********************************");
+                    System.out.println("    *           No existen          *");
+                    System.out.println("    *   habitaciones en el sistema  *");
+                    System.out.println("    *********************************");
+
+                } else {
+
+                    System.out.println(
+                            "\nHabitaciones disponibles:"
+                    );
+
+                    for (Habitacion habitacion : habitaciones) {
+
+                        System.out.println(
+                                "Habitación: "
+                                        + habitacion.getNumeroHabitacion()
+                                        + " - Precio: "
+                                        + habitacion.getPrecioPorNoche()
+                                        + "€"
+                        );
+                    }
+                }
+
+            } catch (Exception e) {
+
+                System.out.println(
+                        "Formato de fecha incorrecto."
+                );
+            }
+    }
+
+    public void filtrarCapacidad() {}
 
 }
