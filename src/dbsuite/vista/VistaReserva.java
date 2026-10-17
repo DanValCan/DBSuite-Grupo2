@@ -2,7 +2,7 @@ package dbsuite.vista;
 
 import dbsuite.modelo.Reserva;
 import dbsuite.modelo.EstadoReserva;
-import dbsuite.controlador.Controlador;
+import dbsuite.controlador.ControladorReservas;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -11,16 +11,33 @@ import java.util.Scanner;
 
 public class VistaReserva {
 
-    //Declaración Variables.
-    private Controlador controlador;
+//--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
+    private ControladorReservas controladorReservas;
     private Scanner scanner;
 
-    //Constructor.
-    public VistaReserva(Controlador controlador) {
-        this.controlador = controlador;
-        this.scanner = new Scanner(System.in);
+//--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
+    public VistaReserva(ControladorReservas controladorReservas) {
+        this.controladorReservas = controladorReservas;
+        this.scanner = scanner;
     }
 
+//--GETTERS------------------------------------------------------------------------------------------------------------
+    public ControladorReservas getControladorReservas() {
+        return controladorReservas;
+    }
+    public Scanner getScanner() {
+        return scanner;
+    }
+
+//--SETTERS------------------------------------------------------------------------------------------------------------
+    public void setControladorReservas(ControladorReservas controladorReservas) {
+        this.controladorReservas = controladorReservas;
+    }
+    public void setScanner(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+//--MÉTODOS------------------------------------------------------------------------------------------------------------
     public void agregarReserva(){
 
         EstadoReserva estadoReserva;
@@ -63,15 +80,13 @@ public class VistaReserva {
                 throw new IllegalArgumentException("Estado reserva no válido");
         }
 
-        controlador.agregarReserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
+        controladorReservas.agregarReserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
 
     }
-
-    //method para listar las reservas.
     public void listarReservas() {
 
         ArrayList<Reserva> reservas =
-                controlador.listarReservas();
+                controladorReservas.listarReservas();
 
         if (reservas.isEmpty()) {
 

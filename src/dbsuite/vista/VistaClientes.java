@@ -2,24 +2,40 @@ package dbsuite.vista;
 
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.TipoDocumento;
-import dbsuite.controlador.Controlador;
+import dbsuite.controlador.ControladorClientes;
 
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class VistaClientes {
 
-    //Declaración Variables.
-    private Controlador controlador;
+//--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
+    private ControladorClientes controladorClientes;
     private Scanner scanner;
 
-    //Constructor.
-    public VistaClientes(Controlador controlador) {
-        this.controlador = controlador;
+//--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
+    public VistaClientes(ControladorClientes controladorClientes) {
+        this.controladorClientes = controladorClientes;
         this.scanner = new Scanner(System.in);
     }
 
-    //method para agregar un cliente.
+//--GETTERS------------------------------------------------------------------------------------------------------------
+    public ControladorClientes getControladorClientes() {
+        return controladorClientes;
+    }
+    public Scanner getScanner() {
+        return scanner;
+    }
+
+//--SETTERS------------------------------------------------------------------------------------------------------------
+    public void setControladorClientes(ControladorClientes controladorClientes) {
+        this.controladorClientes = controladorClientes;
+    }
+    public void setScanner(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+//--MÉTODOS------------------------------------------------------------------------------------------------------------
     public void agregarCliente() {
 
         TipoDocumento tipoDocumento = null;
@@ -77,15 +93,13 @@ public class VistaClientes {
         String numDocumento = scanner.next();
         scanner.nextLine();
 
-        controlador.agregarCliente(idCliente, nombre, apellido, direccion, telefono, email, codigoPostal, tipoDocumento, numDocumento);
+        controladorClientes.agregarCliente(idCliente, nombre, apellido, direccion, telefono, email, codigoPostal, tipoDocumento, numDocumento);
 
     }
-
-    //method para listar los clientes.
     public void listarClientes() {
 
         ArrayList<Cliente> clientes =
-                controlador.listarClientes();
+                controladorClientes.listarClientes();
 
         if (clientes.isEmpty()) {
 
@@ -115,4 +129,5 @@ public class VistaClientes {
 
         }
     }
+
 }

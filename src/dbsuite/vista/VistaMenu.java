@@ -1,19 +1,64 @@
 package dbsuite.vista;
 
-import dbsuite.controlador.Controlador;
+import dbsuite.controlador.ControladorClientes;
+import dbsuite.controlador.ControladorHabitaciones;
+import dbsuite.controlador.ControladorHoteles;
+import dbsuite.controlador.ControladorReservas;
 
 import java.util.Scanner;
 
 public class VistaMenu {
 
-    private Controlador controlador;
+//--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
+    private ControladorHoteles controladorHoteles;
+    private ControladorClientes controladorClientes;
+    private ControladorReservas controladorReservas;
+    private ControladorHabitaciones controladorHabitaciones;
     private Scanner scanner;
 
+//--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
     public VistaMenu() {
-        this.controlador = new Controlador();
+        this.controladorHoteles = new ControladorHoteles();
+        this.controladorClientes = new ControladorClientes();
+        this.controladorReservas = new ControladorReservas();
         this.scanner = new Scanner(System.in);
     }
 
+//--GETTERS------------------------------------------------------------------------------------------------------------
+    public ControladorHoteles getControladorHoteles() {
+        return controladorHoteles;
+    }
+    public ControladorClientes getControladorClientes() {
+        return controladorClientes;
+    }
+    public ControladorReservas getControladorReservas() {
+        return controladorReservas;
+    }
+    public ControladorHabitaciones getControladorHabitaciones() {
+        return controladorHabitaciones;
+    }
+    public Scanner getScanner() {
+        return scanner;
+    }
+
+//--SETTERS------------------------------------------------------------------------------------------------------------
+    public void setControladorHoteles(ControladorHoteles controladorHoteles) {
+        this.controladorHoteles = controladorHoteles;
+    }
+    public void setControladorClientes(ControladorClientes controladorClientes) {
+        this.controladorClientes = controladorClientes;
+    }
+    public void setControladorReservas(ControladorReservas controladorReservas) {
+        this.controladorReservas = controladorReservas;
+    }
+    public void setControladorHabitaciones(ControladorHabitaciones controladorHabitaciones) {
+        this.controladorHabitaciones = controladorHabitaciones;
+    }
+    public void setScanner(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+//--MÉTODOS------------------------------------------------------------------------------------------------------------
     public void menuPrincipal(){
 
         int opcion;
@@ -24,8 +69,8 @@ public class VistaMenu {
             System.out.println("_____________________________________");
             System.out.println("|    1. Gestión de hoteles          |");
             System.out.println("|    2. Gestión de clientes         |");
-            System.out.println("|    3. Gestión de habitaciones     |");
-            System.out.println("|    4. Gestión de Reservas         |");
+            System.out.println("|    3. Gestión de reservas         |");
+            System.out.println("|    4. Gestión de habitaciones     |");
             System.out.println("|    5. Salir                       |");
             System.out.println("-------------------------------------");
             System.out.printf ("     #  Opción: ");
@@ -39,14 +84,10 @@ public class VistaMenu {
                     gestionClientes();
                     break;
                 case 3:
-                    System.out.println();
-                    System.out.println("¡¡Gestionamos los habitaciones!!");
-                    System.out.println();
+                    gestionReservas();
                     break;
                 case 4:
-                    System.out.println();
-                    System.out.println("¡¡Gestionamos los reservas!!");
-                    System.out.println();
+                    gestionHabitaciones();
                     break;
                 case 5:
                     System.out.println();
@@ -59,11 +100,10 @@ public class VistaMenu {
 
         }while(opcion != 5);
     }
-
     public void gestionHoteles(){
 
         int opcion;
-        VistaHoteles vistaHoteles = new VistaHoteles(controlador);
+        VistaHoteles vistaHoteles = new VistaHoteles(controladorHoteles);
 
         do{
             System.out.println();
@@ -95,11 +135,10 @@ public class VistaMenu {
         }while(opcion != 3);
 
     }
-
     public void gestionClientes(){
 
         int opcion;
-        VistaClientes vistaClientes = new VistaClientes(controlador);
+        VistaClientes vistaClientes = new VistaClientes(controladorClientes);
 
         do{
             System.out.println();
@@ -118,6 +157,76 @@ public class VistaMenu {
                     break;
                 case 2:
                     vistaClientes.listarClientes();
+                    break;
+                case 3:
+                    System.out.println();
+                    System.out.println("            ¡¡ADIOS!!   ");
+                    break;
+                default:
+                    System.out.println();
+                    System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");
+            }
+
+        }while(opcion != 3);
+
+    }
+    public void gestionReservas(){
+
+        int opcion;
+        VistaReserva vistaReserva = new VistaReserva(controladorReservas);
+
+        do{
+            System.out.println();
+            System.out.println("         Gestión Reservas ");
+            System.out.println("_____________________________________");
+            System.out.println("|    1. Agregar reserva             |");
+            System.out.println("|    2. Listar reservas             |");
+            System.out.println("|    3. Salir                       |");
+            System.out.println("-------------------------------------");
+            System.out.printf ("     #  Opción: ");
+            opcion = Integer.parseInt(scanner.next());
+
+            switch (opcion) {
+                case 1:
+                    vistaReserva.agregarReserva();
+                    break;
+                case 2:
+                    vistaReserva.listarReservas();
+                    break;
+                case 3:
+                    System.out.println();
+                    System.out.println("            ¡¡ADIOS!!   ");
+                    break;
+                default:
+                    System.out.println();
+                    System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");
+            }
+
+        }while(opcion != 3);
+
+    }
+    public void gestionHabitaciones(){
+
+        int opcion;
+        VistaHabitaciones vistaHabitaciones = new VistaHabitaciones(controladorHabitaciones);
+
+        do{
+            System.out.println();
+            System.out.println("         Gestión Habitaciones ");
+            System.out.println("_____________________________________");
+            System.out.println("|    1. Agregar habitación          |");
+            System.out.println("|    2. Listar habitaciones         |");
+            System.out.println("|    3. Salir                       |");
+            System.out.println("-------------------------------------");
+            System.out.printf ("     #  Opción: ");
+            opcion = Integer.parseInt(scanner.next());
+
+            switch (opcion) {
+                case 1:
+                    vistaHabitaciones.agregarHabitacion();
+                    break;
+                case 2:
+                    vistaHabitaciones.listarHabitaciones();
                     break;
                 case 3:
                     System.out.println();

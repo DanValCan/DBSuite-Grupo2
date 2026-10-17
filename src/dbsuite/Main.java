@@ -1,10 +1,7 @@
 package dbsuite;
 
-import dbsuite.controlador.Controlador;
-import dbsuite.vista.VistaClientes;
-import dbsuite.vista.VistaHoteles;
+import dbsuite.controlador.ControladorClientes;
 import dbsuite.vista.VistaMenu;
-import dbsuite.vista.VistaReserva;
 
 public class Main{
 
@@ -33,8 +30,6 @@ public class Main{
 
         cliente1.imprimirClientes();
         cliente2.imprimirClientes();*/
-
-        Controlador controlador = new Controlador();
 
         /*VistaClientes vistaClientes = new VistaClientes(controlador);
         vistaClientes.agregarCliente();

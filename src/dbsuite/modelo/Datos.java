@@ -8,12 +8,14 @@ public class Datos {
     private ArrayList<Cliente> clientes;
     private ArrayList<Hotel> hoteles;
     private ArrayList<Reserva> reservas;
+    private ArrayList<Habitacion> habitaciones;
 
     //Controlador.
     public Datos() {
         clientes = new ArrayList<>();
         hoteles = new ArrayList<>();
         reservas = new ArrayList<>();
+        habitaciones = new ArrayList<>();
     }
 
     //method para agregar un cliente.
@@ -31,6 +33,10 @@ public class Datos {
         reservas.add(reserva);
     }
 
+    public void agregarHabitacion(Habitacion habitacion) {
+        habitaciones.add(habitacion);
+    }
+
     //method para listar los clientes.
     public ArrayList<Cliente> getClientes() {
         return clientes;
@@ -42,5 +48,9 @@ public class Datos {
     //method para listar los reservas.
     public ArrayList<Reserva> getReservas() {
         return reservas;
+    }
+
+    public ArrayList<Habitacion> getHabitaciones() {
+        return habitaciones;
     }
 }
