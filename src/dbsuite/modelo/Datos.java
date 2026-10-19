@@ -29,6 +29,12 @@ public class Datos {
 
     //method para agregar un hotel.
     public void agregarHotel(Hotel hotel) {
+        for (Hotel hotelExistente : hoteles) {
+            if (hotelExistente.getIdHotel() == hotel.getIdHotel()) {
+                throw new IllegalArgumentException("Ya existe un hotel con ese ID");
+            }
+        }
+
         hoteles.add(hotel);
     }
 

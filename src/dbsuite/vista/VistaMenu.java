@@ -81,7 +81,11 @@ public class VistaMenu {
 
             switch (opcion) {
                 case 1:
-                    vistaHoteles.agregarHotel();
+                    try {
+                        vistaHoteles.agregarHotel();
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
                     break;
                 case 2:
                     vistaHoteles.listarHoteles();
