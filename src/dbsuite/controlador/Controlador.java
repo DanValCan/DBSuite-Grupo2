@@ -53,6 +53,11 @@ public class Controlador {
     //method para listar los hoteles.
     public ArrayList<Hotel> listarHoteles() { return datosHotel.getHoteles(); }
 
+    public Hotel buscarHotelPorId(int idHotel) {
+        return datosHotel.buscarHotelPorId(idHotel);
+    }
+
+
     //method para listar las reservas.
     public ArrayList<Reserva> listarReservas() { return datosReserva.getReservas(); }
 

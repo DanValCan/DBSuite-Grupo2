@@ -65,4 +65,23 @@ public class VistaHoteles {
             System.out.println(" ");
         }
     }
+
+    // method para buscar un hotel por su ID.
+    public void buscarHotelPorId() {
+        System.out.print("Introduce el ID del hotel: ");
+        int idHotel = scanner.nextInt();
+
+        Hotel hotel = controlador.buscarHotelPorId(idHotel);
+
+        if (hotel == null) {
+            System.out.println("No existe ningún hotel con ese ID.");
+        } else {
+            System.out.println("Hotel encontrado:");
+            System.out.println("ID: " + hotel.getIdHotel());
+            System.out.println("Nombre: " + hotel.getNombre());
+            System.out.println("Ciudad: " + hotel.getCiudad());
+            System.out.println("Código Postal: " + hotel.getCodigoPostal());
+        }
+    }
+
 }

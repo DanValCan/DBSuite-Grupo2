@@ -53,6 +53,17 @@ public class Datos {
     //method para listar los hoteles.
     public ArrayList<Hotel> getHoteles() { return hoteles; }
 
+    // method para buscar un hotel por su ID.
+    public Hotel buscarHotelPorId(int idHotel) {
+        for (Hotel hotel : hoteles) {
+            if (hotel.getIdHotel() == idHotel) {
+                return hotel;
+            }
+        }
+        return null;
+    }
+
+
     //method para listar los reservas.
     public ArrayList<Reserva> getReservas() {
         return reservas;
