@@ -63,6 +63,9 @@ public class VistaClientes {
             case 3:
                 tipoDocumento = TipoDocumento.NIE;
                 break;
+            case 0:
+                tipoDocumento = TipoDocumento.OTROS;
+                break;
             default:
                 throw new IllegalArgumentException("Tipo de documento no válido");
         }
