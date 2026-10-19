@@ -106,4 +106,18 @@ public class VistaHoteles {
             System.out.println("Error: " + e.getMessage());
         }
     }
+
+    // method para eliminar un hotel por su ID.
+    public void eliminarHotel() {
+        System.out.print("Introduce el ID del hotel que quieres eliminar: ");
+        int idHotel = scanner.nextInt();
+
+        try {
+            controlador.eliminarHotel(idHotel);
+            System.out.println("Hotel eliminado correctamente.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
 }

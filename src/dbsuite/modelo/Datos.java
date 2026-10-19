@@ -82,7 +82,16 @@ public class Datos {
         hotel.setCodigoPostal(codigoPostal);
     }
 
+    // method para eliminar un hotel por su ID.
+    public void eliminarHotel(int idHotel) {
+        Hotel hotel = buscarHotelPorId(idHotel);
 
+        if (hotel == null) {
+            throw new IllegalArgumentException("No existe ningún hotel con ese ID");
+        }
+
+        hoteles.remove(hotel);
+    }
 
     //method para listar los reservas.
     public ArrayList<Reserva> getReservas() {

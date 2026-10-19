@@ -62,6 +62,11 @@ public class Controlador {
         datosHotel.modificarHotel(idHotel, nombre, ciudad, codigoPostal);
     }
 
+    // method para eliminar un hotel por su ID.
+    public void eliminarHotel(int idHotel) {
+        datosHotel.eliminarHotel(idHotel);
+    }
+
     //method para listar las reservas.
     public ArrayList<Reserva> listarReservas() { return datosReserva.getReservas(); }
 
