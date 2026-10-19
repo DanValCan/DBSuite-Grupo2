@@ -1,6 +1,5 @@
 package dbsuite.vista;
 
-import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Hotel;
 import dbsuite.controlador.Controlador;
 
@@ -10,8 +9,8 @@ import java.util.Scanner;
 public class VistaHoteles {
 
     //Declaración Variables.
-    private Controlador controlador;
-    private Scanner scanner;
+    private final Controlador controlador;
+    private final Scanner scanner;
 
     //Constructor.
     public VistaHoteles(Controlador controlador) {
@@ -24,16 +23,14 @@ public class VistaHoteles {
 
         //int idHotel, String nombre, String ciudad, String codigoPostal
         System.out.println();
-        System.out.printf("IdHotel:");
+        System.out.print("IdHotel:");
         int idHotel = scanner.nextInt();
         scanner.nextLine();
-        System.out.printf("Nombre:");
-        String nombre = scanner.next();
-        scanner.nextLine();
-        System.out.printf("Ciudad:");
-        String ciudad = scanner.next();
-        scanner.nextLine();
-        System.out.printf("CodigoPostal:");
+        System.out.print("Nombre: ");
+        String nombre = scanner.nextLine();
+        System.out.print("Ciudad: ");
+        String ciudad = scanner.nextLine();
+        System.out.print("CodigoPostal:");
         String codigoPostal = scanner.next();
         scanner.nextLine();
 
@@ -49,7 +46,7 @@ public class VistaHoteles {
         if (hoteles.isEmpty()) {
 
             System.out.println(
-                    "\nNo existen clientes en el sistema."
+                    "\nNo existen hoteles en el sistema."
             );
 
             return;
