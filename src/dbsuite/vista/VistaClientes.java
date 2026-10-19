@@ -10,8 +10,8 @@ import java.util.Scanner;
 public class VistaClientes {
 
     //Declaración Variables.
-    private Controlador controlador;
-    private Scanner scanner;
+    private final Controlador controlador;
+    private final Scanner scanner;
 
     //Constructor.
     public VistaClientes(Controlador controlador) {
@@ -24,24 +24,24 @@ public class VistaClientes {
 
         TipoDocumento tipoDocumento;
 
-        System.out.printf("IdCliente: ");
+        System.out.print("IdCliente: ");
         int idCliente = Integer.parseInt(scanner.next());
-        System.out.printf("Nombre: ");
+        System.out.print("Nombre: ");
         String nombre = scanner.next();
         scanner.nextLine();
-        System.out.printf("Apellido: ");
+        System.out.print("Apellido: ");
         String apellido = scanner.next();
         scanner.nextLine();
-        System.out.printf("Direccion: ");
+        System.out.print("Direccion: ");
         String direccion = scanner.next();
         scanner.nextLine();
-        System.out.printf("Telefono: ");
+        System.out.print("Telefono: ");
         String telefono = scanner.next();
         scanner.nextLine();
-        System.out.printf("Email: ");
+        System.out.print("Email: ");
         String email = scanner.next();
         scanner.nextLine();
-        System.out.printf("Código Postal: ");
+        System.out.print("Código Postal: ");
         String codigoPostal = scanner.next();
         scanner.nextLine();
         System.out.println("Tipo Documento");
@@ -50,7 +50,7 @@ public class VistaClientes {
         System.out.println("2. PASAPORTE");
         System.out.println("3. NIE");
         System.out.println("0. OTROS");
-        System.out.printf("Opción: ");
+        System.out.print("Opción: ");
         int opcion = Integer.parseInt(scanner.next());
 
         switch (opcion) {
@@ -67,11 +67,16 @@ public class VistaClientes {
                 throw new IllegalArgumentException("Tipo de documento no válido");
         }
 
-        System.out.printf("Número de documento: ");
+        System.out.print("Número de documento: ");
         String numDocumento = scanner.next();
         scanner.nextLine();
 
-        controlador.agregarCliente(idCliente, nombre, apellido, direccion, telefono, email, codigoPostal, tipoDocumento, numDocumento);
+        try {
+            controlador.agregarCliente(idCliente, nombre, apellido, direccion, telefono, email, codigoPostal, tipoDocumento, numDocumento);
+            System.out.println("Cliente agregado correctamente.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
 
     }
 

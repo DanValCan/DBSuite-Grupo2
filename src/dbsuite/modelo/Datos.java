@@ -5,9 +5,9 @@ import java.util.ArrayList;
 public class Datos {
 
     //Declaración Variables.
-    private ArrayList<Cliente> clientes;
-    private ArrayList<Hotel> hoteles;
-    private ArrayList<Reserva> reservas;
+    private final ArrayList<Cliente> clientes;
+    private final ArrayList<Hotel> hoteles;
+    private final ArrayList<Reserva> reservas;
 
     //Controlador.
     public Datos() {
@@ -18,6 +18,12 @@ public class Datos {
 
     //method para agregar un cliente.
     public void agregarCliente(Cliente cliente) {
+        for (Cliente clienteExistente : clientes) {
+            if (clienteExistente.getIdCliente() == cliente.getIdCliente()) {
+                throw new IllegalArgumentException("Ya existe un cliente con ese ID");
+            }
+        }
+
         clientes.add(cliente);
     }
 
