@@ -43,8 +43,7 @@ public class VistaMenu {
                     break;
                 case 3:
                     System.out.println();
-                    System.out.println("¡¡Gestionamos los clientes!!");
-                    System.out.println();
+                    gestionClientes();
                     break;
                 case 4:
                     System.out.println();
@@ -94,5 +93,32 @@ public class VistaMenu {
 
         }while(opcion != 3);
 
+    }
+    public void gestionClientes(){
+        int opcion;
+        VistaClientes vistaClientes = new VistaClientes(controlador);
+        do {
+        System.out.println();
+        System.out.println("Gestión de Clientes");
+        System.out.println("__________________________________");
+        System.out.println("1. Agregar un cliente");
+        System.out.println("2. Listar clientes");
+        System.out.println("3. Volver al menú principal");
+        System.out.println("__________________________________");
+        System.out.printf("Opción: ");
+        opcion = Integer.parseInt(scanner.next());
+        switch (opcion) {
+            case 1:
+                vistaClientes.agregarCliente();
+                break;
+            case 2:
+                vistaClientes.listarClientes();
+                break;
+            case 3:
+                break;
+            default:
+                System.out.println("Opción no válida");
+        }
+        } while (opcion != 3);
     }
 }
