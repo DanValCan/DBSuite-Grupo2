@@ -74,7 +74,8 @@ public class VistaMenu {
             System.out.println("1. Agregar un hotel");
             System.out.println("2. Listar hoteles");
             System.out.println("3. Buscar hotel por ID");
-            System.out.println("4. Volver al menú principal");
+            System.out.println("4. Modificar hotel");
+            System.out.println("5. Volver al menú principal");
             System.out.println("__________________________________");
             System.out.print("Opción: ");
             opcion = Integer.parseInt(scanner.next());
@@ -94,12 +95,15 @@ public class VistaMenu {
                     vistaHoteles.buscarHotelPorId();
                     break;
                 case 4:
+                    vistaHoteles.modificarHotel();
+                    break;
+                case 5:
                     break;
                 default:
                     throw new IllegalArgumentException("Opción no válida");
             }
 
-        }while(opcion != 4);
+        }while(opcion != 5);
 
     }
     public void gestionClientes(){

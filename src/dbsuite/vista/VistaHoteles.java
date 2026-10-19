@@ -84,4 +84,26 @@ public class VistaHoteles {
         }
     }
 
+    // method para modificar los datos de un hotel.
+    public void modificarHotel() {
+        System.out.print("Introduce el ID del hotel que quieres modificar: ");
+        int idHotel = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.print("Nuevo nombre: ");
+        String nombre = scanner.nextLine();
+
+        System.out.print("Nueva ciudad: ");
+        String ciudad = scanner.nextLine();
+
+        System.out.print("Nuevo código postal: ");
+        String codigoPostal = scanner.nextLine();
+
+        try {
+            controlador.modificarHotel(idHotel, nombre, ciudad, codigoPostal);
+            System.out.println("Hotel modificado correctamente.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
 }

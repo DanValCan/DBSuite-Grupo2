@@ -69,6 +69,20 @@ public class Datos {
         return null;
     }
 
+    // method para modificar los datos de un hotel.
+    public void modificarHotel(int idHotel, String nombre, String ciudad, String codigoPostal) {
+        Hotel hotel = buscarHotelPorId(idHotel);
+
+        if (hotel == null) {
+            throw new IllegalArgumentException("No existe ningún hotel con ese ID");
+        }
+
+        hotel.setNombre(nombre);
+        hotel.setCiudad(ciudad);
+        hotel.setCodigoPostal(codigoPostal);
+    }
+
+
 
     //method para listar los reservas.
     public ArrayList<Reserva> getReservas() {

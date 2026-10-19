@@ -57,6 +57,10 @@ public class Controlador {
         return datosHotel.buscarHotelPorId(idHotel);
     }
 
+    // method para modificar los datos de un hotel.
+    public void modificarHotel(int idHotel, String nombre, String ciudad, String codigoPostal) {
+        datosHotel.modificarHotel(idHotel, nombre, ciudad, codigoPostal);
+    }
 
     //method para listar las reservas.
     public ArrayList<Reserva> listarReservas() { return datosReserva.getReservas(); }
