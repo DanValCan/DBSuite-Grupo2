@@ -13,6 +13,7 @@ public class Cliente
     private int idCliente;
     private String nombre;
     private String apellido;
+    private String direccion;
     private String telefono;
     private String email;
     private String codigoPostal;
@@ -20,12 +21,14 @@ public class Cliente
     private String numeroDocumento;
 
     public Cliente(int idCliente, String nombre, String apellido,
-                   String telefono, String email, String codigoPostal,
-                   TipoDocumento tipoDocumento, String numeroDocumento) {
+                   String direccion, String telefono, String email,
+                   String codigoPostal, TipoDocumento tipoDocumento,
+                   String numeroDocumento) {
 
         this.idCliente = idCliente;
         this.nombre = nombre;
         this.apellido = apellido;
+        this.direccion = direccion;
         this.telefono = telefono;
         this.email = email;
         this.codigoPostal = codigoPostal;
@@ -72,6 +75,13 @@ public class Cliente
     public void setApellido(String apellido) {
         this.apellido = apellido;
     }
+        public String getDireccion() {
+            return direccion;
+        }
+
+        public void setDireccion(String direccion) {
+            this.direccion = direccion;
+        }
 
     public String getTelefono() {
         return telefono;

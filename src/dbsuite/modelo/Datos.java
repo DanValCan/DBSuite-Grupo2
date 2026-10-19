@@ -41,6 +41,14 @@ public class Datos {
     public ArrayList<Cliente> getClientes() {
         return clientes;
     }
+    public Cliente buscarClientePorId(int idCliente) {
+        for (Cliente cliente : clientes) {
+            if (cliente.getIdCliente() == idCliente) {
+                return cliente;
+            }
+        }
+        return null;
+    }
 
     //method para listar los hoteles.
     public ArrayList<Hotel> getHoteles() { return hoteles; }

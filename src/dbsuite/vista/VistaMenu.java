@@ -6,8 +6,8 @@ import java.util.Scanner;
 
 public class VistaMenu {
 
-    private Controlador controlador;
-    private Scanner scanner;
+    private final Controlador controlador;
+    private final Scanner scanner;
 
     public VistaMenu() {
         this.controlador = new Controlador();
@@ -28,7 +28,7 @@ public class VistaMenu {
             System.out.println("4. Gestión de Reservas");
             System.out.println("5. Salir");
             System.out.println("__________________________________");
-            System.out.printf("Opción: ");
+            System.out.print("Opción: ");
             opcion = Integer.parseInt(scanner.next());
 
             switch (opcion) {
@@ -75,7 +75,7 @@ public class VistaMenu {
             System.out.println("2. Listar hoteles");
             System.out.println("3. Salir");
             System.out.println("__________________________________");
-            System.out.printf("Opción: ");
+            System.out.print("Opción: ");
             opcion = Integer.parseInt(scanner.next());
 
             switch (opcion) {
@@ -101,11 +101,12 @@ public class VistaMenu {
         System.out.println();
         System.out.println("Gestión de Clientes");
         System.out.println("__________________________________");
-        System.out.println("1. Agregar un cliente");
-        System.out.println("2. Listar clientes");
-        System.out.println("3. Volver al menú principal");
+            System.out.println("1. Agregar un cliente");
+            System.out.println("2. Listar clientes");
+            System.out.println("3. Buscar cliente por ID");
+            System.out.println("4. Volver al menú principal");
         System.out.println("__________________________________");
-        System.out.printf("Opción: ");
+        System.out.print("Opción: ");
         opcion = Integer.parseInt(scanner.next());
         switch (opcion) {
             case 1:
@@ -115,10 +116,13 @@ public class VistaMenu {
                 vistaClientes.listarClientes();
                 break;
             case 3:
+                vistaClientes.buscarClientePorId();
+                break;
+            case 4:
                 break;
             default:
                 System.out.println("Opción no válida");
         }
-        } while (opcion != 3);
+        } while (opcion != 4);
     }
 }

@@ -33,8 +33,7 @@ public class VistaClientes {
         String apellido = scanner.next();
         scanner.nextLine();
         System.out.print("Direccion: ");
-        String direccion = scanner.next();
-        scanner.nextLine();
+        String direccion = scanner.nextLine();
         System.out.print("Telefono: ");
         String telefono = scanner.next();
         scanner.nextLine();
@@ -113,6 +112,28 @@ public class VistaClientes {
             System.out.println("Tipo Documento: " + cliente.getTipoDocumento());
             System.out.println("Numero Documento: " + cliente.getNumeroDocumento());
             System.out.println(" ");
+        }
+    }
+    // Método para buscar un cliente por su ID
+    public void buscarClientePorId() {
+        System.out.print("Introduce el ID del cliente: ");
+        int idCliente = Integer.parseInt(scanner.next());
+
+        Cliente cliente = controlador.buscarClientePorId(idCliente);
+
+        if (cliente == null) {
+            System.out.println("No existe ningún cliente con ese ID.");
+        } else {
+            System.out.println("Cliente encontrado:");
+            System.out.println("ID: " + cliente.getIdCliente());
+            System.out.println("Nombre: " + cliente.getNombre());
+            System.out.println("Apellido: " + cliente.getApellido());
+            System.out.println("Dirección: " + cliente.getDireccion());
+            System.out.println("Teléfono: " + cliente.getTelefono());
+            System.out.println("Email: " + cliente.getEmail());
+            System.out.println("Código Postal: " + cliente.getCodigoPostal());
+            System.out.println("Tipo Documento: " + cliente.getTipoDocumento());
+            System.out.println("Número Documento: " + cliente.getNumeroDocumento());
         }
     }
 }

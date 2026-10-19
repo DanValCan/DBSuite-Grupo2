@@ -8,9 +8,9 @@ import java.util.ArrayList;
 public class Controlador {
 
     //Declarar Variables
-    private Datos datosCliente;
-    private Datos datosHotel;
-    private Datos datosReserva;
+    private final Datos datosCliente;
+    private final Datos datosHotel;
+    private final Datos datosReserva;
 
     //Constructor.
     public Controlador() {
@@ -22,8 +22,7 @@ public class Controlador {
     //method para agregar un cliente.
     public void agregarCliente(int idCliente, String nombre, String apellido, String direccion, String telefono, String email, String codigoPostal, TipoDocumento tipoDocumento, String numDocumento) {
 
-        Cliente cliente = new Cliente(idCliente, nombre, apellido, telefono, email,codigoPostal, tipoDocumento, numDocumento);
-
+        Cliente cliente = new Cliente(idCliente, nombre, apellido, direccion, telefono, email, codigoPostal, tipoDocumento, numDocumento);
         datosCliente.agregarCliente(cliente);
     }
 
@@ -46,6 +45,9 @@ public class Controlador {
     //method para listar los clientes.
     public ArrayList<Cliente> listarClientes() {
         return datosCliente.getClientes();
+    }
+    public Cliente buscarClientePorId(int idCliente) {
+        return datosCliente.buscarClientePorId(idCliente);
     }
 
     //method para listar los hoteles.
