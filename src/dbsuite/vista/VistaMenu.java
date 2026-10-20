@@ -112,35 +112,49 @@ public class VistaMenu {
         }while(opcion != 6);
 
     }
-    public void gestionClientes(){
+
+    public void gestionClientes() {
         int opcion;
         VistaClientes vistaClientes = new VistaClientes(controlador);
+
         do {
-        System.out.println();
-        System.out.println("Gestión de Clientes");
-        System.out.println("__________________________________");
+            System.out.println();
+            System.out.println("Gestión de Clientes");
+            System.out.println("__________________________________");
             System.out.println("1. Agregar un cliente");
             System.out.println("2. Listar clientes");
             System.out.println("3. Buscar cliente por ID");
-            System.out.println("4. Volver al menú principal");
-        System.out.println("__________________________________");
-        System.out.print("Opción: ");
-        opcion = Integer.parseInt(scanner.next());
-        switch (opcion) {
-            case 1:
-                vistaClientes.agregarCliente();
-                break;
-            case 2:
-                vistaClientes.listarClientes();
-                break;
-            case 3:
-                vistaClientes.buscarClientePorId();
-                break;
-            case 4:
-                break;
-            default:
-                System.out.println("Opción no válida");
-        }
-        } while (opcion != 4);
+            System.out.println("4. Modificar cliente");
+            System.out.println("5. Eliminar cliente");
+            System.out.println("6. Volver al menú principal");
+            System.out.println("__________________________________");
+            System.out.print("Opción: ");
+
+            opcion = Integer.parseInt(scanner.next());
+
+            switch (opcion) {
+                case 1:
+                    vistaClientes.agregarCliente();
+                    break;
+                case 2:
+                    vistaClientes.listarClientes();
+                    break;
+                case 3:
+                    vistaClientes.buscarClientePorId();
+                    break;
+                case 4:
+                    vistaClientes.modificarCliente();
+                    break;
+                case 5:
+                    vistaClientes.eliminarCliente();
+                    break;
+                case 6:
+                    break;
+                default:
+                    System.out.println("Opción no válida");
+            }
+
+        } while (opcion != 6);
     }
+
 }

@@ -46,13 +46,31 @@ public class Controlador {
     public ArrayList<Cliente> listarClientes() {
         return datosCliente.getClientes();
     }
+
+    // method para buscar un cliente por su ID.
     public Cliente buscarClientePorId(int idCliente) {
         return datosCliente.buscarClientePorId(idCliente);
+    }
+
+    // method para modificar los datos de un cliente.
+    public void modificarCliente(int idCliente, String nombre, String apellido,
+                                 String direccion, String telefono, String email,
+                                 String codigoPostal, TipoDocumento tipoDocumento,
+                                 String numeroDocumento) {
+
+        datosCliente.modificarCliente(idCliente, nombre, apellido, direccion,
+                telefono, email, codigoPostal, tipoDocumento, numeroDocumento);
+    }
+
+    // method para eliminar un cliente por su ID.
+    public void eliminarCliente(int idCliente) {
+        datosCliente.eliminarCliente(idCliente);
     }
 
     //method para listar los hoteles.
     public ArrayList<Hotel> listarHoteles() { return datosHotel.getHoteles(); }
 
+    // method para buscar un hotel por su ID.
     public Hotel buscarHotelPorId(int idHotel) {
         return datosHotel.buscarHotelPorId(idHotel);
     }

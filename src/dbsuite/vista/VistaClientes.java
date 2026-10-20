@@ -136,4 +136,94 @@ public class VistaClientes {
             System.out.println("Número Documento: " + cliente.getNumeroDocumento());
         }
     }
+    // method para modificar los datos de un cliente.
+    public void modificarCliente() {
+
+        System.out.print("Introduce el ID del cliente que deseas modificar: ");
+        int idCliente = Integer.parseInt(scanner.nextLine());
+
+        Cliente cliente = controlador.buscarClientePorId(idCliente);
+
+        if (cliente == null) {
+            System.out.println("No existe ningún cliente con ese ID.");
+            return;
+        }
+
+        System.out.println("Introduce los nuevos datos del cliente:");
+
+        System.out.print("Nombre: ");
+        String nombre = scanner.nextLine();
+
+        System.out.print("Apellido: ");
+        String apellido = scanner.nextLine();
+
+        System.out.print("Dirección: ");
+        String direccion = scanner.nextLine();
+
+        System.out.print("Teléfono: ");
+        String telefono = scanner.nextLine();
+
+        System.out.print("Email: ");
+        String email = scanner.nextLine();
+
+        System.out.print("Código Postal: ");
+        String codigoPostal = scanner.nextLine();
+
+        System.out.println("Tipo de documento:");
+        System.out.println("1. DNI");
+        System.out.println("2. PASAPORTE");
+        System.out.println("3. NIE");
+        System.out.println("0. OTROS");
+        System.out.print("Opción: ");
+
+        int opcion = Integer.parseInt(scanner.nextLine());
+
+        TipoDocumento tipoDocumento;
+
+        switch (opcion) {
+            case 1:
+                tipoDocumento = TipoDocumento.DNI;
+                break;
+            case 2:
+                tipoDocumento = TipoDocumento.PASAPORTE;
+                break;
+            case 3:
+                tipoDocumento = TipoDocumento.NIE;
+                break;
+            case 0:
+                tipoDocumento = TipoDocumento.OTROS;
+                break;
+            default:
+                System.out.println("Tipo de documento no válido.");
+                return;
+        }
+
+        System.out.print("Número de documento: ");
+        String numeroDocumento = scanner.nextLine();
+
+        try {
+            controlador.modificarCliente(idCliente, nombre, apellido,
+                    direccion, telefono, email, codigoPostal,
+                    tipoDocumento, numeroDocumento);
+
+            System.out.println("Cliente modificado correctamente.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+    // method para eliminar un cliente por su ID.
+    public void eliminarCliente() {
+
+        System.out.print("Introduce el ID del cliente que deseas eliminar: ");
+        int idCliente = Integer.parseInt(scanner.nextLine());
+
+        try {
+            controlador.eliminarCliente(idCliente);
+            System.out.println("Cliente eliminado correctamente.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
 }

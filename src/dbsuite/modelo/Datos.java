@@ -47,6 +47,8 @@ public class Datos {
     public ArrayList<Cliente> getClientes() {
         return clientes;
     }
+
+    // method para buscar un cliente por su ID.
     public Cliente buscarClientePorId(int idCliente) {
         for (Cliente cliente : clientes) {
             if (cliente.getIdCliente() == idCliente) {
@@ -55,7 +57,38 @@ public class Datos {
         }
         return null;
     }
+    // method para modificar los datos de un cliente.
+    public void modificarCliente(int idCliente, String nombre, String apellido,
+                                 String direccion, String telefono, String email,
+                                 String codigoPostal, TipoDocumento tipoDocumento,
+                                 String numeroDocumento) {
 
+        Cliente cliente = buscarClientePorId(idCliente);
+
+        if (cliente == null) {
+            throw new IllegalArgumentException("No existe ningún cliente con ese ID");
+        }
+
+        cliente.setNombre(nombre);
+        cliente.setApellido(apellido);
+        cliente.setDireccion(direccion);
+        cliente.setTelefono(telefono);
+        cliente.setEmail(email);
+        cliente.setCodigoPostal(codigoPostal);
+        cliente.setTipoDocumento(tipoDocumento);
+        cliente.setNumeroDocumento(numeroDocumento);
+    }
+
+    // method para eliminar un cliente por su ID.
+    public void eliminarCliente(int idCliente) {
+        Cliente cliente = buscarClientePorId(idCliente);
+
+        if (cliente == null) {
+            throw new IllegalArgumentException("No existe ningún cliente con ese ID");
+        }
+
+        clientes.remove(cliente);
+    }
     //method para listar los hoteles.
     public ArrayList<Hotel> getHoteles() { return hoteles; }
 
