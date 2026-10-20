@@ -118,7 +118,7 @@ public class VistaReserva {
 
         System.out.println("    * Reserva añadida con éxito *");
 
-    }
+    } //modificar por crear reserva.
     public void listarReservas() {
 
         ArrayList<Reserva> reservas = controladorReservas.listarReservas();
@@ -150,6 +150,8 @@ public class VistaReserva {
             System.out.println();
             System.out.println(" ");
         }
-    }
+    } //modificar por consultar reserva.
+    public void modificarReserva() {}
+    public void cancelarReserva() {}
 
 }

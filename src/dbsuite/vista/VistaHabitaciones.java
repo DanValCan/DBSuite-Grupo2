@@ -139,7 +139,6 @@ public class VistaHabitaciones {
                 );
             }
     }
-
     public void filtrarCapacidad() {}
 
 }

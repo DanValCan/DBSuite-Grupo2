@@ -59,4 +59,8 @@ public class ControladorHabitaciones {
         }
         return null;
     }
+    public Habitacion filtrarHabitacionesCapacidad(){
+        for (Habitacion h : datosHabitacion.getHabitaciones()) {}
+        return null;
+    }
 }

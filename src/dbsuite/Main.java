@@ -5,7 +5,6 @@ import dbsuite.controlador.ControladorHabitaciones;
 import dbsuite.controlador.ControladorHoteles;
 import dbsuite.controlador.ControladorReservas;
 import dbsuite.modelo.Datos;
-import dbsuite.vista.VistaClientes;
 import dbsuite.vista.VistaMenu;
 
 public class Main{

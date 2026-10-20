@@ -36,4 +36,9 @@ public class ControladorReservas {
     public ArrayList<Reserva> listarReservas() {
         return datosReserva.getReservas();
     }
+    public void modificarReserva() {}
+    public void cancelarReserva() {}
+    public void buscarReservaCliente() {}
+    public void buscarReservaHotel() {}
+    public void buscarReservaEstado() {}
 }

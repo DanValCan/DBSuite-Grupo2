@@ -80,5 +80,16 @@ public class VistaHoteles {
             System.out.println("        + Código Postal: " + hotel.getCodigoPostal());
         }
     }
+    public void mostrarHoteles() {
+        System.out.println();
+    }
+    public void buscarHotelesCiudad(String ciudad) {}
+    public void mostrarHabitacionesDisponibles() {
+        System.out.println();
+    }
+    public void mostrarHabitacionesCategoria(String categoria) {}
+    public void mostrarNumeroHabitacionesDisponibles() {
+        System.out.println();
+    }
 
 }

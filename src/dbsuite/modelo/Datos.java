@@ -2,7 +2,6 @@ package dbsuite.modelo;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 
 public class Datos
 {
@@ -47,19 +46,74 @@ public class Datos
         this.habitaciones = habitaciones;
     }
 
-//--MÉTODOS------------------------------------------------------------------------------------------------------------
+//--TO STRING----------------------------------------------------------------------------------------------------------
+    @Override
+    public String toString() {
+        return "Datos{" +
+                "clientes=" + clientes +
+                ", hoteles=" + hoteles +
+                ", reservas=" + reservas +
+                ", habitaciones=" + habitaciones +
+                '}';
+    }
+
+//--MÉTODOS DE CLIENTE-------------------------------------------------------------------------------------------------
     public void agregarCliente(Cliente cliente) {
         clientes.add(cliente);
     }
+    /*public Cliente buscarClientePorNombreApellido(String criterio) {
+
+        for (Cliente cliente : clientes) {
+
+            if (cliente.getNombre().equalsIgnoreCase(criterio)) {
+                return cliente;
+            } else if (cliente.getApellido().equalsIgnoreCase(criterio)) {
+                return cliente;
+            }
+        }
+
+        return null;
+    }*/
+    public ArrayList<Cliente> buscarClientePorNombreApellido(String criterio) {
+
+        ArrayList<Cliente> resultados = new ArrayList<>();
+
+        for (Cliente cliente : clientes) {
+
+            if (cliente.getNombre().equalsIgnoreCase(criterio) || cliente.getApellido().equalsIgnoreCase(criterio)) {
+
+                resultados.add(cliente);
+
+            }
+        }
+
+        return resultados;
+    }
+    public void modificarCliente(Cliente cliente) {}
+    public void eliminarCliente(int idCliente) {}
+
+//--MÉTODOS DE HOTEL---------------------------------------------------------------------------------------------------
     public void agregarHotel(Hotel hotel) {
         hoteles.add(hotel);
     }
-    public void agregarReserva(Reserva reserva) {
-        reservas.add(reserva);
-    }
+    public void buscarHotelCiudad(int idHotel) {}
+    public void obtenerHabitacionesHotel(Hotel hotel) {}
+
+//--MÉTODOS DE HABITACIÓN----------------------------------------------------------------------------------------------
+    public void buscarDisponibilidadPorFechas(int idFechas) {}
+    public void filtrarCapacidad() {}
     public void agregarHabitacion(Habitacion habitacion) {
         habitaciones.add(habitacion);
     }
+
+//--MÉTODOS DE Reserva-------------------------------------------------------------------------------------------------
+    public void agregarReserva(Reserva reserva) {
+        reservas.add(reserva);
+    }
+    public void cancelarReserva() {}
+    public void modificarReserva(Reserva reserva) {}
+    public void comprobarDisponibilidad(int idFechas) {}
+    public void buscarReservas(int idFechas) {}
     public ArrayList<Habitacion> buscarDisponibilidadPorFechas(LocalDate fechaEntrada, LocalDate fechaSalida) {
 
         ArrayList<Habitacion> disponibles = new ArrayList<>();
@@ -102,6 +156,20 @@ public class Datos
                 )
         );
 
+        clientes.add(
+                new Cliente(
+                        2,
+                        "Juan",
+                        "Palomo",
+                        "444222555",
+                        "juan@palomo.com",
+                        "08800",
+                        TipoDocumento.NIE,
+                        "X12345678"
+                )
+        );
+
+
         hoteles.add(
                 new Hotel(
                         1,
@@ -133,15 +201,5 @@ public class Datos
                 )
         );
     }
-
-//--TO STRING----------------------------------------------------------------------------------------------------------
-    @Override
-    public String toString() {
-        return "Datos{" +
-                "clientes=" + clientes +
-                ", hoteles=" + hoteles +
-                ", reservas=" + reservas +
-                ", habitaciones=" + habitaciones +
-                '}';
-    }
 }
+

@@ -4,7 +4,6 @@ import dbsuite.controlador.ControladorClientes;
 import dbsuite.controlador.ControladorHabitaciones;
 import dbsuite.controlador.ControladorHoteles;
 import dbsuite.controlador.ControladorReservas;
-import dbsuite.modelo.Datos;
 
 import java.util.Scanner;
 
@@ -75,7 +74,7 @@ public class VistaMenu {
             System.out.println("|    4. Gestión de habitaciones     |");
             System.out.println("|    5. Salir                       |");
             System.out.println("-------------------------------------");
-            System.out.printf ("     #  Opción: ");
+            System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
 
             switch (opcion) {
@@ -115,7 +114,7 @@ public class VistaMenu {
             System.out.println("|    2. Listar hoteles              |");
             System.out.println("|    3. Salir                       |");
             System.out.println("-------------------------------------");
-            System.out.printf ("     #  Opción: ");
+            System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
 
             switch (opcion) {
@@ -145,12 +144,13 @@ public class VistaMenu {
         do{
             System.out.println();
             System.out.println("         Gestión Clientes ");
-            System.out.println("_____________________________________");
-            System.out.println("|    1. Agregar cliente             |");
-            System.out.println("|    2. Listar clientes             |");
-            System.out.println("|    3. Salir                       |");
-            System.out.println("-------------------------------------");
-            System.out.printf ("     #  Opción: ");
+            System.out.println("________________________________________________ ");
+            System.out.println("|    1. Agregar cliente                         |");
+            System.out.println("|    2. Listar clientes                         |");
+            System.out.println("|    3. Buscar cliente por nombre o apellido    |");
+            System.out.println("|    4. Salir                                   |");
+            System.out.println("-_______________________________________________ ");
+            System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
 
             switch (opcion) {
@@ -161,9 +161,13 @@ public class VistaMenu {
                     vistaClientes.listarClientes();
                     break;
                 case 3:
+                    vistaClientes.buscarClientePorNombreApellido();
+                    break;
+                case 4:
                     System.out.println();
                     System.out.println("            ¡¡ADIOS!!   ");
-                    break;
+                    return;
+
                 default:
                     System.out.println();
                     System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");
@@ -185,7 +189,7 @@ public class VistaMenu {
             System.out.println("|    2. Listar reservas             |");
             System.out.println("|    3. Salir                       |");
             System.out.println("-------------------------------------");
-            System.out.printf ("     #  Opción: ");
+            System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
 
             switch (opcion) {
@@ -220,7 +224,7 @@ public class VistaMenu {
             System.out.println("|    2. Listar habitaciones         |");
             System.out.println("|    3. Salir                       |");
             System.out.println("-------------------------------------");
-            System.out.printf ("     #  Opción: ");
+            System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
 
             switch (opcion) {

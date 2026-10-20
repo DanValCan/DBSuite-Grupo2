@@ -19,22 +19,18 @@ public class DobleTerraza extends Habitacion
     }
 
 //--GETTERS------------------------------------------------------------------------------------------------------------
-    public boolean isBalcon()
-    {
+    public boolean isBalcon() {
         return balcon;
     }
-    public boolean isTerraza()
-    {
+    public boolean isTerraza() {
         return terraza;
     }
 
 //--SETTERS------------------------------------------------------------------------------------------------------------
-    public void setBalcon(boolean balcon)
-    {
+    public void setBalcon(boolean balcon) {
         this.balcon = balcon;
     }
-    public void setTerraza(boolean terraza)
-    {
+    public void setTerraza(boolean terraza) {
         this.terraza = terraza;
     }
 
