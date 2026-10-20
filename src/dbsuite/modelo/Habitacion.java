@@ -82,4 +82,5 @@ public abstract class Habitacion
     public void removeReserva(Reserva reserva) {
         reservas.remove(reserva);
     }
+    public abstract double calcularPrecio(int noches, int numeroPersonas);
 }

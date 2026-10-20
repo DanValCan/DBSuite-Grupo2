@@ -11,7 +11,7 @@ public class ControladorHoteles {
     private Datos datosHotel = new Datos();
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public ControladorHoteles() {
+    public ControladorHoteles(Datos datosHotel) {
         this.datosHotel = datosHotel;
     }
 

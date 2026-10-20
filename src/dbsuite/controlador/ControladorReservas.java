@@ -1,5 +1,6 @@
 package dbsuite.controlador;
 
+import dbsuite.modelo.Habitacion;
 import dbsuite.modelo.Reserva;
 import dbsuite.modelo.Datos;
 import dbsuite.modelo.EstadoReserva;
@@ -13,7 +14,7 @@ public class ControladorReservas {
     private Datos datosReserva = new Datos();
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public ControladorReservas() {
+    public ControladorReservas(Datos datosReserva) {
         this.datosReserva = datosReserva;
     }
 
@@ -28,12 +29,11 @@ public class ControladorReservas {
     }
 
 //--MÉTODOS---------------------------------------------------------------------------------------------------------
-    public void agregarReserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas, double importeTotal, EstadoReserva estadoReserva) {
-        Reserva reserva = new Reserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
+    public void agregarReserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas, /*double importeTotal,*/ EstadoReserva estadoReserva, ArrayList<Habitacion> habitaciones) {
+        Reserva reserva = new Reserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, /*importeTotal,*/ estadoReserva, habitaciones);
         datosReserva.agregarReserva(reserva);
     }
     public ArrayList<Reserva> listarReservas() {
         return datosReserva.getReservas();
     }
-
 }

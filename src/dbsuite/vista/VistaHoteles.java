@@ -9,18 +9,18 @@ import java.util.Scanner;
 public class VistaHoteles {
 
 //--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
-    private ControladorHoteles controlador;
+    private ControladorHoteles controladorHoteles;
     private Scanner scanner;
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public VistaHoteles(ControladorHoteles controlador) {
-        this.controlador = controlador;
+    public VistaHoteles(ControladorHoteles controladorHoteles) {
+        this.controladorHoteles = controladorHoteles;
         this.scanner = new Scanner(System.in);
     }
 
 //--GETTERS------------------------------------------------------------------------------------------------------------
     public ControladorHoteles getControlador() {
-        return controlador;
+        return controladorHoteles;
     }
     public Scanner getScanner() {
         return scanner;
@@ -28,7 +28,7 @@ public class VistaHoteles {
 
 //--SETTERS------------------------------------------------------------------------------------------------------------
     public void setControlador(ControladorHoteles controlador) {
-        this.controlador = controlador;
+        this.controladorHoteles = controlador;
     }
     public void setScanner(Scanner scanner) {
         this.scanner = scanner;
@@ -52,11 +52,11 @@ public class VistaHoteles {
         String codigoPostal = scanner.next();
         scanner.nextLine();
 
-        controlador.agregarHotel(idHotel, nombre, ciudad, codigoPostal);
+        controladorHoteles.agregarHotel(idHotel, nombre, ciudad, codigoPostal);
     }
     public void listarHoteles() {
 
-        ArrayList<Hotel> hoteles = controlador.listarHoteles();
+        ArrayList<Hotel> hoteles = controladorHoteles.listarHoteles();
 
         if (hoteles.isEmpty()) {
 

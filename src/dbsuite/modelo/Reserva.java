@@ -1,7 +1,7 @@
 package dbsuite.modelo;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,17 +18,18 @@ public class Reserva
     private LocalDate fechaEntrada;
     private LocalDate fechaSalida;
     private int numeroPersonas;
-    private double importeTotal;
+    //private double importeTotal;
     private EstadoReserva estado;
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public Reserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas, double importeTotal, EstadoReserva estado) {
+    public Reserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas /*double importeTotal*/, EstadoReserva estado, ArrayList<Habitacion> habitaciones) {
         this.idReserva = idReserva;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
         this.numeroPersonas = numeroPersonas;
-        this.importeTotal = importeTotal;
+        //this.importeTotal = importeTotal;
         this.estado = estado;
+        this.habitaciones = habitaciones;
     }
 
 //--GETTERS------------------------------------------------------------------------------------------------------------
@@ -53,9 +54,9 @@ public class Reserva
     public int getNumeroPersonas() {
         return numeroPersonas;
     }
-    public double getImporteTotal() {
+    /*public double getImporteTotal() {
         return importeTotal;
-    }
+    }*/
     public EstadoReserva getEstado() {
         return estado;
     }
@@ -83,9 +84,9 @@ public class Reserva
     public void setNumeroPersonas(int numeroPersonas) {
         this.numeroPersonas = numeroPersonas;
     }
-    public void setImporteTotal(double importeTotal) {
+    /*public void setImporteTotal(double importeTotal) {
         this.importeTotal = importeTotal;
-    }
+    }*/
     public void setEstado(EstadoReserva estado) {
         this.estado = estado;
     }
@@ -101,13 +102,13 @@ public class Reserva
                 ", fechaEntrada=" + fechaEntrada +
                 ", fechaSalida=" + fechaSalida +
                 ", numeroPersonas=" + numeroPersonas +
-                ", importeTotal=" + importeTotal +
+                //", importeTotal=" + importeTotal +
                 ", estado=" + estado +
                 '}';
     }
 
 //--MÉTODOS------------------------------------------------------------------------------------------------------------
-    public void addHabitacion(Habitacion habitacion) {
+    /*public void addHabitacion(Habitacion habitacion) {
         habitaciones.add(habitacion);
     }
     public void removeHabitacion(Habitacion habitacion) {
@@ -121,5 +122,31 @@ public class Reserva
                 DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         return fecha.format(formato);
+    }*/
+    public double calcularImporteTotal() {
+
+        long noches = ChronoUnit.DAYS.between(fechaEntrada, fechaSalida);
+
+        System.out.println("Tamaño de habitaciones: " + habitaciones.size());
+        System.out.println("Número de noches: " + noches);
+
+        for (Habitacion h : habitaciones) {
+            System.out.println("Precio noche: " + h.getPrecioPorNoche());
+        }
+
+        double importeTotal = 0.0;
+
+        for (Habitacion habitacion : habitaciones) {
+
+            importeTotal += habitacion.calcularPrecio(
+                    (int) noches,
+                    numeroPersonas);
+        }
+
+        return importeTotal;
+    }
+
+    public void agregarHabitacion(Habitacion habitacion) {
+        this.habitaciones.add(habitacion);
     }
 }

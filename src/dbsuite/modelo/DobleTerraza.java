@@ -2,6 +2,10 @@ package dbsuite.modelo;
 
 public class DobleTerraza extends Habitacion
 {
+    @Override
+    public double calcularPrecio(int noches, int numeroPersonas) {
+        return getPrecioPorNoche() * noches;
+    }
 
 //--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
     private boolean balcon;

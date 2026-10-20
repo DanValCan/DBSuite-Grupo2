@@ -16,7 +16,7 @@ public class VistaHabitaciones {
 
     //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
     public VistaHabitaciones(ControladorHabitaciones controladorHabitaciones) {
-        this.controladorHabitaciones = new ControladorHabitaciones();
+        this.controladorHabitaciones = controladorHabitaciones;
         this.scanner = new Scanner(System.in);
     }
 

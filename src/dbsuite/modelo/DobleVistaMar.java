@@ -3,6 +3,11 @@ package dbsuite.modelo;
 public class DobleVistaMar extends Habitacion
 {
 
+    @Override
+    public double calcularPrecio(int noches, int personas) {
+        return getPrecioPorNoche() * noches * 1.15;
+    }
+
     //--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
     private boolean playaGrande;
     private boolean playaPequena;

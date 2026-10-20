@@ -4,6 +4,7 @@ import dbsuite.controlador.ControladorClientes;
 import dbsuite.controlador.ControladorHabitaciones;
 import dbsuite.controlador.ControladorHoteles;
 import dbsuite.controlador.ControladorReservas;
+import dbsuite.modelo.Datos;
 
 import java.util.Scanner;
 
@@ -17,14 +18,15 @@ public class VistaMenu {
     private Scanner scanner;
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public VistaMenu() {
-        this.controladorHoteles = new ControladorHoteles();
-        this.controladorClientes = new ControladorClientes();
-        this.controladorReservas = new ControladorReservas();
-        this.scanner = new Scanner(System.in);
+    public VistaMenu(ControladorClientes controladorClientes,ControladorHabitaciones controladorHabitaciones,ControladorHoteles controladorHoteles, ControladorReservas controladorReservas) {
+        this.controladorHoteles = controladorHoteles;
+        this.controladorClientes = controladorClientes;
+        this.controladorHabitaciones = controladorHabitaciones;
+        this.controladorReservas = controladorReservas;
+        this.scanner = scanner = new Scanner(System.in);
     }
 
-//--GETTERS------------------------------------------------------------------------------------------------------------
+    //--GETTERS------------------------------------------------------------------------------------------------------------
     public ControladorHoteles getControladorHoteles() {
         return controladorHoteles;
     }

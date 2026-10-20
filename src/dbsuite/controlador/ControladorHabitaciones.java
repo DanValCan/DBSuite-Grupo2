@@ -1,6 +1,8 @@
 package dbsuite.controlador;
 
-import dbsuite.modelo.*;
+import dbsuite.modelo.Habitacion;
+import dbsuite.modelo.Datos;
+import dbsuite.modelo.Reserva;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -12,7 +14,7 @@ public class ControladorHabitaciones {
     private Datos datosHabitacion = new Datos();
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public ControladorHabitaciones() {
+    public ControladorHabitaciones(Datos datosHabitacion) {
         this.datosHabitacion = datosHabitacion;
     }
 
@@ -32,7 +34,12 @@ public class ControladorHabitaciones {
             @Override
             public List<Reserva> getReservas() {
                 return super.getReservas();
-            };
+            }
+
+            @Override
+            public double calcularPrecio(int noches, int numeroPersonas) {
+                return precioPorNoche * noches;
+            }
         };
         datosHabitacion.agregarHabitacion(habitacion);
     }
@@ -42,5 +49,14 @@ public class ControladorHabitaciones {
     public ArrayList<Habitacion> buscarDisponibilidadPorFechas(LocalDate fechaEntrada, LocalDate fechaSalida) {
         return datosHabitacion.buscarDisponibilidadPorFechas(fechaEntrada,fechaSalida);
     }
+    public Habitacion buscarHabitacionPorId(int idHabitacion) {
 
+        for (Habitacion h : datosHabitacion.getHabitaciones()) {
+
+            if (h.getIdHabitacion() == idHabitacion) {
+                return h; // ¡La encontró! La devuelve
+            }
+        }
+        return null;
+    }
 }

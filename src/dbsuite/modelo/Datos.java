@@ -2,6 +2,7 @@ package dbsuite.modelo;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Datos
 {
@@ -84,6 +85,53 @@ public class Datos
         }
 
         return disponibles;
+    }
+
+    public void cargarDatosPrueba() {
+
+        clientes.add(
+                new Cliente(
+                        1,
+                        "Pepito",
+                        "Palotes",
+                        "666111222",
+                        "pepito@palotes.com",
+                        "07010",
+                        TipoDocumento.DNI,
+                        "12345678A"
+                )
+        );
+
+        hoteles.add(
+                new Hotel(
+                        1,
+                        "Hotel Desilusión",
+                        "Palma",
+                        "07010"
+                )
+        );
+
+        habitaciones.add(
+                new DobleTerraza(
+                        true,
+                        true,
+                        1,
+                        101,
+                        2,
+                        120.0
+                )
+        );
+
+        Habitacion habitacionPrueba = new DobleTerraza(true, true, 1, 101, 2, 120.0);
+
+        ArrayList<Habitacion> listaHabitacionesReserva = new ArrayList<>();
+        listaHabitacionesReserva.add(habitacionPrueba);
+
+        reservas.add(
+                new Reserva(1,LocalDate.of(2026,10,21), LocalDate.of(2026, 10, 23),2, EstadoReserva.CONFIRMADA,
+                        listaHabitacionesReserva
+                )
+        );
     }
 
 //--TO STRING----------------------------------------------------------------------------------------------------------

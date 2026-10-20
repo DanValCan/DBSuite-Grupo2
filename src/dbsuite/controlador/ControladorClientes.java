@@ -12,7 +12,7 @@ public class ControladorClientes {
     private Datos datosCliente = new Datos();
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public ControladorClientes() {
+    public ControladorClientes(Datos datosCliente) {
         this.datosCliente = datosCliente;
     }
 
