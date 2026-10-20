@@ -93,7 +93,7 @@ public class VistaClientes {
         String numDocumento = scanner.next();
         scanner.nextLine();
 
-        controladorClientes.agregarCliente(idCliente, nombre, apellido, direccion, telefono, email, codigoPostal, tipoDocumento, numDocumento);
+        controladorClientes.agregarCliente(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numDocumento);
 
     }
     public void listarClientes() {
@@ -201,7 +201,98 @@ public class VistaClientes {
             }
         }
     }
-    public void modificarCliente(int idReserva) {}
+    public void modificarCliente() {
+
+        System.out.println();
+        System.out.println("        === MODIFICAR CLIENTE ===");
+        System.out.println();
+        System.out.print("       Nombre o apellido del cliente: ");
+        String criterio = scanner.nextLine();
+
+        ArrayList<Cliente> resultado= controladorClientes.buscarClientePorNombreApellido(criterio);
+
+        if (resultado.isEmpty()) {
+
+            System.out.println("Cliente no encontrado.");
+            return;
+        }
+
+        for (Cliente cliente : resultado) {
+
+            System.out.println();
+            System.out.println("        + IdCliente: " + cliente.getIdCliente());
+            System.out.println("        + Nombre: " + cliente.getNombre());
+            System.out.println("        + Apellido: " + cliente.getApellido());
+            System.out.println("        + Teléfono: " + cliente.getTelefono());
+            System.out.println("        + Email: " + cliente.getEmail());
+            System.out.println("        + Código Postal: " + cliente.getCodigoPostal());
+            System.out.println("        + Tipo Documento: " + cliente.getTipoDocumento());
+            System.out.println("        + Numero Documento: " + cliente.getNumeroDocumento());
+            System.out.println();
+        }
+
+        System.out.print("          Id del cliente a modificar: ");
+
+        int idCliente = Integer.parseInt(scanner.nextLine());
+
+        for (Cliente cliente : resultado) {
+
+            if (cliente.getIdCliente() == idCliente) {
+
+                System.out.println();
+                System.out.println("            Tipo de dato a modificar            ");
+                System.out.println(" ______________________________________________ ");
+                System.out.println("|        1. Modificar nombre                   |");
+                System.out.println("|        2. Modificar Apellido                 |");
+                System.out.println("|        3. Modificar Teléfono                 |");
+                System.out.println("|        4. Modificar Email                    |");
+                System.out.println("|        5. Modificar Código Postal            |");
+                System.out.println("|        6. Salir                              |");
+                System.out.println(" ______________________________________________ ");
+                System.out.println();
+                System.out.print("           #  Opción: ");
+                int opcion = Integer.parseInt(scanner.nextLine());
+
+                switch (opcion){
+                    case 1:
+                        System.out.print("      Nuevo Nombre: ");
+                        cliente.setNombre(scanner.nextLine());
+                        break;
+                    case 2:
+                        System.out.print("  Nuevo Apellido: ");
+                        cliente.setApellido(scanner.nextLine());
+                        break;
+                    case 3:
+                        System.out.print("      Nuevo teléfono: ");
+                        cliente.setTelefono(scanner.nextLine());
+                        break;
+                    case 4:
+                        System.out.print("      Nuevo email: ");
+                        cliente.setEmail(scanner.nextLine());
+                        break;
+                    case 5:
+                        System.out.print("      Nuevo código de postal: ");
+                        cliente.setCodigoPostal(scanner.nextLine());
+                        break;
+                    case 6:
+
+                        return;
+
+                    default:
+                        System.out.println();
+                        System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");
+                }
+
+                System.out.println();
+                System.out.println("        ¡¡CLIENTE MODIFICADO CORRECTAMENTE!!    ");
+
+                return;
+            }
+        }
+
+        System.out.println();
+        System.out.println("        ¡¡NO EXISTE UN CLIENTE CON ESE ID!!    ");
+    }
     public void eliminarCliente(int idCliente) {}
     public void mostrarReservasCliente(int idCliente) {}
 }

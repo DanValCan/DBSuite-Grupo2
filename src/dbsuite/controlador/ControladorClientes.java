@@ -27,8 +27,8 @@ public class ControladorClientes {
     }
 
     //--MÉTODOS------------------------------------------------------------------------------------------------------------
-    public void agregarCliente(int idCliente, String nombre, String apellido, String direccion, String telefono, String email, String codigoPostal, TipoDocumento tipoDocumento, String numDocumento) {
-        Cliente cliente = new Cliente(idCliente, nombre, apellido, telefono, email,codigoPostal, tipoDocumento, numDocumento);
+    public void agregarCliente(int idCliente, String nombre, String apellido, String telefono, String email, String codigoPostal, TipoDocumento tipoDocumento, String numDocumento) {
+        Cliente cliente = new Cliente(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numDocumento);
         datosCliente.agregarCliente(cliente);
     }
     public ArrayList<Cliente> listarClientes() {
@@ -37,7 +37,9 @@ public class ControladorClientes {
     public ArrayList<Cliente> buscarClientePorNombreApellido(String criterio) {
         return datosCliente.buscarClientePorNombreApellido(criterio);
     }
-    public void modificarCliente(int idCliente) {}
+    /*public void modificarCliente(String nombre, String apellido, String telefono, String email) {
+        datosCliente.modificarCliente();
+    }*/
     public void eliminarCliente(int idCliente) {}
     public void consultarReservasCliente(int idCliente) {}
 }

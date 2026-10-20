@@ -61,19 +61,6 @@ public class Datos
     public void agregarCliente(Cliente cliente) {
         clientes.add(cliente);
     }
-    /*public Cliente buscarClientePorNombreApellido(String criterio) {
-
-        for (Cliente cliente : clientes) {
-
-            if (cliente.getNombre().equalsIgnoreCase(criterio)) {
-                return cliente;
-            } else if (cliente.getApellido().equalsIgnoreCase(criterio)) {
-                return cliente;
-            }
-        }
-
-        return null;
-    }*/
     public ArrayList<Cliente> buscarClientePorNombreApellido(String criterio) {
 
         ArrayList<Cliente> resultados = new ArrayList<>();
@@ -89,7 +76,9 @@ public class Datos
 
         return resultados;
     }
-    public void modificarCliente(Cliente cliente) {}
+    /*public void modificarCliente() {
+        clientes.remove();
+    }*/
     public void eliminarCliente(int idCliente) {}
 
 //--MÉTODOS DE HOTEL---------------------------------------------------------------------------------------------------

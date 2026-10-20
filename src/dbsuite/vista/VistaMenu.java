@@ -148,7 +148,8 @@ public class VistaMenu {
             System.out.println("|    1. Agregar cliente                         |");
             System.out.println("|    2. Listar clientes                         |");
             System.out.println("|    3. Buscar cliente por nombre o apellido    |");
-            System.out.println("|    4. Salir                                   |");
+            System.out.println("|    4. Modificar cliente                       |");
+            System.out.println("|    5. Salir                                   |");
             System.out.println("-_______________________________________________ ");
             System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
@@ -164,6 +165,8 @@ public class VistaMenu {
                     vistaClientes.buscarClientePorNombreApellido();
                     break;
                 case 4:
+                    vistaClientes.modificarCliente();
+                case 5:
                     System.out.println();
                     System.out.println("            ¡¡ADIOS!!   ");
                     return;
