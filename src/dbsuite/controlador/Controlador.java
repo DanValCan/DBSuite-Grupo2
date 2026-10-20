@@ -1,9 +1,9 @@
 package dbsuite.controlador;
 
 import dbsuite.modelo.*;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Controlador {
 
@@ -32,6 +32,36 @@ public class Controlador {
         Hotel hotel = new Hotel(idHotel, nombre, ciudad, codigoPostal);
 
         datosHotel.agregarHotel(hotel);
+    }
+
+
+    // method para agregar una habitación a un hotel.
+    public void agregarHabitacion(int idHotel, Habitacion habitacion) {
+        datosHotel.agregarHabitacion(idHotel, habitacion);
+    }
+
+    // method para listar las habitaciones de un hotel.
+    public List<Habitacion> listarHabitaciones(int idHotel) {
+        return datosHotel.listarHabitaciones(idHotel);
+    }
+
+    // method para buscar una habitación por su ID dentro de un hotel.
+    public Habitacion buscarHabitacionPorId(int idHotel, int idHabitacion) {
+        return datosHotel.buscarHabitacionPorId(idHotel, idHabitacion);
+    }
+
+    // method para modificar los datos de una habitación.
+    public void modificarHabitacion(int idHotel, int idHabitacion,
+                                    int numeroHabitacion, int capacidad,
+                                    double precioPorNoche) {
+
+        datosHotel.modificarHabitacion(idHotel, idHabitacion,
+                numeroHabitacion, capacidad, precioPorNoche);
+    }
+
+    // method para eliminar una habitación de un hotel.
+    public void eliminarHabitacion(int idHotel, int idHabitacion) {
+        datosHotel.eliminarHabitacion(idHotel, idHabitacion);
     }
 
     //method para agregar una reserva.

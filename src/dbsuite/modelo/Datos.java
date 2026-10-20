@@ -1,6 +1,7 @@
 package dbsuite.modelo;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Datos {
 
@@ -36,6 +37,104 @@ public class Datos {
         }
 
         hoteles.add(hotel);
+    }
+
+
+    // method para agregar una habitación a un hotel.
+    public void agregarHabitacion(int idHotel, Habitacion habitacion) {
+
+        Hotel hotel = buscarHotelPorId(idHotel);
+
+        if (hotel == null) {
+            throw new IllegalArgumentException("No existe ningún hotel con ese ID");
+        }
+
+        for (Habitacion habitacionExistente : hotel.getHabitaciones()) {
+            if (habitacionExistente.getIdHabitacion() == habitacion.getIdHabitacion()) {
+                throw new IllegalArgumentException("Ya existe una habitación con ese ID en el hotel");
+            }
+
+            if (habitacionExistente.getNumeroHabitacion() == habitacion.getNumeroHabitacion()) {
+                throw new IllegalArgumentException("Ya existe una habitación con ese número en el hotel");
+            }
+        }
+
+        habitacion.setHotel(hotel);
+        hotel.getHabitaciones().add(habitacion);
+    }
+
+    // method para obtener las habitaciones de un hotel.
+    public List<Habitacion> listarHabitaciones(int idHotel) {
+
+        Hotel hotel = buscarHotelPorId(idHotel);
+
+        if (hotel == null) {
+            throw new IllegalArgumentException("No existe ningún hotel con ese ID");
+        }
+
+        return hotel.getHabitaciones();
+    }
+
+    // method para buscar una habitación por su ID dentro de un hotel.
+    public Habitacion buscarHabitacionPorId(int idHotel, int idHabitacion) {
+
+        Hotel hotel = buscarHotelPorId(idHotel);
+
+        if (hotel == null) {
+            throw new IllegalArgumentException("No existe ningún hotel con ese ID");
+        }
+
+        for (Habitacion habitacion : hotel.getHabitaciones()) {
+            if (habitacion.getIdHabitacion() == idHabitacion) {
+                return habitacion;
+            }
+        }
+
+        return null;
+    }
+
+
+    // method para modificar los datos de una habitación.
+    public void modificarHabitacion(int idHotel, int idHabitacion,
+                                    int numeroHabitacion, int capacidad,
+                                    double precioPorNoche) {
+
+        Habitacion habitacion = buscarHabitacionPorId(idHotel, idHabitacion);
+
+        if (habitacion == null) {
+            throw new IllegalArgumentException("No existe ninguna habitación con ese ID en el hotel");
+        }
+
+        if (numeroHabitacion <= 0 || capacidad <= 0 || precioPorNoche <= 0) {
+            throw new IllegalArgumentException("El número, la capacidad y el precio deben ser mayores que cero");
+        }
+
+        Hotel hotel = buscarHotelPorId(idHotel);
+
+        for (Habitacion otraHabitacion : hotel.getHabitaciones()) {
+            if (otraHabitacion != habitacion &&
+                    otraHabitacion.getNumeroHabitacion() == numeroHabitacion) {
+                throw new IllegalArgumentException("Ya existe una habitación con ese número en el hotel");
+            }
+        }
+
+        habitacion.setNumeroHabitacion(numeroHabitacion);
+        habitacion.setCapacidad(capacidad);
+        habitacion.setPrecioPorNoche(precioPorNoche);
+    }
+
+    // method para eliminar una habitación de un hotel.
+    public void eliminarHabitacion(int idHotel, int idHabitacion) {
+
+        Habitacion habitacion = buscarHabitacionPorId(idHotel, idHabitacion);
+
+        if (habitacion == null) {
+            throw new IllegalArgumentException("No existe ninguna habitación con ese ID en el hotel");
+        }
+
+        Hotel hotel = buscarHotelPorId(idHotel);
+
+        hotel.getHabitaciones().remove(habitacion);
     }
 
     //method para agregar una reserva.

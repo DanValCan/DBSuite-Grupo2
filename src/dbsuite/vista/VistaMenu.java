@@ -38,8 +38,7 @@ public class VistaMenu {
                     break;
                 case 2:
                     System.out.println();
-                    System.out.println("¡¡Gestionamos los habitaciones!!");
-                    System.out.println();
+                    gestionHabitaciones();
                     break;
                 case 3:
                     System.out.println();
@@ -157,4 +156,53 @@ public class VistaMenu {
         } while (opcion != 6);
     }
 
+    public void gestionHabitaciones() {
+
+        VistaHabitaciones vistaHabitaciones = new VistaHabitaciones(controlador);
+        int opcion;
+
+        do {
+            System.out.println();
+            System.out.println("Gestión de habitaciones:");
+            System.out.println("------------------------------");
+            System.out.println("1. Agregar habitación");
+            System.out.println("2. Listar habitaciones");
+            System.out.println("3. Buscar habitación por ID");
+            System.out.println("4. Modificar habitación");
+            System.out.println("5. Eliminar habitación");
+            System.out.println("6. Volver al menú principal");
+            System.out.println("------------------------------");
+            System.out.print("Opción: ");
+
+            opcion = Integer.parseInt(scanner.next());
+            switch (opcion) {
+                case 1:
+                    vistaHabitaciones.agregarHabitacion();
+                    break;
+
+                case 2:
+                    vistaHabitaciones.listarHabitaciones();
+                    break;
+
+                case 3:
+                    vistaHabitaciones.buscarHabitacionPorId();
+                    break;
+
+                case 4:
+                    vistaHabitaciones.modificarHabitacion();
+                    break;
+
+                case 5:
+                    vistaHabitaciones.eliminarHabitacion();
+                    break;
+
+                case 6:
+                    break;
+
+                default:
+                    System.out.println("Opción no válida");
+            }
+
+        } while (opcion != 6);
+    }
 }
