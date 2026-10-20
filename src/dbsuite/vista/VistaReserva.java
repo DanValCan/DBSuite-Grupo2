@@ -31,6 +31,12 @@ public class VistaReserva {
 
         System.out.printf("IdReserva: ");
         int idReserva = Integer.parseInt(scanner.next());
+        System.out.print("ID del cliente: ");
+        int idCliente = Integer.parseInt(scanner.next());
+        System.out.print("ID del hotel: ");
+        int idHotel = Integer.parseInt(scanner.next());
+        System.out.print("ID de la habitación: ");
+        int idHabitacion = Integer.parseInt(scanner.next());
         System.out.printf("Fecha de entrada: ");
         fecha = scanner.next();
         fechaEntrada = LocalDate.parse(fecha, formato);
@@ -63,7 +69,11 @@ public class VistaReserva {
                 throw new IllegalArgumentException("Estado reserva no válido");
         }
 
-        controlador.agregarReserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
+        controlador.agregarReserva(
+                idReserva, idCliente, idHotel, idHabitacion,
+                fechaEntrada, fechaSalida, numeroPersonas,
+                importeTotal, estadoReserva);
+        System.out.println("Reserva agregada correctamente.");
 
     }
 

@@ -139,7 +139,61 @@ public class Datos {
 
     //method para agregar una reserva.
     public void agregarReserva(Reserva reserva) {
+
+        if (buscarReservaPorId(reserva.getIdReserva()) != null) {
+            throw new IllegalArgumentException("Ya existe una reserva con ese ID");
+        }
+
+        if (reserva.getFechaEntrada() == null ||
+                reserva.getFechaSalida() == null) {
+            throw new IllegalArgumentException(
+                    "Las fechas de la reserva son obligatorias");
+        }
+
+        if (!reserva.getFechaSalida().isAfter(reserva.getFechaEntrada())) {
+            throw new IllegalArgumentException(
+                    "La fecha de salida debe ser posterior a la fecha de entrada");
+        }
+
+        if (reserva.getNumeroPersonas() <= 0) {
+            throw new IllegalArgumentException(
+                    "El número de personas debe ser mayor que cero");
+        }
+        for (Reserva reservaExistente : reservas) {
+
+            if (reservaExistente.getEstado() == EstadoReserva.CANCELADA) {
+                continue;
+            }
+
+            for (Habitacion habitacion : reserva.getHabitaciones()) {
+
+                if (reservaExistente.getHabitaciones().contains(habitacion)) {
+
+                    boolean fechasSolapadas =
+                            reserva.getFechaEntrada().isBefore(reservaExistente.getFechaSalida()) &&
+                                    reserva.getFechaSalida().isAfter(reservaExistente.getFechaEntrada());
+
+                    if (fechasSolapadas) {
+                        throw new IllegalArgumentException(
+                                "La habitación ya está reservada durante esas fechas");
+                    }
+                }
+            }
+        }
+
         reservas.add(reserva);
+    }
+
+    // method para buscar una reserva por su ID.
+    public Reserva buscarReservaPorId(int idReserva) {
+
+        for (Reserva reserva : reservas) {
+            if (reserva.getIdReserva() == idReserva) {
+                return reserva;
+            }
+        }
+
+        return null;
     }
 
     //method para listar los clientes.

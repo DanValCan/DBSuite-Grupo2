@@ -3,9 +3,6 @@ package dbsuite.vista;
 import dbsuite.controlador.Controlador;
 import java.util.Scanner;
 import dbsuite.modelo.Habitacion;
-import dbsuite.modelo.DobleTerraza;
-import dbsuite.modelo.DobleVistaMar;
-import dbsuite.modelo.Suite;
 import java.util.List;
 
 public class VistaHabitaciones {
@@ -73,43 +70,41 @@ public class VistaHabitaciones {
             return;
         }
 
-        Habitacion habitacion = null;
+        boolean opcion1 = false;
+        boolean opcion2 = false;
 
         if (tipoHabitacion == 1) {
             System.out.print("¿Tiene balcón? (s/n): ");
-            boolean balcon = scanner.nextLine().equalsIgnoreCase("s");
+            opcion1 = scanner.nextLine().equalsIgnoreCase("s");
 
             System.out.print("¿Tiene terraza? (s/n): ");
-            boolean terraza = scanner.nextLine().equalsIgnoreCase("s");
-
-            habitacion = new DobleTerraza(balcon, terraza,
-                    idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+            opcion2 = scanner.nextLine().equalsIgnoreCase("s");
         }
 
         else if (tipoHabitacion == 2) {
             System.out.print("¿Tiene playa grande? (s/n): ");
-            boolean playaGrande = scanner.nextLine().equalsIgnoreCase("s");
+            opcion1 = scanner.nextLine().equalsIgnoreCase("s");
 
             System.out.print("¿Tiene playa pequeña? (s/n): ");
-            boolean playaPequena = scanner.nextLine().equalsIgnoreCase("s");
+            opcion2 = scanner.nextLine().equalsIgnoreCase("s");
 
-            habitacion = new DobleVistaMar(playaGrande, playaPequena,
-                    idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
         }
 
         else if (tipoHabitacion == 3) {
             System.out.print("¿Tiene cama King Bed? (s/n): ");
-            boolean kingBed = scanner.nextLine().equalsIgnoreCase("s");
+            opcion1 = scanner.nextLine().equalsIgnoreCase("s");
 
             System.out.print("¿Tiene camas Twin Bed? (s/n): ");
-            boolean twinBed = scanner.nextLine().equalsIgnoreCase("s");
+            opcion2 = scanner.nextLine().equalsIgnoreCase("s");
 
-            habitacion = new Suite(kingBed, twinBed,
-                    idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
         }
 
         try {
-            controlador.agregarHabitacion(idHotel, habitacion);
+            controlador.crearHabitacion(
+                    idHotel, tipoHabitacion,
+                    idHabitacion, numeroHabitacion,
+                    capacidad, precioPorNoche,
+                    opcion1, opcion2);
             System.out.println("Habitación agregada correctamente.");
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());

@@ -46,8 +46,7 @@ public class VistaMenu {
                     break;
                 case 4:
                     System.out.println();
-                    System.out.println("¡¡Gestionamos los reservas!!");
-                    System.out.println();
+                    gestionReservas();
                     break;
                 case 5:
                     System.out.println();
@@ -204,5 +203,44 @@ public class VistaMenu {
             }
 
         } while (opcion != 6);
+    }
+    public void gestionReservas() {
+
+        VistaReserva vistaReserva = new VistaReserva(controlador);
+        int opcion;
+
+        do {
+            System.out.println();
+            System.out.println("Gestión de reservas:");
+            System.out.println("------------------------------");
+            System.out.println("1. Agregar reserva");
+            System.out.println("2. Listar reservas");
+            System.out.println("3. Volver al menú principal");
+            System.out.println("------------------------------");
+            System.out.print("Opción: ");
+
+            opcion = Integer.parseInt(scanner.next());
+
+            switch (opcion) {
+                case 1:
+                    try {
+                        vistaReserva.agregarReserva();
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
+                    break;
+
+                case 2:
+                    vistaReserva.listarReservas();
+                    break;
+
+                case 3:
+                    break;
+
+                default:
+                    System.out.println("Opción no válida");
+            }
+
+        } while (opcion != 3);
     }
 }

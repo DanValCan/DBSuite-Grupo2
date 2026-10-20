@@ -35,6 +35,7 @@ public class VistaHoteles {
         scanner.nextLine();
 
         controlador.agregarHotel(idHotel, nombre, ciudad, codigoPostal);
+        System.out.println("Hotel agregado correctamente.");
     }
 
     //method para listar los hoteles.
