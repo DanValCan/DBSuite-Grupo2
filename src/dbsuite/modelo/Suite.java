@@ -1,0 +1,43 @@
+package dbsuite.modelo;
+
+public class Suite extends Habitacion
+{
+    private boolean kingBed;
+    private boolean twinBed;
+
+    public Suite(boolean kingBed, boolean twinBed, int idHabitacion, int numeroHabitacion,
+                 int capacidad, double precioPorNoche){
+        super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+        this.kingBed = kingBed;
+        this.twinBed = twinBed;
+    }
+
+    public boolean isKingBed()
+    {
+        return kingBed;
+    }
+
+    public void setKingBed(boolean kingBed)
+    {
+        this.kingBed = kingBed;
+    }
+
+    public boolean isTwinBed()
+    {
+        return twinBed;
+    }
+
+    public void setTwinBed(boolean twinBed)
+    {
+        this.twinBed = twinBed;
+    }
+
+    @Override
+    public String toString()
+    {
+        return "Suite{" +
+                "kingBed=" + kingBed +
+                ", twinBed=" + twinBed +
+                "} " + super.toString();
+    }
+}
