@@ -6,9 +6,6 @@ import java.util.List;
 public class Cliente
 {
 
-    // Relaciones
-    private List<Reserva> reservas = new ArrayList<>();
-
     // Atributos
     private int idCliente;
     private String nombre;
@@ -31,22 +28,6 @@ public class Cliente
         this.codigoPostal = codigoPostal;
         this.tipoDocumento = tipoDocumento;
         this.numeroDocumento = numeroDocumento;
-    }
-
-    public void addReserva(Reserva reserva) {
-        reservas.add(reserva);
-    }
-
-    public void removeReserva(Reserva reserva) {
-        reservas.remove(reserva);
-    }
-
-    public List<Reserva> getReservas() {
-        return reservas;
-    }
-
-    public void setReservas(List<Reserva> reservas) {
-        this.reservas = reservas;
     }
 
     public int getIdCliente() {
@@ -114,14 +95,18 @@ public class Cliente
     }
 
     @Override
-    public String toString() {
-        return  "Id: " + idCliente + "\n" +
-                "Nombre: " + nombre + "\n" +
-                "Apellido: " + apellido + "\n" +
-                "Telefono: " + telefono + "\n" +
-                "Email: " + email + "\n" +
-                "Codigo Postal: " + codigoPostal + "\n" +
-                "Tipo Documento: " + tipoDocumento + "\n" +
-                "Numero Documento: " + numeroDocumento + "\n";
+    public String toString()
+    {
+        return "Cliente | ID: %d | %s %s | Tel: %s | Email: %s | CP: %s | %s: %s"
+                .formatted(
+                        idCliente,
+                        nombre,
+                        apellido,
+                        telefono,
+                        email,
+                        codigoPostal,
+                        tipoDocumento,
+                        numeroDocumento
+                );
     }
 }

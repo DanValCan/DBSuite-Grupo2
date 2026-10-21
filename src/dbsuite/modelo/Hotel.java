@@ -8,7 +8,6 @@ public class Hotel
 
     // Relaciones
     private List<Habitacion> habitaciones = new ArrayList<>();
-    private List<Reserva> reservas = new ArrayList<>();
 
     // Atributos
     private int idHotel;
@@ -32,16 +31,6 @@ public class Hotel
     public void setHabitaciones(List<Habitacion> habitaciones)
     {
         this.habitaciones = habitaciones;
-    }
-
-    public List<Reserva> getReservas()
-    {
-        return reservas;
-    }
-
-    public void setReservas(List<Reserva> reservas)
-    {
-        this.reservas = reservas;
     }
 
     public int getIdHotel()
@@ -87,13 +76,12 @@ public class Hotel
     @Override
     public String toString()
     {
-        return "SourcePackages.Hotel{" +
-                "habitaciones=" + habitaciones +
-                ", reservas=" + reservas +
-                ", idHotel=" + idHotel +
-                ", nombre='" + nombre + '\'' +
-                ", ciudad='" + ciudad + '\'' +
-                ", codigoPostal='" + codigoPostal + '\'' +
-                '}';
+        return "Hotel | ID: %d | %s | Ciudad: %s | CP: %s"
+                .formatted(
+                        idHotel,
+                        nombre,
+                        ciudad,
+                        codigoPostal
+                );
     }
 }
