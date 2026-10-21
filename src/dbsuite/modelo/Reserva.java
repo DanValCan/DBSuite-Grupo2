@@ -22,6 +22,8 @@ public class Reserva
     private EstadoReserva estado;
 
     public Reserva(int idReserva,
+                   Cliente cliente,
+                   Hotel hotel,
                    LocalDate fechaEntrada,
                    LocalDate fechaSalida,
                    int numeroPersonas,
@@ -29,19 +31,13 @@ public class Reserva
                    EstadoReserva estado) {
 
         this.idReserva = idReserva;
+        this.cliente = cliente;
+        this.hotel = hotel;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
         this.numeroPersonas = numeroPersonas;
         this.importeTotal = importeTotal;
         this.estado = estado;
-    }
-
-    public void addHabitacion(Habitacion habitacion) {
-        habitaciones.add(habitacion);
-    }
-
-    public void removeHabitacion(Habitacion habitacion) {
-        habitaciones.remove(habitacion);
     }
 
     private String formatearFechaEspana(LocalDate fecha) {
@@ -130,7 +126,7 @@ public class Reserva
 
     @Override
     public String toString() {
-        return "SourcePackages.Reserva{" +
+        return "Reserva{" +
                 "idReserva=" + idReserva +
                 ", fechaEntrada=" + formatearFechaEspana(fechaEntrada) +
                 ", fechaSalida=" + formatearFechaEspana(fechaSalida) +

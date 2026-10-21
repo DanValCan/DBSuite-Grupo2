@@ -1,14 +1,10 @@
 package dbsuite.modelo;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public abstract class Habitacion
 {
 
     // Relaciones
     private Hotel hotel;
-    private List<Reserva> reservas = new ArrayList<>();
 
     // Atributos
     private int idHabitacion;
@@ -17,7 +13,8 @@ public abstract class Habitacion
     private double precioPorNoche;
 
     public Habitacion(int idHabitacion, int numeroHabitacion,
-                      int capacidad, double precioPorNoche) {
+                      int capacidad, double precioPorNoche)
+    {
 
         this.idHabitacion = idHabitacion;
         this.numeroHabitacion = numeroHabitacion;
@@ -25,59 +22,53 @@ public abstract class Habitacion
         this.precioPorNoche = precioPorNoche;
     }
 
-    public void addReserva(Reserva reserva) {
-        reservas.add(reserva);
-    }
-
-    public void removeReserva(Reserva reserva) {
-        reservas.remove(reserva);
-    }
-
-    public Hotel getHotel() {
+    public Hotel getHotel()
+    {
         return hotel;
     }
 
-    public void setHotel(Hotel hotel) {
+    public void setHotel(Hotel hotel)
+    {
         this.hotel = hotel;
     }
 
-    public List<Reserva> getReservas() {
-        return reservas;
-    }
-
-    public void setReservas(List<Reserva> reservas) {
-        this.reservas = reservas;
-    }
-
-    public int getIdHabitacion() {
+    public int getIdHabitacion()
+    {
         return idHabitacion;
     }
 
-    public void setIdHabitacion(int idHabitacion) {
+    public void setIdHabitacion(int idHabitacion)
+    {
         this.idHabitacion = idHabitacion;
     }
 
-    public int getNumeroHabitacion() {
+    public int getNumeroHabitacion()
+    {
         return numeroHabitacion;
     }
 
-    public void setNumeroHabitacion(int numeroHabitacion) {
+    public void setNumeroHabitacion(int numeroHabitacion)
+    {
         this.numeroHabitacion = numeroHabitacion;
     }
 
-    public int getCapacidad() {
+    public int getCapacidad()
+    {
         return capacidad;
     }
 
-    public void setCapacidad(int capacidad) {
+    public void setCapacidad(int capacidad)
+    {
         this.capacidad = capacidad;
     }
 
-    public double getPrecioPorNoche() {
+    public double getPrecioPorNoche()
+    {
         return precioPorNoche;
     }
 
-    public void setPrecioPorNoche(double precioPorNoche) {
+    public void setPrecioPorNoche(double precioPorNoche)
+    {
         this.precioPorNoche = precioPorNoche;
     }
 

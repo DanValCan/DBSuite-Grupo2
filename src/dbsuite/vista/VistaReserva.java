@@ -1,5 +1,6 @@
 package dbsuite.vista;
 
+import dbsuite.controlador.ReservaController;
 import dbsuite.modelo.Reserva;
 import dbsuite.modelo.EstadoReserva;
 import dbsuite.controlador.Controlador;
@@ -63,7 +64,7 @@ public class VistaReserva {
                 throw new IllegalArgumentException("Estado reserva no válido");
         }
 
-        controlador.agregarReserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
+        ReservaController.agregarReserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
 
     }
 
@@ -71,7 +72,7 @@ public class VistaReserva {
     public void listarReservas() {
 
         ArrayList<Reserva> reservas =
-                controlador.listarReservas();
+                ReservaController.listarReservas();
 
         if (reservas.isEmpty()) {
 

@@ -1,6 +1,5 @@
 package dbsuite.vista;
 
-import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Hotel;
 import dbsuite.controlador.Controlador;
 

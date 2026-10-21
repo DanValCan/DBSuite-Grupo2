@@ -1,46 +1,31 @@
 package dbsuite.modelo;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Datos {
 
-    //Declaración Variables.
-    private ArrayList<Cliente> clientes;
-    private ArrayList<Hotel> hoteles;
-    private ArrayList<Reserva> reservas;
+    // Colecciones de datos de la aplicación
+    private List<Cliente> clientes;
+    private List<Hotel> hoteles;
+    private List<Reserva> reservas;
 
-    //Controlador.
+    // Constructor
     public Datos() {
         clientes = new ArrayList<>();
         hoteles = new ArrayList<>();
         reservas = new ArrayList<>();
     }
 
-    //method para agregar un cliente.
-    public void agregarCliente(Cliente cliente) {
-        clientes.add(cliente);
-    }
-
-    //method para agregar un hotel.
-    public void agregarHotel(Hotel hotel) {
-        hoteles.add(hotel);
-    }
-
-    //method para agregar una reserva.
-    public void agregarReserva(Reserva reserva) {
-        reservas.add(reserva);
-    }
-
-    //method para listar los clientes.
-    public ArrayList<Cliente> getClientes() {
+    public List<Cliente> getClientes() {
         return clientes;
     }
 
-    //method para listar los hoteles.
-    public ArrayList<Hotel> getHoteles() { return hoteles; }
+    public List<Hotel> getHoteles() {
+        return hoteles;
+    }
 
-    //method para listar los reservas.
-    public ArrayList<Reserva> getReservas() {
+    public List<Reserva> getReservas() {
         return reservas;
     }
 }
