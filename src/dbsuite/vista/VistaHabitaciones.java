@@ -93,18 +93,21 @@ public class VistaHabitaciones {
         LocalDate fechaSalida;
         DateTimeFormatter formato  = DateTimeFormatter.ofPattern("dd-MM-yyyy"); //Formato fecha española
 
-        System.out.println("\n=== BUSCAR HABITACIONES DISPONIBLES ===");
+        System.out.println();
+        System.out.println("    === BUSCAR HABITACIONES DISPONIBLES ===");
 
             try {
-                System.out.print("Fecha de entrada (dd-MM-yyyy): ");
+                System.out.println();
+                System.out.print("        > Fecha de entrada (dd-MM-yyyy): ");
                 fecha = scanner.nextLine();
                 fechaEntrada = LocalDate.parse(fecha, formato);
 
-                System.out.print("Fecha de salida (dd-MM-yyyy): ");
+                System.out.print("        > Fecha de salida (dd-MM-yyyy): ");
                 fecha = scanner.nextLine();
                 fechaSalida = LocalDate.parse(fecha, formato);
 
-                ArrayList<Habitacion> habitaciones = controladorHabitaciones.buscarDisponibilidadPorFechas(fechaEntrada, fechaSalida);
+                ArrayList<Habitacion> habitaciones =
+                        controladorHabitaciones.buscarDisponibilidadPorFechas(fechaEntrada, fechaSalida);
 
                 if (habitaciones.isEmpty()) {
 
@@ -116,27 +119,22 @@ public class VistaHabitaciones {
 
                 } else {
 
-                    System.out.println(
-                            "\nHabitaciones disponibles:"
-                    );
+                    System.out.println();
+                    System.out.println("            Habitaciones disponibles");
+                    System.out.println("     --------------------------------------");
 
                     for (Habitacion habitacion : habitaciones) {
 
-                        System.out.println(
-                                "Habitación: "
-                                        + habitacion.getNumeroHabitacion()
-                                        + " - Precio: "
-                                        + habitacion.getPrecioPorNoche()
-                                        + "€"
-                        );
+                        System.out.println("      * Habitación: " + habitacion.getNumeroHabitacion() + " / Precio: "
+                                        + habitacion.getPrecioPorNoche() + "€");
                     }
+                    System.out.println("     --------------------------------------");
                 }
 
             } catch (Exception e) {
 
-                System.out.println(
-                        "Formato de fecha incorrecto."
-                );
+                System.out.println();
+                System.out.println("        ¡¡FORMATO DE FECHA INCORRECTO!!!    ");
             }
     }
     public void filtrarCapacidad() {}

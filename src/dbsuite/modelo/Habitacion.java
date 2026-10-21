@@ -83,4 +83,24 @@ public abstract class Habitacion
         reservas.remove(reserva);
     }
     public abstract double calcularPrecio(int noches, int numeroPersonas);
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) return true;
+
+        if (obj == null ||
+                getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Habitacion otra = (Habitacion) obj;
+
+        return idHabitacion == otra.idHabitacion;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(idHabitacion);
+    }
 }

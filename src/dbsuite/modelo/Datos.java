@@ -112,15 +112,36 @@ public class Datos
 
         ArrayList<Habitacion> disponibles = new ArrayList<>();
 
+        System.out.println("Número de reservas: " + reservas.size());
+
         for (Habitacion habitacion : habitaciones) {
+
+            System.out.println(
+                    "\nComprobando habitación " + habitacion.getNumeroHabitacion());
 
             boolean ocupada = false;
 
             for (Reserva reserva : reservas) {
 
+                System.out.println(
+                        "Comparando con reserva "
+                                + reserva.getIdReserva());
+
+                System.out.println(
+                        "Está en reserva: "
+                                + reserva.getHabitaciones()
+                                .contains(habitacion));
+
                 if (reserva.getHabitaciones().contains(habitacion)) {
 
-                    if (fechaEntrada.isBefore(reserva.getFechaSalida()) && fechaSalida.isAfter(reserva.getFechaEntrada())) {
+                    boolean solapanFechas = fechaEntrada.isBefore(reserva.getFechaSalida()) &&
+                                    fechaSalida.isAfter(reserva.getFechaEntrada());
+
+                    System.out.println(
+                            "Solapan fechas: "
+                                    + solapanFechas);
+
+                    if (solapanFechas) {
                         ocupada = true;
                         break;
                     }
@@ -216,7 +237,7 @@ public class Datos
         );
 
         Habitacion habitacionPrueba1 = new DobleTerraza(true, true, 1, 101, 2, 120.0);
-        Habitacion habitacionPrueba2 = new DobleVistaMar(true, true, 1, 101, 2, 150.0);
+        Habitacion habitacionPrueba2 = new DobleVistaMar(true, true, 2, 102, 1, 150.0);
 
         ArrayList<Habitacion> listaHabitacionesReserva1 = new ArrayList<>();
         listaHabitacionesReserva1.add(habitacionPrueba1);

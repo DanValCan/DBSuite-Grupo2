@@ -228,11 +228,12 @@ public class VistaMenu {
         do{
             System.out.println();
             System.out.println("         Gestión Habitaciones ");
-            System.out.println("_____________________________________");
-            System.out.println("|    1. Agregar habitación          |");
-            System.out.println("|    2. Listar habitaciones         |");
-            System.out.println("|    3. Salir                       |");
-            System.out.println("-------------------------------------");
+            System.out.println(" ________________________________________");
+            System.out.println("|    1. Agregar habitación               |");
+            System.out.println("|    2. Listar habitaciones              |");
+            System.out.println("|    3. Buscar disponibilidad por fechas |");
+            System.out.println("|    4. Salir                            |");
+            System.out.println(" ----------------------------------------");
             System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
 
@@ -244,6 +245,9 @@ public class VistaMenu {
                     vistaHabitaciones.listarHabitaciones();
                     break;
                 case 3:
+                    vistaHabitaciones.buscarDisponibilidadPorFechas();
+                    break;
+                case 4:
                     System.out.println();
                     System.out.println("            ¡¡ADIOS!!   ");
                     break;
@@ -252,7 +256,7 @@ public class VistaMenu {
                     System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");
             }
 
-        }while(opcion != 3);
+        }while(opcion != 4);
 
     }
 }

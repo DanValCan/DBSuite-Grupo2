@@ -57,18 +57,18 @@ public class VistaReserva {
         DateTimeFormatter formato  = DateTimeFormatter.ofPattern("dd-MM-yyyy"); //Formato fecha española
         ArrayList<Habitacion> habitacionesReserva = new ArrayList<>();
 
-        System.out.printf("         IdReserva: ");
+        System.out.print("         IdReserva: ");
         int idReserva = Integer.parseInt(scanner.nextLine());
 
-        System.out.printf("         Fecha de entrada: ");
+        System.out.print("         Fecha de entrada: ");
         fecha = scanner.nextLine();
         fechaEntrada = LocalDate.parse(fecha, formato);
 
-        System.out.printf("         Fecha de salida: ");
+        System.out.print("         Fecha de salida: ");
         fecha = scanner.nextLine();
         fechaSalida = LocalDate.parse(fecha, formato);
 
-        System.out.printf("         Número de personas: ");
+        System.out.print("         Número de personas: ");
         int numeroPersonas = Integer.parseInt(scanner.nextLine());
 
         /*System.out.printf("         Importe total:");
@@ -79,7 +79,7 @@ public class VistaReserva {
         System.out.println("         1. CONFIRMADA");
         System.out.println("         2. CANCELADA");
         System.out.println("         3. PENDIENTE");
-        System.out.printf("          #  Opción: ");
+        System.out.print("          #  Opción: ");
         int opcion = Integer.parseInt(scanner.nextLine());
 
         switch (opcion) {
@@ -101,7 +101,7 @@ public class VistaReserva {
                 return;
         }
 
-        System.out.printf("         Introduce el ID de la habitación a reservar: ");
+        System.out.print("         Introduce el ID de la habitación a reservar: ");
         int idHabitacion = Integer.parseInt(scanner.nextLine());
 
         // 3. Buscas la habitación en tu sistema (ejemplo llamando a tu controlador de habitaciones)
