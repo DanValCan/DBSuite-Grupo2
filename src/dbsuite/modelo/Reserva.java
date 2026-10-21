@@ -125,14 +125,16 @@ public class Reserva
     }
 
     @Override
-    public String toString() {
-        return "Reserva{" +
-                "idReserva=" + idReserva +
-                ", fechaEntrada=" + formatearFechaEspana(fechaEntrada) +
-                ", fechaSalida=" + formatearFechaEspana(fechaSalida) +
-                ", numeroPersonas=" + numeroPersonas +
-                ", importeTotal=" + importeTotal +
-                ", estado=" + estado +
-                '}';
+    public String toString()
+    {
+        return "Reserva | ID: %d | %s → %s | Personas: %d | Total: %.2f € | Estado: %s"
+                .formatted(
+                        idReserva,
+                        formatearFechaEspana(fechaEntrada),
+                        formatearFechaEspana(fechaSalida),
+                        numeroPersonas,
+                        importeTotal,
+                        estado
+                );
     }
 }

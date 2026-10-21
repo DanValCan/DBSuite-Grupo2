@@ -95,14 +95,18 @@ public class Cliente
     }
 
     @Override
-    public String toString() {
-        return  "Id: " + idCliente + "\n" +
-                "Nombre: " + nombre + "\n" +
-                "Apellido: " + apellido + "\n" +
-                "Telefono: " + telefono + "\n" +
-                "Email: " + email + "\n" +
-                "Codigo Postal: " + codigoPostal + "\n" +
-                "Tipo Documento: " + tipoDocumento + "\n" +
-                "Numero Documento: " + numeroDocumento + "\n";
+    public String toString()
+    {
+        return "Cliente | ID: %d | %s %s | Tel: %s | Email: %s | CP: %s | %s: %s"
+                .formatted(
+                        idCliente,
+                        nombre,
+                        apellido,
+                        telefono,
+                        email,
+                        codigoPostal,
+                        tipoDocumento,
+                        numeroDocumento
+                );
     }
 }

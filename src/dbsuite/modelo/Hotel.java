@@ -76,12 +76,12 @@ public class Hotel
     @Override
     public String toString()
     {
-        return "Hotel{" +
-                "habitaciones=" + habitaciones +
-                ", idHotel=" + idHotel +
-                ", nombre='" + nombre + '\'' +
-                ", ciudad='" + ciudad + '\'' +
-                ", codigoPostal='" + codigoPostal + '\'' +
-                '}';
+        return "Hotel | ID: %d | %s | Ciudad: %s | CP: %s"
+                .formatted(
+                        idHotel,
+                        nombre,
+                        ciudad,
+                        codigoPostal
+                );
     }
 }

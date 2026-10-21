@@ -21,6 +21,21 @@ public abstract class Habitacion
         this.capacidad = capacidad;
         this.precioPorNoche = precioPorNoche;
     }
+    protected String datosHabitacion()
+    {
+        return "ID: %d | Nº: %d | Capacidad: %d | %.2f €/noche"
+                .formatted(
+                        idHabitacion,
+                        numeroHabitacion,
+                        capacidad,
+                        precioPorNoche
+                );
+    }
+
+    protected String siNo(boolean valor)
+    {
+        return valor ? "Sí" : "No";
+    }
 
     public Hotel getHotel()
     {
@@ -75,11 +90,6 @@ public abstract class Habitacion
     @Override
     public String toString()
     {
-        return "Habitacion{" +
-                "idHabitacion=" + idHabitacion +
-                ", numeroHabitacion=" + numeroHabitacion +
-                ", capacidad=" + capacidad +
-                ", precioPorNoche=" + precioPorNoche +
-                '}';
+        return "Habitación | " + datosHabitacion();
     }
 }
