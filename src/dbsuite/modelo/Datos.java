@@ -2,6 +2,7 @@ package dbsuite.modelo;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class Datos
 {
@@ -24,7 +25,9 @@ public class Datos
     public ArrayList<Cliente> getClientes() {
         return clientes;
     }
-    public ArrayList<Hotel> getHoteles() { return hoteles; }
+    public ArrayList<Hotel> getHoteles() {
+        return hoteles;
+    }
     public ArrayList<Reserva> getReservas() {
         return reservas;
     }
@@ -76,33 +79,35 @@ public class Datos
 
         return resultados;
     }
-    /*public void modificarCliente() {
-        clientes.remove();
-    }*/
-    public void eliminarCliente(int idCliente) {}
+    public boolean eliminarCliente(int idCliente) {
+        return clientes.removeIf(cliente -> cliente.getIdCliente() == idCliente);
+    }
 
 //--MÉTODOS DE HOTEL---------------------------------------------------------------------------------------------------
     public void agregarHotel(Hotel hotel) {
         hoteles.add(hotel);
     }
-    public void buscarHotelCiudad(int idHotel) {}
+    public ArrayList<Hotel> buscarHotelesPorCiudad(String criterio) {
+
+        ArrayList<Hotel> resultados = new ArrayList<>();
+
+        for (Hotel hotel : hoteles) {
+
+            if (hotel.getCiudad().equalsIgnoreCase(criterio)) {
+
+                resultados.add(hotel);
+
+            }
+        }
+
+        return resultados;
+    }
     public void obtenerHabitacionesHotel(Hotel hotel) {}
 
 //--MÉTODOS DE HABITACIÓN----------------------------------------------------------------------------------------------
-    public void buscarDisponibilidadPorFechas(int idFechas) {}
-    public void filtrarCapacidad() {}
     public void agregarHabitacion(Habitacion habitacion) {
-        habitaciones.add(habitacion);
-    }
-
-//--MÉTODOS DE Reserva-------------------------------------------------------------------------------------------------
-    public void agregarReserva(Reserva reserva) {
-        reservas.add(reserva);
-    }
-    public void cancelarReserva() {}
-    public void modificarReserva(Reserva reserva) {}
-    public void comprobarDisponibilidad(int idFechas) {}
-    public void buscarReservas(int idFechas) {}
+    habitaciones.add(habitacion);
+}
     public ArrayList<Habitacion> buscarDisponibilidadPorFechas(LocalDate fechaEntrada, LocalDate fechaSalida) {
 
         ArrayList<Habitacion> disponibles = new ArrayList<>();
@@ -129,7 +134,18 @@ public class Datos
 
         return disponibles;
     }
+    public void filtrarCapacidad() {}
 
+//--MÉTODOS DE RESERVA-------------------------------------------------------------------------------------------------
+    public void agregarReserva(Reserva reserva) {
+        reservas.add(reserva);
+    }
+    public void cancelarReserva() {}
+    public void modificarReserva(Reserva reserva) {}
+    public void comprobarDisponibilidad(int idFechas) {}
+    public void buscarReservas(int idFechas) {}
+
+//--MÉTODOS DE PRUEBA--------------------------------------------------------------------------------------------------
     public void cargarDatosPrueba() {
 
         clientes.add(
@@ -168,6 +184,15 @@ public class Datos
                 )
         );
 
+        hoteles.add(
+                new Hotel(
+                        2,
+                        "Hotel Pujol",
+                        "Barcelona",
+                        "08800"
+                )
+        );
+
         habitaciones.add(
                 new DobleTerraza(
                         true,
@@ -179,15 +204,31 @@ public class Datos
                 )
         );
 
-        Habitacion habitacionPrueba = new DobleTerraza(true, true, 1, 101, 2, 120.0);
-
-        ArrayList<Habitacion> listaHabitacionesReserva = new ArrayList<>();
-        listaHabitacionesReserva.add(habitacionPrueba);
-
-        reservas.add(
-                new Reserva(1,LocalDate.of(2026,10,21), LocalDate.of(2026, 10, 23),2, EstadoReserva.CONFIRMADA,
-                        listaHabitacionesReserva
+        habitaciones.add(
+                new DobleVistaMar(
+                        true,
+                        false,
+                        2,
+                        102,
+                        1,
+                        130.0
                 )
+        );
+
+        Habitacion habitacionPrueba1 = new DobleTerraza(true, true, 1, 101, 2, 120.0);
+        Habitacion habitacionPrueba2 = new DobleVistaMar(true, true, 1, 101, 2, 150.0);
+
+        ArrayList<Habitacion> listaHabitacionesReserva1 = new ArrayList<>();
+        listaHabitacionesReserva1.add(habitacionPrueba1);
+        ArrayList<Habitacion> listaHabitacionesReserva2 = new ArrayList<>();
+        listaHabitacionesReserva2.add(habitacionPrueba2);
+
+        reservas.add(new Reserva(1,LocalDate.of(2026,10,21),
+                LocalDate.of(2026, 10, 23),2, EstadoReserva.CONFIRMADA, listaHabitacionesReserva1)
+        );
+
+        reservas.add(new Reserva(2,LocalDate.of(2026,11,11),
+                LocalDate.of(2026, 11, 12),1, EstadoReserva.CONFIRMADA, listaHabitacionesReserva2)
         );
     }
 }

@@ -1,5 +1,6 @@
 package dbsuite.vista;
 
+import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Hotel;
 import dbsuite.controlador.ControladorHoteles;
 
@@ -78,10 +79,41 @@ public class VistaHoteles {
             System.out.println("        + Nombre: " + hotel.getNombre());
             System.out.println("        + Ciudad: " + hotel.getCiudad());
             System.out.println("        + Código Postal: " + hotel.getCodigoPostal());
+            System.out.println();
         }
     }
-    public void mostrarHoteles() {
+    public void buscarHotelesPorCiudad() {
+
         System.out.println();
+        System.out.println("        Buscar hoteles por ciudad");
+        System.out.println("        _________________________");
+        System.out.println();
+        System.out.print("          #  Ciudad: ");
+        String ciudad = scanner.nextLine();
+
+        ArrayList<Hotel> hotelCiudad = controladorHoteles.buscarHotelesPorCiudad(ciudad);
+
+        if (hotelCiudad.isEmpty()) {
+            System.out.println();
+            System.out.println("    *****************************");
+            System.out.println("    *        No existen         *");
+            System.out.println("    *   hoteles en esa ciudad   *");
+            System.out.println("    *****************************");
+        }else {
+
+            System.out.println();
+            System.out.println("        Hoteles encontrados");
+            System.out.println("        -------------------");
+
+            for (Hotel hotel : hotelCiudad) {
+
+                System.out.println("        + IdCliente: " + hotel.getIdHotel());
+                System.out.println("        + Nombre: " + hotel.getNombre());
+                System.out.println("        + Ciudad: " + hotel.getCiudad());
+                System.out.println("        + Código Postal: " + hotel.getCodigoPostal());
+                System.out.println();
+            }
+        }
     }
     public void buscarHotelesCiudad(String ciudad) {}
     public void mostrarHabitacionesDisponibles() {

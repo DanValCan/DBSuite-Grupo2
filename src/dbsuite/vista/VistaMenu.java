@@ -112,7 +112,8 @@ public class VistaMenu {
             System.out.println("_____________________________________");
             System.out.println("|    1. Agregar hotel               |");
             System.out.println("|    2. Listar hoteles              |");
-            System.out.println("|    3. Salir                       |");
+            System.out.println("|    3. Buscar hoteles por ciudad   |");
+            System.out.println("|    4. Salir                       |");
             System.out.println("-------------------------------------");
             System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
@@ -125,6 +126,9 @@ public class VistaMenu {
                     vistaHoteles.listarHoteles();
                     break;
                 case 3:
+                    vistaHoteles.buscarHotelesPorCiudad();
+                    break;
+                case 4:
                     System.out.println();
                     System.out.println("            ¡¡ADIOS!!   ");
                     break;
@@ -133,7 +137,7 @@ public class VistaMenu {
                     System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");
             }
 
-        }while(opcion != 3);
+        }while(opcion != 4);
 
     }
     public void gestionClientes(){
@@ -143,13 +147,14 @@ public class VistaMenu {
 
         do{
             System.out.println();
-            System.out.println("         Gestión Clientes ");
+            System.out.println("                Gestión Clientes                 ");
             System.out.println("________________________________________________ ");
             System.out.println("|    1. Agregar cliente                         |");
             System.out.println("|    2. Listar clientes                         |");
             System.out.println("|    3. Buscar cliente por nombre o apellido    |");
             System.out.println("|    4. Modificar cliente                       |");
-            System.out.println("|    5. Salir                                   |");
+            System.out.println("|    5. Eliminar cliente                        |");
+            System.out.println("|    6. Salir                                   |");
             System.out.println("-_______________________________________________ ");
             System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
@@ -167,10 +172,11 @@ public class VistaMenu {
                 case 4:
                     vistaClientes.modificarCliente();
                 case 5:
+                    vistaClientes.eliminarCliente();
+                case 6:
                     System.out.println();
                     System.out.println("            ¡¡ADIOS!!   ");
                     return;
-
                 default:
                     System.out.println();
                     System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");

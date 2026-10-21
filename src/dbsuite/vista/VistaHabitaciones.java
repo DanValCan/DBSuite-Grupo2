@@ -83,7 +83,7 @@ public class VistaHabitaciones {
             System.out.println("        + Número de habitación: " + habitacion.getNumeroHabitacion());
             System.out.println("        + Capacidad: " + habitacion.getCapacidad());
             System.out.println("        + Precio por noche: " + habitacion.getPrecioPorNoche());
-
+            System.out.println();
         }
     }
     public void buscarDisponibilidadPorFechas() {

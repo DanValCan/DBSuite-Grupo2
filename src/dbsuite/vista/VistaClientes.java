@@ -43,22 +43,22 @@ public class VistaClientes {
         System.out.println();
         System.out.println("         Agregar cliente ");
         System.out.println("        -----------------");
-        System.out.printf("         > IdCliente:");
+        System.out.print("         > IdCliente:");
         int idCliente = Integer.parseInt(scanner.next());
         scanner.nextLine();
-        System.out.printf("         > Nombre:");
+        System.out.print("         > Nombre:");
         String nombre = scanner.nextLine();
-        System.out.printf("         > Apellido:");
+        System.out.print("         > Apellido:");
         String apellido = scanner.nextLine();
-        System.out.printf("         > Dirección:");
+        System.out.print("         > Dirección:");
         String direccion = scanner.nextLine();
-        System.out.printf("         > Teléfono:");
+        System.out.print("         > Teléfono:");
         String telefono = scanner.next();
         scanner.nextLine();
-        System.out.printf("         > Email:");
+        System.out.print("         > Email:");
         String email = scanner.next();
         scanner.nextLine();
-        System.out.printf("         > Código Postal:");
+        System.out.print("         > Código Postal:");
         String codigoPostal = scanner.next();
         scanner.nextLine();
         System.out.println("          Tipo Documento");
@@ -68,7 +68,7 @@ public class VistaClientes {
         System.out.println("            3. NIE");
         System.out.println("            0. OTROS");
         System.out.println();
-        System.out.printf("             #  Opción: ");
+        System.out.print("             #  Opción: ");
         int opcion = Integer.parseInt(scanner.next());
 
         switch (opcion) {
@@ -89,7 +89,7 @@ public class VistaClientes {
                 System.out.println("    ***************************");
         }
 
-        System.out.printf("         > Número de documento:");
+        System.out.print("         > Número de documento:");
         String numDocumento = scanner.next();
         scanner.nextLine();
 
@@ -213,7 +213,8 @@ public class VistaClientes {
 
         if (resultado.isEmpty()) {
 
-            System.out.println("Cliente no encontrado.");
+            System.out.println();
+            System.out.println("        ¡¡CLIENTE NO ENCONTRADO!!    ");
             return;
         }
 
@@ -233,11 +234,11 @@ public class VistaClientes {
 
         System.out.print("          Id del cliente a modificar: ");
 
-        int idCliente = Integer.parseInt(scanner.nextLine());
+        int idCliente1 = Integer.parseInt(scanner.nextLine());
 
         for (Cliente cliente : resultado) {
 
-            if (cliente.getIdCliente() == idCliente) {
+            if (cliente.getIdCliente() == idCliente1) {
 
                 System.out.println();
                 System.out.println("            Tipo de dato a modificar            ");
@@ -293,6 +294,61 @@ public class VistaClientes {
         System.out.println();
         System.out.println("        ¡¡NO EXISTE UN CLIENTE CON ESE ID!!    ");
     }
-    public void eliminarCliente(int idCliente) {}
-    public void mostrarReservasCliente(int idCliente) {}
+    public void eliminarCliente() {
+
+        System.out.println();
+        System.out.println("        === ELIMINAR CLIENTE ===");
+        System.out.println();
+        System.out.print("       Nombre o apellido del cliente: ");
+        String criterio = scanner.nextLine();
+
+        ArrayList<Cliente> resultado= controladorClientes.buscarClientePorNombreApellido(criterio);
+
+        if (resultado.isEmpty()) {
+
+            System.out.println();
+            System.out.println("        ¡¡CLIENTE NO ENCONTRADO!!    ");
+            return;
+        }
+
+        for (Cliente cliente : resultado) {
+
+            System.out.println();
+            System.out.println("        + IdCliente: " + cliente.getIdCliente());
+            System.out.println("        + Nombre: " + cliente.getNombre());
+            System.out.println("        + Apellido: " + cliente.getApellido());
+            System.out.println("        + Teléfono: " + cliente.getTelefono());
+            System.out.println("        + Email: " + cliente.getEmail());
+            System.out.println("        + Código Postal: " + cliente.getCodigoPostal());
+            System.out.println("        + Tipo Documento: " + cliente.getTipoDocumento());
+            System.out.println("        + Numero Documento: " + cliente.getNumeroDocumento());
+            System.out.println();
+        }
+
+        System.out.print("          Id del cliente a eliminar: ");
+
+        int idCliente2 = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("          ¿Seguro que desea eliminarlo? (S/N): ");
+
+        String respuesta = scanner.nextLine();
+
+        if (respuesta.equalsIgnoreCase("S")) {
+
+            boolean eliminado = controladorClientes.eliminarCliente(idCliente2);
+
+            if (eliminado) {
+
+                System.out.println();
+                System.out.println("        ¡¡CLIENTE ELIMINADO CORRECTAMENTE!!    ");
+
+            } else {
+
+                System.out.println();
+                System.out.println("        ¡¡NO SE ENCONTRÓ EL CLIENTE!!    ");
+
+            }
+        }
+
+    }
 }

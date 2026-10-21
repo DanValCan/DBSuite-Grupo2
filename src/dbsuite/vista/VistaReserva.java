@@ -150,7 +150,8 @@ public class VistaReserva {
             System.out.println();
             System.out.println(" ");
         }
-    } //modificar por consultar reserva.
+    }
+    //modificar por consultar reserva.
     public void modificarReserva() {}
     public void cancelarReserva() {}
 

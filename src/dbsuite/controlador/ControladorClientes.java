@@ -37,9 +37,7 @@ public class ControladorClientes {
     public ArrayList<Cliente> buscarClientePorNombreApellido(String criterio) {
         return datosCliente.buscarClientePorNombreApellido(criterio);
     }
-    /*public void modificarCliente(String nombre, String apellido, String telefono, String email) {
-        datosCliente.modificarCliente();
-    }*/
-    public void eliminarCliente(int idCliente) {}
-    public void consultarReservasCliente(int idCliente) {}
+    public boolean eliminarCliente(int idCliente) {
+        return datosCliente.eliminarCliente(idCliente);
+    }
 }

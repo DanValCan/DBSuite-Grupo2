@@ -127,9 +127,6 @@ public class Reserva
 
         long noches = ChronoUnit.DAYS.between(fechaEntrada, fechaSalida);
 
-        System.out.println("Tamaño de habitaciones: " + habitaciones.size());
-        System.out.println("Número de noches: " + noches);
-
         for (Habitacion h : habitaciones) {
             System.out.println("Precio noche: " + h.getPrecioPorNoche());
         }

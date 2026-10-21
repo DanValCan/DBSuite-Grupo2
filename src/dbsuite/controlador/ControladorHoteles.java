@@ -31,7 +31,9 @@ public class ControladorHoteles {
         datosHotel.agregarHotel(hotel);
     }
     public ArrayList<Hotel> listarHoteles() { return datosHotel.getHoteles(); }
-    public void buscarPorCiudad(String ciudad) {}
+    public ArrayList<Hotel> buscarHotelesPorCiudad(String criterio) {
+        return datosHotel.buscarHotelesPorCiudad(criterio);
+    }
     public void habitacionesDisponibles(String habitacion) {}
     public void habitacionesCategoria(String categoria) {}
     public void numeroHabitacionesDisponibles(String numeroHabitacionesDisponibles) {}
