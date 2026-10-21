@@ -174,7 +174,7 @@ public class Datos {
                                     reserva.getFechaSalida().isAfter(reservaExistente.getFechaEntrada());
 
                     if (fechasSolapadas) {
-                        throw new IllegalArgumentException(
+                        throw new HabitacionNoDisponibleException(
                                 "La habitación ya está reservada durante esas fechas");
                     }
                 }

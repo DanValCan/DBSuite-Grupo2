@@ -116,7 +116,7 @@ public class Controlador {
                     "No existe ninguna habitación con ese ID en el hotel");
         }
         if (numeroPersonas > habitacion.getCapacidad()) {
-            throw new IllegalArgumentException(
+            throw new CapacidadHabitacionException(
                     "La habitación no tiene capacidad suficiente para ese número de personas");
         }
         // Calcular el número de noches de la reserva.

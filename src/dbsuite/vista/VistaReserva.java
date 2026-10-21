@@ -12,8 +12,8 @@ import java.util.Scanner;
 public class VistaReserva {
 
     //Declaración Variables.
-    private Controlador controlador;
-    private Scanner scanner;
+    private final Controlador controlador;
+    private final Scanner scanner;
 
     //Constructor.
     public VistaReserva(Controlador controlador) {
@@ -29,7 +29,7 @@ public class VistaReserva {
         LocalDate fechaSalida;
         DateTimeFormatter formato  = DateTimeFormatter.ofPattern("dd-MM-yyyy"); //Formato fecha española
 
-        System.out.printf("IdReserva: ");
+        System.out.print("IdReserva: ");
         int idReserva = Integer.parseInt(scanner.next());
         System.out.print("ID del cliente: ");
         int idCliente = Integer.parseInt(scanner.next());
@@ -37,20 +37,20 @@ public class VistaReserva {
         int idHotel = Integer.parseInt(scanner.next());
         System.out.print("ID de la habitación: ");
         int idHabitacion = Integer.parseInt(scanner.next());
-        System.out.printf("Fecha de entrada: ");
+        System.out.print("Fecha de entrada: ");
         fecha = scanner.next();
         fechaEntrada = LocalDate.parse(fecha, formato);
-        System.out.printf("Fecha de salida: ");
+        System.out.print("Fecha de salida: ");
         fecha = scanner.next();
         fechaSalida = LocalDate.parse(fecha, formato);
-        System.out.printf("Número de personas: ");
+        System.out.print("Número de personas: ");
         int numeroPersonas = Integer.parseInt(scanner.next());
-        System.out.printf("Estado reserva: ");
+        System.out.print("Estado reserva: ");
         System.out.println("--------------");
         System.out.println("1. CONFIRMADA");
         System.out.println("2. CANCELADA");
         System.out.println("3. PENDIENTE");
-        System.out.printf("Opción: ");
+        System.out.print("Opción: ");
         int opcion = Integer.parseInt(scanner.next());
 
         switch (opcion) {
