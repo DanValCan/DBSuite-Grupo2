@@ -130,8 +130,11 @@ public class Reserva
 
     @Override
     public String toString() {
-        return "SourcePackages.Reserva{" +
+        return "Reserva{" +
                 "idReserva=" + idReserva +
+                ", idCliente=" + (cliente != null ? cliente.getIdCliente() : "Sin cliente") +
+                ", idHotel=" + (hotel != null ? hotel.getIdHotel() : "Sin hotel") +
+                ", habitaciones=" + habitaciones +
                 ", fechaEntrada=" + formatearFechaEspana(fechaEntrada) +
                 ", fechaSalida=" + formatearFechaEspana(fechaSalida) +
                 ", numeroPersonas=" + numeroPersonas +

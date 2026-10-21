@@ -93,7 +93,7 @@ public class Controlador {
     // method para agregar una reserva.
     public void agregarReserva(int idReserva, int idCliente, int idHotel, int idHabitacion,
                                LocalDate fechaEntrada, LocalDate fechaSalida,
-                               int numeroPersonas, double importeTotal,
+                               int numeroPersonas,
                                EstadoReserva estadoReserva) {
 
         Cliente cliente = datos.buscarClientePorId(idCliente);
@@ -119,6 +119,12 @@ public class Controlador {
             throw new IllegalArgumentException(
                     "La habitación no tiene capacidad suficiente para ese número de personas");
         }
+        // Calcular el número de noches de la reserva.
+        long numeroNoches = java.time.temporal.ChronoUnit.DAYS.between(
+                fechaEntrada, fechaSalida);
+
+        // Calcular el importe total según las noches y el precio de la habitación.
+        double importeTotal = numeroNoches * habitacion.getPrecioPorNoche();
 
         Reserva reserva = new Reserva(
                 idReserva, fechaEntrada, fechaSalida,
@@ -176,4 +182,16 @@ public class Controlador {
     //method para listar las reservas.
     public ArrayList<Reserva> listarReservas() { return datos.getReservas(); }
 
+    // method para buscar una reserva por su ID.
+    public Reserva buscarReservaPorId(int idReserva) {
+        return datos.buscarReservaPorId(idReserva);
+    }
+
+    // method para cancelar una reserva por su ID.
+    public void cancelarReserva(int idReserva) {
+        datos.cancelarReserva(idReserva);
+    }
+
+
 }
+

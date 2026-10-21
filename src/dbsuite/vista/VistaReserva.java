@@ -3,7 +3,7 @@ package dbsuite.vista;
 import dbsuite.modelo.Reserva;
 import dbsuite.modelo.EstadoReserva;
 import dbsuite.controlador.Controlador;
-
+import dbsuite.modelo.Habitacion;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -45,8 +45,6 @@ public class VistaReserva {
         fechaSalida = LocalDate.parse(fecha, formato);
         System.out.printf("Número de personas: ");
         int numeroPersonas = Integer.parseInt(scanner.next());
-        System.out.printf("Importe total:");
-        double importeTotal = Double.parseDouble(scanner.next());
         System.out.printf("Estado reserva: ");
         System.out.println("--------------");
         System.out.println("1. CONFIRMADA");
@@ -72,7 +70,7 @@ public class VistaReserva {
         controlador.agregarReserva(
                 idReserva, idCliente, idHotel, idHabitacion,
                 fechaEntrada, fechaSalida, numeroPersonas,
-                importeTotal, estadoReserva);
+                estadoReserva);
         System.out.println("Reserva agregada correctamente.");
 
     }
@@ -97,16 +95,64 @@ public class VistaReserva {
         System.out.println("-------------------");
 
         for (Reserva reserva : reservas) {
-
-            System.out.println("Id: " + reserva.getIdReserva());
-            //Imprime la fechaEntrada y fechaSalida en formato local (Española).
-            System.out.println("Fecha de entrada: " + reserva.getFechaEntrada().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
-            System.out.println("Fecha de salida: " + reserva.getFechaSalida().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
-            System.out.println("Número de personas: " + reserva.getNumeroPersonas());
-            System.out.println("Importe total: " + reserva.getImporteTotal());
-            System.out.println("Estado reserva: " + reserva.getEstado());
-            System.out.println(" ");
+            mostrarReserva(reserva);
         }
     }
+
+    // method para buscar una reserva por su ID.
+    public void buscarReservaPorId() {
+
+        System.out.print("Introduce el ID de la reserva: ");
+        int idReserva = Integer.parseInt(scanner.next());
+
+        Reserva reserva = controlador.buscarReservaPorId(idReserva);
+
+        if (reserva == null) {
+            System.out.println("No existe ninguna reserva con ese ID.");
+            return;
+        }
+
+        System.out.println("\nReserva encontrada correctamente.");
+        mostrarReserva(reserva);
+    }
+
+    // method para cancelar una reserva por su ID.
+    public void cancelarReserva() {
+
+        System.out.print("Introduce el ID de la reserva que deseas cancelar: ");
+        int idReserva = Integer.parseInt(scanner.next());
+
+        controlador.cancelarReserva(idReserva);
+
+        System.out.println("Reserva cancelada correctamente.");
+    }
+
+    // method para mostrar la información de una reserva.
+    public void mostrarReserva(Reserva reserva) {
+
+        System.out.println("\n========== DATOS DE LA RESERVA ==========");
+
+        System.out.println("ID de reserva: " + reserva.getIdReserva());
+        System.out.println("ID del cliente: " + reserva.getCliente().getIdCliente());
+        System.out.println("ID del hotel: " + reserva.getHotel().getIdHotel());
+
+        System.out.println("\nHabitaciones:");
+
+        for (Habitacion habitacion : reserva.getHabitaciones()) {
+            System.out.println("Número: " + habitacion.getNumeroHabitacion());
+            System.out.println("Tipo: " + habitacion.getClass().getSimpleName());
+            System.out.println("Capacidad: " + habitacion.getCapacidad());
+            System.out.println("Precio por noche: " + habitacion.getPrecioPorNoche() + " €");
+        }
+
+        System.out.println("\nFecha de entrada: " + reserva.getFechaEntrada().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        System.out.println("Fecha de salida: " + reserva.getFechaSalida().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        System.out.println("Número de personas: " + reserva.getNumeroPersonas());
+        System.out.println("Importe total: " + reserva.getImporteTotal() + " €");
+        System.out.println("Estado: " + reserva.getEstado());
+
+        System.out.println("==========================================");
+    }
+
 
 }

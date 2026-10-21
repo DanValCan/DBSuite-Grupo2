@@ -196,6 +196,25 @@ public class Datos {
         return null;
     }
 
+    // method para cancelar una reserva por su ID.
+    public void cancelarReserva(int idReserva) {
+
+        Reserva reserva = buscarReservaPorId(idReserva);
+
+        if (reserva == null) {
+            throw new IllegalArgumentException(
+                    "No existe ninguna reserva con ese ID");
+        }
+
+        if (reserva.getEstado() == EstadoReserva.CANCELADA) {
+            throw new IllegalArgumentException(
+                    "La reserva ya está cancelada");
+        }
+
+        reserva.setEstado(EstadoReserva.CANCELADA);
+    }
+
+
     //method para listar los clientes.
     public ArrayList<Cliente> getClientes() {
         return clientes;

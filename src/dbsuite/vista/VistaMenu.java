@@ -215,7 +215,9 @@ public class VistaMenu {
             System.out.println("------------------------------");
             System.out.println("1. Agregar reserva");
             System.out.println("2. Listar reservas");
-            System.out.println("3. Volver al menú principal");
+            System.out.println("3. Buscar reserva por ID");
+            System.out.println("4. Cancelar reserva");
+            System.out.println("5. Volver al menú principal");
             System.out.println("------------------------------");
             System.out.print("Opción: ");
 
@@ -235,12 +237,21 @@ public class VistaMenu {
                     break;
 
                 case 3:
+                    vistaReserva.buscarReservaPorId();
+                    break;
+
+                case 4:
+                    try {
+                        vistaReserva.cancelarReserva();
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
                     break;
 
                 default:
                     System.out.println("Opción no válida");
             }
 
-        } while (opcion != 3);
+        } while (opcion != 5);
     }
 }
