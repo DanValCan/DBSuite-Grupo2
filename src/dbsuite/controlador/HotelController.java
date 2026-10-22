@@ -36,7 +36,7 @@ public class HotelController
 
     public void agregarHotel(Hotel hotel)
     {
-        datos.getHoteles().add(hotel);
+        datos.agregarHotel(hotel);
     }
 
     public Hotel buscarHotelPorId(int idHotel)

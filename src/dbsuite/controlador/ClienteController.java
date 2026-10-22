@@ -2,7 +2,7 @@ package dbsuite.controlador;
 
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Datos;
-import dbsuite.modelo.TipoDocumento;
+import dbsuite.modelo.Reserva;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,9 +16,9 @@ public class ClienteController
         this.datos = datos;
     }
 
-    public void agregarCliente(Cliente cliente)
+    public boolean agregarCliente(Cliente cliente)
     {
-        datos.getClientes().add(cliente);
+        return datos.agregarCliente(cliente);
     }
     public List<Cliente> listarClientes()
     {
@@ -40,7 +40,21 @@ public class ClienteController
     public boolean eliminarCliente(int idCliente)
     {
         Cliente cliente = buscarClientePorId(idCliente);
-        return cliente != null && datos.getClientes().remove(cliente);
+
+        if (cliente == null)
+        {
+            return false;
+        }
+
+        for (Reserva reserva : datos.getReservas())
+        {
+            if (reserva.getCliente() == cliente)
+            {
+                return false;
+            }
+        }
+
+        return datos.eliminarCliente(cliente);
     }
 
     public boolean modificarCliente(int idCliente, Cliente nuevosDatos)

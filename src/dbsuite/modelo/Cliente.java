@@ -6,7 +6,6 @@ import java.util.List;
 public class Cliente
 {
 
-    // Atributos
     private int idCliente;
     private String nombre;
     private String apellido;

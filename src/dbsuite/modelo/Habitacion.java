@@ -2,11 +2,8 @@ package dbsuite.modelo;
 
 public abstract class Habitacion
 {
-
-    // Relaciones
     private Hotel hotel;
 
-    // Atributos
     private int idHabitacion;
     private int numeroHabitacion;
     private int capacidad;
@@ -42,7 +39,7 @@ public abstract class Habitacion
         return hotel;
     }
 
-    public void setHotel(Hotel hotel)
+    void setHotel(Hotel hotel)
     {
         this.hotel = hotel;
     }

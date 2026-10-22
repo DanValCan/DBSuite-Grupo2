@@ -22,8 +22,7 @@ public class HabitacionController
 
     public void agregarHabitacion(Hotel hotel, Habitacion habitacion)
     {
-        hotel.getHabitaciones().add(habitacion);
-        habitacion.setHotel(hotel);
+        hotel.agregarHabitacion(habitacion);
     }
 
     public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion)
@@ -44,15 +43,20 @@ public class HabitacionController
         Habitacion habitacion =
                 buscarHabitacionPorId(hotel, idHabitacion);
 
-        if (habitacion != null)
+        if (habitacion == null)
         {
-            hotel.getHabitaciones().remove(habitacion);
-            habitacion.setHotel(null);
-
-            return true;
+            return false;
         }
 
-        return false;
+        for (Reserva reserva : datos.getReservas())
+        {
+            if (reserva.getHabitaciones().contains(habitacion))
+            {
+                return false;
+            }
+        }
+
+        return hotel.eliminarHabitacion(habitacion);
     }
 
     public List<Habitacion> filtrarHabitacionesPorCapacidad(
@@ -72,10 +76,10 @@ public class HabitacionController
         return encontradas;
     }
 
-
-    /*
-     * Comprobación normal de disponibilidad.
-     * Se utiliza, por ejemplo, al crear una nueva reserva.
+    /**
+     * Comprueba la disponibilidad usando intervalos de estancia semiabiertos:
+     * la fecha de salida de una reserva no bloquea una nueva entrada ese día.
+     * Las reservas canceladas no ocupan la habitación.
      */
     public boolean estaHabitacionDisponible(
             Habitacion habitacion,
@@ -90,10 +94,9 @@ public class HabitacionController
         );
     }
 
-
-    /*
-     * Comprobación utilizada al modificar una reserva.
-     * Permite ignorar la propia reserva que estamos modificando.
+    /**
+     * Comprueba la disponibilidad excluyendo, si se indica, la reserva que se
+     * está modificando.
      */
     public boolean estaHabitacionDisponible(
             Habitacion habitacion,
@@ -103,8 +106,6 @@ public class HabitacionController
     {
         for (Reserva reserva : datos.getReservas())
         {
-            // Si estamos modificando una reserva,
-            // ignoramos esa misma reserva.
             if (idReservaIgnorar != null
                     && reserva.getIdReserva() == idReservaIgnorar)
             {

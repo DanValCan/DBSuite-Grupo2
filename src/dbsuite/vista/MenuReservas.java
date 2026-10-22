@@ -273,16 +273,7 @@ public class MenuReservas
             return;
         }
 
-        /*
-         * Aquí mostramos todas las habitaciones del hotel.
-         *
-         * No usamos buscarHabitacionesDisponibles(), porque
-         * la propia reserva que estamos modificando podría
-         * tener ya alguna de ellas ocupada.
-         *
-         * ReservaController se encargará de ignorar la propia
-         * reserva al comprobar disponibilidad.
-         */
+        // Se muestran todas: al validar se excluye la reserva que se edita.
         List<Habitacion> habitaciones =
                 seleccionarHabitaciones(
                         controlador.listarHabitaciones(hotel)

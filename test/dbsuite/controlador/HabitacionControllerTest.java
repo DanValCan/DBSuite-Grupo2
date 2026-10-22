@@ -5,6 +5,7 @@ import dbsuite.modelo.*;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -14,7 +15,6 @@ class HabitacionControllerTest
     @Test
     void habitacionNoDisponibleCuandoLasFechasSeSolapan()
     {
-        // ARRANGE
         Datos datos = new Datos();
 
         HabitacionController controller =
@@ -63,10 +63,9 @@ class HabitacionControllerTest
                 EstadoReserva.CONFIRMADA
         );
 
-        reserva.getHabitaciones().add(habitacion);
-        datos.getReservas().add(reserva);
+        reserva.setHabitaciones(List.of(habitacion));
+        datos.agregarReserva(reserva);
 
-        // ACT
         boolean disponible =
                 controller.estaHabitacionDisponible(
                         habitacion,
@@ -74,14 +73,12 @@ class HabitacionControllerTest
                         LocalDate.of(2026, 11, 14)
                 );
 
-        // ASSERT
         assertFalse(disponible);
     }
 
     @Test
     void habitacionDisponibleElDiaDelCheckout()
     {
-        // ARRANGE
         Datos datos = new Datos();
 
         HabitacionController controller =
@@ -130,10 +127,9 @@ class HabitacionControllerTest
                 EstadoReserva.CONFIRMADA
         );
 
-        reserva.getHabitaciones().add(habitacion);
-        datos.getReservas().add(reserva);
+        reserva.setHabitaciones(List.of(habitacion));
+        datos.agregarReserva(reserva);
 
-        // ACT
         boolean disponible =
                 controller.estaHabitacionDisponible(
                         habitacion,
@@ -141,7 +137,6 @@ class HabitacionControllerTest
                         LocalDate.of(2026, 11, 20)
                 );
 
-        // ASSERT
         assertTrue(disponible);
     }
 }

@@ -1,15 +1,14 @@
 package dbsuite.modelo;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class Hotel
 {
+    private final List<Habitacion> habitaciones = new ArrayList<>();
 
-    // Relaciones
-    private List<Habitacion> habitaciones = new ArrayList<>();
-
-    // Atributos
     private int idHotel;
     private String nombre;
     private String ciudad;
@@ -25,12 +24,55 @@ public class Hotel
 
     public List<Habitacion> getHabitaciones()
     {
-        return habitaciones;
+        return Collections.unmodifiableList(habitaciones);
     }
 
     public void setHabitaciones(List<Habitacion> habitaciones)
     {
-        this.habitaciones = habitaciones;
+        List<Habitacion> nuevasHabitaciones =
+                new ArrayList<>(Objects.requireNonNull(habitaciones));
+
+        for (Habitacion habitacion : this.habitaciones)
+        {
+            habitacion.setHotel(null);
+        }
+
+        this.habitaciones.clear();
+
+        for (Habitacion habitacion : nuevasHabitaciones)
+        {
+            agregarHabitacion(habitacion);
+        }
+    }
+
+    public void agregarHabitacion(Habitacion habitacion)
+    {
+        Objects.requireNonNull(habitacion);
+
+        if (habitacion.getHotel() != null
+                && habitacion.getHotel() != this)
+        {
+            throw new IllegalArgumentException(
+                    "La habitación ya pertenece a otro hotel."
+            );
+        }
+
+        if (!habitaciones.contains(habitacion))
+        {
+            habitaciones.add(habitacion);
+            habitacion.setHotel(this);
+        }
+    }
+
+    public boolean eliminarHabitacion(Habitacion habitacion)
+    {
+        if (!habitaciones.remove(habitacion))
+        {
+            return false;
+        }
+
+        habitacion.setHotel(null);
+        return true;
     }
 
     public int getIdHotel()

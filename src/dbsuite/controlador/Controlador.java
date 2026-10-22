@@ -5,6 +5,10 @@ import dbsuite.modelo.*;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Fachada de la aplicación: coordina los controladores que comparten el mismo
+ * almacén de datos en memoria.
+ */
 public class Controlador
 {
     private Datos datos;
@@ -39,9 +43,9 @@ public class Controlador
         return clienteController.buscarClientePorNombreApellido(texto);
     }
 
-    public void agregarCliente(Cliente cliente)
+    public boolean agregarCliente(Cliente cliente)
     {
-        clienteController.agregarCliente(cliente);
+        return clienteController.agregarCliente(cliente);
     }
 
     public boolean modificarCliente(int idCliente, Cliente nuevosDatos)

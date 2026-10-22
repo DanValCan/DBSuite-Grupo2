@@ -167,11 +167,18 @@ public class MenuClientes
                 numeroDocumento
         );
 
-        controlador.agregarCliente(cliente);
-
-        System.out.println(
-                "Cliente añadido correctamente."
-        );
+        if (controlador.agregarCliente(cliente))
+        {
+            System.out.println(
+                    "Cliente añadido correctamente."
+            );
+        }
+        else
+        {
+            System.out.println(
+                    "Ya existe un cliente con el ID " + id + "."
+            );
+        }
     }
 
     private void modificarCliente()
