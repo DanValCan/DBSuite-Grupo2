@@ -40,8 +40,5 @@ public class ControladorReservas {
     public ArrayList<Reserva> consultarReservaPorId(int idReserva) {
         return datosReserva.consultarReservaPorId(idReserva);
     }
-    public boolean cancelarReserva(int idReserva) {
-        return datosReserva.cancelarReserva(idReserva);
-    }
 
 }
