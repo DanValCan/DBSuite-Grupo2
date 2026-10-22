@@ -1,16 +1,20 @@
 package dbsuite.modelo;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
+/**
+ * Almacén en memoria compartido por los controladores. Sus colecciones se
+ * exponen como vistas de solo lectura y se modifican mediante métodos propios.
+ */
 public class Datos {
 
-    // Colecciones de datos de la aplicación
-    private List<Cliente> clientes;
-    private List<Hotel> hoteles;
-    private List<Reserva> reservas;
+    private final List<Cliente> clientes;
+    private final List<Hotel> hoteles;
+    private final List<Reserva> reservas;
 
-    // Constructor
     public Datos() {
         clientes = new ArrayList<>();
         hoteles = new ArrayList<>();
@@ -18,14 +22,39 @@ public class Datos {
     }
 
     public List<Cliente> getClientes() {
-        return clientes;
+        return Collections.unmodifiableList(clientes);
+    }
+
+    public boolean agregarCliente(Cliente cliente) {
+        Objects.requireNonNull(cliente);
+
+        for (Cliente existente : clientes) {
+            if (existente.getIdCliente() == cliente.getIdCliente()) {
+                return false;
+            }
+        }
+
+        clientes.add(cliente);
+        return true;
+    }
+
+    public boolean eliminarCliente(Cliente cliente) {
+        return clientes.remove(cliente);
     }
 
     public List<Hotel> getHoteles() {
-        return hoteles;
+        return Collections.unmodifiableList(hoteles);
+    }
+
+    public void agregarHotel(Hotel hotel) {
+        hoteles.add(Objects.requireNonNull(hotel));
     }
 
     public List<Reserva> getReservas() {
-        return reservas;
+        return Collections.unmodifiableList(reservas);
+    }
+
+    public void agregarReserva(Reserva reserva) {
+        reservas.add(Objects.requireNonNull(reserva));
     }
 }

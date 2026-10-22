@@ -3,17 +3,16 @@ package dbsuite.modelo;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class Reserva
 {
-
-    // Relaciones
     private Cliente cliente;
     private Hotel hotel;
     private List<Habitacion> habitaciones = new ArrayList<>();
 
-    // Atributos
     private int idReserva;
     private LocalDate fechaEntrada;
     private LocalDate fechaSalida;
@@ -69,11 +68,20 @@ public class Reserva
     }
 
     public List<Habitacion> getHabitaciones() {
-        return habitaciones;
+        return Collections.unmodifiableList(habitaciones);
     }
 
     public void setHabitaciones(List<Habitacion> habitaciones) {
-        this.habitaciones = habitaciones;
+        List<Habitacion> nuevasHabitaciones =
+                new ArrayList<>(Objects.requireNonNull(habitaciones));
+
+        if (nuevasHabitaciones.contains(null)) {
+            throw new IllegalArgumentException(
+                    "La reserva no puede contener habitaciones nulas."
+            );
+        }
+
+        this.habitaciones = nuevasHabitaciones;
     }
 
     public int getIdReserva() {

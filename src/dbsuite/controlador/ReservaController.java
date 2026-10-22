@@ -97,7 +97,9 @@ public class ReservaController
             return false;
         }
 
-        if (habitaciones == null || habitaciones.isEmpty())
+        if (habitaciones == null
+                || habitaciones.isEmpty()
+                || hayHabitacionesNulas(habitaciones))
         {
             return false;
         }
@@ -168,7 +170,7 @@ public class ReservaController
 
         reserva.setHabitaciones(habitaciones);
 
-        datos.getReservas().add(reserva);
+        datos.agregarReserva(reserva);
 
         return true;
     }
@@ -236,7 +238,9 @@ public class ReservaController
         }
 
         if (nuevosDatos.getHabitaciones() == null
-                || nuevosDatos.getHabitaciones().isEmpty())
+                || nuevosDatos.getHabitaciones().isEmpty()
+                || hayHabitacionesNulas(
+                        nuevosDatos.getHabitaciones()))
         {
             return false;
         }
@@ -437,6 +441,20 @@ public class ReservaController
         {
             if (!idsHabitaciones.add(
                     habitacion.getIdHabitacion()))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private boolean hayHabitacionesNulas(
+            List<Habitacion> habitaciones)
+    {
+        for (Habitacion habitacion : habitaciones)
+        {
+            if (habitacion == null)
             {
                 return true;
             }
