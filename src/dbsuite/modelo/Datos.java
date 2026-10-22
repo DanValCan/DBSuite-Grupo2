@@ -167,7 +167,21 @@ public class Datos
 
         return resultados;
     }
-    public void cancelarReserva() {}
+    public boolean cancelarReserva(int idReserva) {
+
+        for (Reserva reserva : reservas) {
+
+            if (reserva.getIdReserva() == idReserva) {
+
+                reserva.setEstado(EstadoReserva.CANCELADA);
+
+                return true;
+            }
+        }
+
+        return false;
+
+    }
     public void modificarReserva(Reserva reserva) {}
     public void comprobarDisponibilidad(int idFechas) {}
 

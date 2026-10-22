@@ -20,7 +20,8 @@ public class Cliente
     private String numeroDocumento;
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public Cliente(int idCliente, String nombre, String apellido, String telefono, String email, String codigoPostal, TipoDocumento tipoDocumento, String numeroDocumento) {
+    public Cliente(int idCliente, String nombre, String apellido, String telefono, String email, String codigoPostal,
+                   TipoDocumento tipoDocumento, String numeroDocumento) {
         this.idCliente = idCliente;
         this.nombre = nombre;
         this.apellido = apellido;
@@ -100,13 +101,5 @@ public class Cliente
                 "Codigo Postal: " + codigoPostal + "\n" +
                 "Tipo Documento: " + tipoDocumento + "\n" +
                 "Numero Documento: " + numeroDocumento + "\n";
-    }
-
-//--MÉTODOS------------------------------------------------------------------------------------------------------------
-    public void addReserva(Reserva reserva) {
-        reservas.add(reserva);
-    }
-    public void removeReserva(Reserva reserva) {
-        reservas.remove(reserva);
     }
 }

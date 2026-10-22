@@ -20,7 +20,8 @@ public class Main{
         ControladorHabitaciones controladorHabitaciones = new ControladorHabitaciones(datos);
         ControladorReservas controladorReservas = new ControladorReservas(datos);
 
-        VistaMenu vistaMenu = new VistaMenu(controladorClientes,controladorHabitaciones,controladorHoteles,controladorReservas);
+        VistaMenu vistaMenu = new VistaMenu(controladorClientes,controladorHabitaciones,controladorHoteles,
+                controladorReservas);
         vistaMenu.menuPrincipal();
 
     }

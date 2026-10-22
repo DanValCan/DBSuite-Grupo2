@@ -29,7 +29,8 @@ public class ControladorReservas {
     }
 
 //--MÉTODOS---------------------------------------------------------------------------------------------------------
-    public void crearReserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas, EstadoReserva estadoReserva, ArrayList<Habitacion> habitaciones) {
+    public void crearReserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas,
+                             EstadoReserva estadoReserva, ArrayList<Habitacion> habitaciones) {
         Reserva reserva = new Reserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, estadoReserva, habitaciones);
         datosReserva.agregarReserva(reserva);
     }
@@ -39,9 +40,8 @@ public class ControladorReservas {
     public ArrayList<Reserva> consultarReservaPorId(int idReserva) {
         return datosReserva.consultarReservaPorId(idReserva);
     }
-    public void modificarReserva() {}
-    public void cancelarReserva() {}
-    public void buscarReservaCliente() {}
-    public void buscarReservaHotel() {}
-    public void buscarReservaEstado() {}
+    public boolean cancelarReserva(int idReserva) {
+        return datosReserva.cancelarReserva(idReserva);
+    }
+
 }

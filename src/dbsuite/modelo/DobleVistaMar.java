@@ -3,16 +3,11 @@ package dbsuite.modelo;
 public class DobleVistaMar extends Habitacion
 {
 
-    @Override
-    public double calcularPrecio(int noches, int personas) {
-        return getPrecioPorNoche() * noches * 1.15;
-    }
-
-    //--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
+//--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
     private boolean playaGrande;
     private boolean playaPequena;
 
-    //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
+//--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
     public DobleVistaMar(boolean playaGrande, boolean playaPequena, int idHabitacion, int numeroHabitacion,
                           int capacidad, double precioPorNoche){
         super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
@@ -20,7 +15,7 @@ public class DobleVistaMar extends Habitacion
         this.playaPequena = playaPequena;
     }
 
-    //--GETTERS------------------------------------------------------------------------------------------------------------
+//--GETTERS------------------------------------------------------------------------------------------------------------
     public boolean isPlayaGrande()
     {
         return playaGrande;
@@ -30,7 +25,7 @@ public class DobleVistaMar extends Habitacion
         return playaPequena;
     }
 
-    //--SETTERS------------------------------------------------------------------------------------------------------------
+//--SETTERS------------------------------------------------------------------------------------------------------------
     public void setPlayaGrande(boolean playaGrande)
     {
         this.playaGrande = playaGrande;
@@ -47,5 +42,11 @@ public class DobleVistaMar extends Habitacion
                 "playaGrande=" + playaGrande +
                 ", playaPequena=" + playaPequena +
                 "} " + super.toString();
+    }
+
+//--MÉTODOS------------------------------------------------------------------------------------------------------------
+    @Override
+    public double calcularPrecio(int noches, int personas) {
+        return getPrecioPorNoche() * noches * 1.15;
     }
 }

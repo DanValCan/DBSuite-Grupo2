@@ -123,7 +123,7 @@ public class VistaMenu {
                     vistaHoteles.agregarHotel();
                     break;
                 case 2:
-                    vistaHoteles.listarHoteles();
+                    vistaHoteles.mostrarHoteles();
                     break;
                 case 3:
                     vistaHoteles.buscarHotelesPorCiudad();
@@ -197,7 +197,8 @@ public class VistaMenu {
             System.out.println("|    1. Agregar reserva             |");
             System.out.println("|    2. Listar reservas             |");
             System.out.println("|    3. Modificar reserva           |");
-            System.out.println("|    4. Salir                       |");
+            System.out.println("|    4. Cancelar reserva            |");
+            System.out.println("|    5. Salir                       |");
             System.out.println("-------------------------------------");
             System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
@@ -212,9 +213,12 @@ public class VistaMenu {
                 case 3:
                     vistaReserva.modificarReserva();
                 case 4:
+                    vistaReserva.cancelarReserva();
+                    break;
+                case 5:
                     System.out.println();
                     System.out.println("            ¡¡ADIOS!!   ");
-                    break;
+                    return;
                 default:
                     System.out.println();
                     System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");

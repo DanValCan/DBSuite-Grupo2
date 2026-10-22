@@ -10,17 +10,17 @@ import java.util.Scanner;
 
 public class VistaHabitaciones {
 
-    //--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
+//--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
     private ControladorHabitaciones controladorHabitaciones;
     private Scanner scanner;
 
-    //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
+//--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
     public VistaHabitaciones(ControladorHabitaciones controladorHabitaciones) {
         this.controladorHabitaciones = controladorHabitaciones;
         this.scanner = new Scanner(System.in);
     }
 
-    //--GETTERS------------------------------------------------------------------------------------------------------------
+//--GETTERS------------------------------------------------------------------------------------------------------------
     public ControladorHabitaciones getControladorHabitaciones() {
         return controladorHabitaciones;
     }
@@ -28,7 +28,7 @@ public class VistaHabitaciones {
         return scanner;
     }
 
-    //--SETTERS------------------------------------------------------------------------------------------------------------
+//--SETTERS------------------------------------------------------------------------------------------------------------
     public void setControladorHabitaciones(ControladorHabitaciones controladorHabitaciones) {
         this.controladorHabitaciones = controladorHabitaciones;
     }
@@ -36,28 +36,7 @@ public class VistaHabitaciones {
         this.scanner = scanner;
     }
 
-    //--MÉTODOS------------------------------------------------------------------------------------------------------------
-    public void agregarHabitacion() {
-
-        System.out.println();
-        System.out.println("         Agregar habitación ");
-        System.out.println("        --------------------");
-        System.out.print("         > IdHabitación:");
-        int idHabitacion = Integer.parseInt(scanner.next());
-        scanner.nextLine();
-        System.out.print("         > Número habitacion:");
-        int numeroHabitacion = Integer.parseInt(scanner.next());
-        scanner.nextLine();
-        System.out.print("         > Capacidad:");
-        int capacidad = Integer.parseInt(scanner.next());
-        scanner.nextLine();
-        System.out.print("         > Precio por noche:");
-        double precioPorNoche = Integer.parseInt(scanner.next());
-        scanner.nextLine();;
-
-        controladorHabitaciones.agregarHabitaciones(idHabitacion, numeroHabitacion, capacidad,precioPorNoche);
-
-    }
+//--MÉTODOS------------------------------------------------------------------------------------------------------------
     public void listarHabitaciones() {
 
         ArrayList<Habitacion> habitaciones = controladorHabitaciones.listarHabitaciones();
@@ -137,6 +116,31 @@ public class VistaHabitaciones {
                 System.out.println("        ¡¡FORMATO DE FECHA INCORRECTO!!!    ");
             }
     }
-    public void filtrarCapacidad() {}
+    public void filtrarPorCategoria() {}
+    public void filtrarPorNumeroDePersonas(){}
+    public void consultarNumeroDeHabitacionesDisponibles(){}
+
+//--MÉTODOS------------------------------------------------------------------------------------------------------------
+    public void agregarHabitacion() {
+
+        System.out.println();
+        System.out.println("         Agregar habitación ");
+        System.out.println("        --------------------");
+        System.out.print("         > IdHabitación:");
+        int idHabitacion = Integer.parseInt(scanner.next());
+        scanner.nextLine();
+        System.out.print("         > Número habitacion:");
+        int numeroHabitacion = Integer.parseInt(scanner.next());
+        scanner.nextLine();
+        System.out.print("         > Capacidad:");
+        int capacidad = Integer.parseInt(scanner.next());
+        scanner.nextLine();
+        System.out.print("         > Precio por noche:");
+        double precioPorNoche = Integer.parseInt(scanner.next());
+        scanner.nextLine();;
+
+        controladorHabitaciones.agregarHabitaciones(idHabitacion, numeroHabitacion, capacidad,precioPorNoche);
+
+    } //Falta modificar para que se agregue una habitación a un hotel en concreto.
 
 }

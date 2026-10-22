@@ -1,6 +1,5 @@
 package dbsuite.vista;
 
-import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Reserva;
 import dbsuite.modelo.EstadoReserva;
 import dbsuite.modelo.Habitacion;
@@ -48,6 +47,55 @@ public class VistaReserva {
     }
 
 //--MÉTODOS------------------------------------------------------------------------------------------------------------
+    public void cancelarReserva() {
+
+        System.out.println();
+        System.out.println("        === CANCELAR RESERVA ===");
+        System.out.println();
+        System.out.print("       ID de la reserva: ");
+        int idReserva = Integer.parseInt(scanner.nextLine());
+
+        ArrayList<Reserva> resultado= controladorReservas.consultarReservaPorId(idReserva);
+
+        if (resultado.isEmpty()) {
+
+            System.out.println();
+            System.out.println("        ¡¡RESERVA NO ENCONTRADA!!    ");
+            return;
+
+        }
+
+        for (Reserva reserva : resultado) {
+
+            System.out.println();
+            System.out.println("        + IdCliente: " + reserva.getIdReserva());
+            System.out.println("        + Fecha de entrada: " + reserva.getFechaEntrada().format(DateTimeFormatter.
+                                          ofPattern("dd-MM-yyyy")));
+            System.out.println("        + Fecha de salida: " + reserva.getFechaSalida().format(DateTimeFormatter.
+                                          ofPattern("dd-MM-yyyy")));
+            System.out.println("        + Número de personas: " + reserva.getNumeroPersonas());
+            System.out.println("        + Estado reserva: " + reserva.getEstado());
+            System.out.println();
+        }
+
+        System.out.print("          ¿Está seguro de cancelar la reserva? ");
+        String opcion = scanner.nextLine();
+
+        if (opcion.equals("S") || opcion.equals("s")) {
+
+            for(Reserva reserva : resultado) {
+
+                if (reserva.getIdReserva() == idReserva) {
+
+                    reserva.setEstado(EstadoReserva.CANCELADA);
+                    System.out.println();
+                    System.out.println("        Reserva cancelada correctamente.");
+
+                }
+
+            }
+        }
+    }
     public void crearReserva(){
 
         EstadoReserva estadoReserva = null;
@@ -248,6 +296,6 @@ public class VistaReserva {
         System.out.println("        ¡¡NO EXISTE UN CLIENTE CON ESE ID!!    ");
 
     }
-    public void cancelarReserva() {}
+
 
 }

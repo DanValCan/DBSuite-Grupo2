@@ -3,17 +3,13 @@ package dbsuite.modelo;
 public class Suite extends Habitacion
 {
 
-    @Override
-    public double calcularPrecio(int noches, int personas) {
-        return getPrecioPorNoche() * noches * 1.30;
-    }
-
 //--DECLARACIÓN DE VARIABLES-------------------------------------------------------------------------------------------
     private boolean kingBed;
     private boolean twinBed;
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public Suite(boolean kingBed, boolean twinBed, int idHabitacion, int numeroHabitacion, int capacidad, double precioPorNoche){
+    public Suite(boolean kingBed, boolean twinBed, int idHabitacion, int numeroHabitacion, int capacidad,
+                 double precioPorNoche){
         super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
         this.kingBed = kingBed;
         this.twinBed = twinBed;
@@ -44,5 +40,11 @@ public class Suite extends Habitacion
                 "kingBed=" + kingBed +
                 ", twinBed=" + twinBed +
                 "} " + super.toString();
+    }
+
+//--MÉTODOS------------------------------------------------------------------------------------------------------------
+    @Override
+    public double calcularPrecio(int noches, int personas) {
+        return getPrecioPorNoche() * noches * 1.30;
     }
 }

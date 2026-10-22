@@ -118,8 +118,4 @@ public class Reserva
 
         return importeTotal;
     }
-
-    public void agregarHabitacion(Habitacion habitacion) {
-        this.habitaciones.add(habitacion);
-    }
 }

@@ -1,6 +1,5 @@
 package dbsuite.vista;
 
-import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Hotel;
 import dbsuite.controlador.ControladorHoteles;
 
@@ -55,9 +54,9 @@ public class VistaHoteles {
 
         controladorHoteles.agregarHotel(idHotel, nombre, ciudad, codigoPostal);
     }
-    public void listarHoteles() {
+    public void mostrarHoteles() {
 
-        ArrayList<Hotel> hoteles = controladorHoteles.listarHoteles();
+        ArrayList<Hotel> hoteles = controladorHoteles.mostrarHoteles();
 
         if (hoteles.isEmpty()) {
 

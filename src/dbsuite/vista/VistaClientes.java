@@ -35,71 +35,10 @@ public class VistaClientes {
         this.scanner = scanner;
     }
 
-//--MÉTODOS------------------------------------------------------------------------------------------------------------
-    public void agregarCliente() {
-
-        TipoDocumento tipoDocumento = null;
-
-        System.out.println();
-        System.out.println("         Agregar cliente ");
-        System.out.println("        -----------------");
-        System.out.print("         > IdCliente:");
-        int idCliente = Integer.parseInt(scanner.next());
-        scanner.nextLine();
-        System.out.print("         > Nombre:");
-        String nombre = scanner.nextLine();
-        System.out.print("         > Apellido:");
-        String apellido = scanner.nextLine();
-        System.out.print("         > Dirección:");
-        String direccion = scanner.nextLine();
-        System.out.print("         > Teléfono:");
-        String telefono = scanner.next();
-        scanner.nextLine();
-        System.out.print("         > Email:");
-        String email = scanner.next();
-        scanner.nextLine();
-        System.out.print("         > Código Postal:");
-        String codigoPostal = scanner.next();
-        scanner.nextLine();
-        System.out.println("          Tipo Documento");
-        System.out.println("          --------------");
-        System.out.println("            1. DNI");
-        System.out.println("            2. PASAPORTE");
-        System.out.println("            3. NIE");
-        System.out.println("            0. OTROS");
-        System.out.println();
-        System.out.print("             #  Opción: ");
-        int opcion = Integer.parseInt(scanner.next());
-
-        switch (opcion) {
-            case 1:
-                tipoDocumento = TipoDocumento.DNI;
-                break;
-            case 2:
-                tipoDocumento = TipoDocumento.PASAPORTE;
-                break;
-            case 3:
-                tipoDocumento = TipoDocumento.NIE;
-                break;
-            default:
-                System.out.println();
-                System.out.println("    ***************************");
-                System.out.println("    *     Tipo de documento   *");
-                System.out.println("    *         no válido       *");
-                System.out.println("    ***************************");
-        }
-
-        System.out.print("         > Número de documento:");
-        String numDocumento = scanner.next();
-        scanner.nextLine();
-
-        controladorClientes.agregarCliente(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numDocumento);
-
-    }
+//--MÉTODOS PRINCIPALES------------------------------------------------------------------------------------------------
     public void listarClientes() {
 
-        ArrayList<Cliente> clientes =
-                controladorClientes.listarClientes();
+        ArrayList<Cliente> clientes = controladorClientes.listarClientes();
 
         if (clientes.isEmpty()) {
 
@@ -173,33 +112,65 @@ public class VistaClientes {
         }
 
     }
-    private void mostrarResultados(ArrayList<Cliente> clientes) {
+    public void agregarCliente() {
 
-        if (clientes.isEmpty()) {
+        TipoDocumento tipoDocumento = null;
 
-            System.out.println();
-            System.out.println("        ¡¡CLIENTE NO ENCONTRADO!!    ");
+        System.out.println();
+        System.out.println("         Agregar cliente ");
+        System.out.println("        -----------------");
+        System.out.print("         > IdCliente:");
+        int idCliente = Integer.parseInt(scanner.next());
+        scanner.nextLine();
+        System.out.print("         > Nombre:");
+        String nombre = scanner.nextLine();
+        System.out.print("         > Apellido:");
+        String apellido = scanner.nextLine();
+        System.out.print("         > Dirección:");
+        String direccion = scanner.nextLine();
+        System.out.print("         > Teléfono:");
+        String telefono = scanner.next();
+        scanner.nextLine();
+        System.out.print("         > Email:");
+        String email = scanner.next();
+        scanner.nextLine();
+        System.out.print("         > Código Postal:");
+        String codigoPostal = scanner.next();
+        scanner.nextLine();
+        System.out.println("          Tipo Documento");
+        System.out.println("          --------------");
+        System.out.println("            1. DNI");
+        System.out.println("            2. PASAPORTE");
+        System.out.println("            3. NIE");
+        System.out.println("            0. OTROS");
+        System.out.println();
+        System.out.print("             #  Opción: ");
+        int opcion = Integer.parseInt(scanner.next());
 
-        } else {
-
-            System.out.println();
-            System.out.println("          Clientes encontrados  ");
-            System.out.println("         ---------------------- ");
-
-            for (Cliente cliente : clientes) {
-
+        switch (opcion) {
+            case 1:
+                tipoDocumento = TipoDocumento.DNI;
+                break;
+            case 2:
+                tipoDocumento = TipoDocumento.PASAPORTE;
+                break;
+            case 3:
+                tipoDocumento = TipoDocumento.NIE;
+                break;
+            default:
                 System.out.println();
-                System.out.println("        + IdCliente: " + cliente.getIdCliente());
-                System.out.println("        + Nombre: " + cliente.getNombre());
-                System.out.println("        + Apellido: " + cliente.getApellido());
-                System.out.println("        + Teléfono: " + cliente.getTelefono());
-                System.out.println("        + Email: " + cliente.getEmail());
-                System.out.println("        + Código Postal: " + cliente.getCodigoPostal());
-                System.out.println("        + Tipo Documento: " + cliente.getTipoDocumento());
-                System.out.println("        + Numero Documento: " + cliente.getNumeroDocumento());
-                System.out.println();
-            }
+                System.out.println("    ***************************");
+                System.out.println("    *     Tipo de documento   *");
+                System.out.println("    *         no válido       *");
+                System.out.println("    ***************************");
         }
+
+        System.out.print("         > Número de documento:");
+        String numDocumento = scanner.next();
+        scanner.nextLine();
+
+        controladorClientes.agregarCliente(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numDocumento);
+
     }
     public void modificarCliente() {
 
@@ -350,5 +321,35 @@ public class VistaClientes {
             }
         }
 
+    }
+
+//--MÉTODOS SECUNDARIOS------------------------------------------------------------------------------------------------
+    private void mostrarResultados(ArrayList<Cliente> clientes) {
+
+        if (clientes.isEmpty()) {
+
+            System.out.println();
+            System.out.println("        ¡¡CLIENTE NO ENCONTRADO!!    ");
+
+        } else {
+
+            System.out.println();
+            System.out.println("          Clientes encontrados  ");
+            System.out.println("         ---------------------- ");
+
+            for (Cliente cliente : clientes) {
+
+                System.out.println();
+                System.out.println("        + IdCliente: " + cliente.getIdCliente());
+                System.out.println("        + Nombre: " + cliente.getNombre());
+                System.out.println("        + Apellido: " + cliente.getApellido());
+                System.out.println("        + Teléfono: " + cliente.getTelefono());
+                System.out.println("        + Email: " + cliente.getEmail());
+                System.out.println("        + Código Postal: " + cliente.getCodigoPostal());
+                System.out.println("        + Tipo Documento: " + cliente.getTipoDocumento());
+                System.out.println("        + Numero Documento: " + cliente.getNumeroDocumento());
+                System.out.println();
+            }
+        }
     }
 }

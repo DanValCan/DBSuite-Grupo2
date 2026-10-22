@@ -76,12 +76,6 @@ public abstract class Habitacion
     }
 
 //--MÉTODOS------------------------------------------------------------------------------------------------------------
-    public void addReserva(Reserva reserva) {
-        reservas.add(reserva);
-    }
-    public void removeReserva(Reserva reserva) {
-        reservas.remove(reserva);
-    }
     public abstract double calcularPrecio(int noches, int numeroPersonas);
 
     @Override

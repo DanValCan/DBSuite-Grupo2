@@ -59,5 +59,4 @@ public class ControladorHabitaciones {
         }
         return null;
     }
-    //public Habitacion filtrarHabitacionesCapacidad()
 }
