@@ -196,19 +196,22 @@ public class VistaMenu {
             System.out.println("_____________________________________");
             System.out.println("|    1. Agregar reserva             |");
             System.out.println("|    2. Listar reservas             |");
-            System.out.println("|    3. Salir                       |");
+            System.out.println("|    3. Modificar reserva           |");
+            System.out.println("|    4. Salir                       |");
             System.out.println("-------------------------------------");
             System.out.print ("     #  Opción: ");
             opcion = Integer.parseInt(scanner.next());
 
             switch (opcion) {
                 case 1:
-                    vistaReserva.agregarReserva();
+                    vistaReserva.crearReserva();
                     break;
                 case 2:
-                    vistaReserva.listarReservas();
+                    vistaReserva.consultarReserva();
                     break;
                 case 3:
+                    vistaReserva.modificarReserva();
+                case 4:
                     System.out.println();
                     System.out.println("            ¡¡ADIOS!!   ");
                     break;

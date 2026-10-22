@@ -1,5 +1,6 @@
 package dbsuite.vista;
 
+import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Reserva;
 import dbsuite.modelo.EstadoReserva;
 import dbsuite.modelo.Habitacion;
@@ -21,7 +22,6 @@ public class VistaReserva {
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
     public VistaReserva(ControladorReservas controladorReservas) {
         this.controladorReservas = controladorReservas;
-        this.controladorHabitaciones = controladorHabitaciones;
         this.scanner = new Scanner(System.in);
     }
 
@@ -48,7 +48,7 @@ public class VistaReserva {
     }
 
 //--MÉTODOS------------------------------------------------------------------------------------------------------------
-    public void agregarReserva(){
+    public void crearReserva(){
 
         EstadoReserva estadoReserva = null;
         String fecha;
@@ -70,9 +70,6 @@ public class VistaReserva {
 
         System.out.print("         Número de personas: ");
         int numeroPersonas = Integer.parseInt(scanner.nextLine());
-
-        /*System.out.printf("         Importe total:");
-        double importeTotal = Double.parseDouble(scanner.next());*/
 
         System.out.println("         Estado reserva: ");
         System.out.println("         --------------");
@@ -104,24 +101,26 @@ public class VistaReserva {
         System.out.print("         Introduce el ID de la habitación a reservar: ");
         int idHabitacion = Integer.parseInt(scanner.nextLine());
 
-        // 3. Buscas la habitación en tu sistema (ejemplo llamando a tu controlador de habitaciones)
         Habitacion habitacionElegida = controladorHabitaciones.buscarHabitacionPorId(idHabitacion);
 
         if (habitacionElegida != null) {
+
             habitacionesReserva.add(habitacionElegida);
+
         } else {
+
             System.out.println("    * No se encontró la habitación. La reserva se quedará sin habitaciones por ahora. *");
+
         }
 
-        // 4. ¡Ahora sí le pasas los 6 argumentos exactos al controlador!
-        controladorReservas.agregarReserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, estadoReserva, habitacionesReserva);
+        controladorReservas.crearReserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, estadoReserva, habitacionesReserva);
 
         System.out.println("    * Reserva añadida con éxito *");
 
-    } //modificar por crear reserva.
-    public void listarReservas() {
+    }
+    public void consultarReserva() {
 
-        ArrayList<Reserva> reservas = controladorReservas.listarReservas();
+        ArrayList<Reserva> reservas = controladorReservas.consultarReserva();
 
         if (reservas.isEmpty()) {
 
@@ -141,7 +140,6 @@ public class VistaReserva {
         for (Reserva reserva : reservas) {
 
             System.out.println("Id: " + reserva.getIdReserva());
-            //Imprime la fechaEntrada y fechaSalida en formato local (Española).
             System.out.println("Fecha de entrada: " + reserva.getFechaEntrada().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
             System.out.println("Fecha de salida: " + reserva.getFechaSalida().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
             System.out.println("Número de personas: " + reserva.getNumeroPersonas());
@@ -151,8 +149,105 @@ public class VistaReserva {
             System.out.println(" ");
         }
     }
-    //modificar por consultar reserva.
-    public void modificarReserva() {}
+    public void modificarReserva() {
+
+        System.out.println();
+        System.out.println("        === MODIFICAR RESERVA ===");
+        System.out.println();
+        System.out.print("       ID de la reserva: ");
+        int idReserva = Integer.parseInt(scanner.nextLine());
+
+        ArrayList<Reserva> resultado= controladorReservas.consultarReservaPorId(idReserva);
+
+        if (resultado.isEmpty()) {
+
+            System.out.println();
+            System.out.println("        ¡¡RESERVA NO ENCONTRADA!!    ");
+            return;
+        }
+
+        for (Reserva reserva : resultado) {
+
+            System.out.println();
+            System.out.println("        + IdCliente: " + reserva.getIdReserva());
+            System.out.println("        + Fecha de entrada: " + reserva.getFechaEntrada().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
+            System.out.println("        + Fecha de salida: " + reserva.getFechaSalida().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
+            System.out.println("        + Número de personas: " + reserva.getNumeroPersonas());
+            System.out.println("        + Estado reserva: " + reserva.getEstado());
+            System.out.println();
+        }
+
+        System.out.print("          Id la reserva a modificar: ");
+        idReserva = Integer.parseInt(scanner.nextLine());
+
+        for (Reserva reserva : resultado) {
+
+            if (reserva.getIdReserva() == idReserva) {
+
+                System.out.println();
+                System.out.println("            Tipo de dato a modificar            ");
+                System.out.println(" ______________________________________________ ");
+                System.out.println("|        1. Modificar fecha de entrada         |");
+                System.out.println("|        2. Modificar fecha de salida          |");
+                System.out.println("|        3. Modificar número de personas       |");
+                System.out.println("|        4. Modificar estado reserva           |");
+                System.out.println("|        5. Salir                              |");
+                System.out.println(" ______________________________________________ ");
+                System.out.println();
+                System.out.print("           #  Opción: ");
+                int opcion = Integer.parseInt(scanner.nextLine());
+
+                switch (opcion){
+                    case 1:
+                        System.out.print("      Nuevo Fecha de entrada: ");
+                        reserva.setFechaEntrada(LocalDate.parse(scanner.nextLine(), DateTimeFormatter.ofPattern("dd-MM-yyyy")));
+                        break;
+                    case 2:
+                        System.out.print("      Nuevo Fecha de salida: ");
+                        reserva.setFechaSalida(LocalDate.parse(scanner.nextLine(), DateTimeFormatter.ofPattern("dd-MM-yyyy")));
+                        break;
+                    case 3:
+                        System.out.print("      Nuevo número de personas: ");
+                        reserva.setNumeroPersonas(Integer.parseInt(scanner.nextLine()));
+                        break;
+                    case 4:
+                        System.out.print("      Nuevo estado reserva (1-Confirmada, 2-Cancelada, 3-Pendiente): ");
+                        int estadoReserva = Integer.parseInt(scanner.nextLine());
+
+                        if(estadoReserva == 1){
+                            reserva.setEstado(EstadoReserva.CONFIRMADA);
+                        }else if(estadoReserva == 2){
+                            reserva.setEstado(EstadoReserva.CANCELADA);
+                        }else if(estadoReserva == 3){
+                            reserva.setEstado(EstadoReserva.PENDIENTE);
+                        }else{
+                            System.out.println();
+                            System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");
+                            return;
+                        }
+                        break;
+                    case 5:
+
+                        System.out.println();
+                        System.out.println("        ¡¡ADIOS!!    ");
+                        return;
+
+                    default:
+                        System.out.println();
+                        System.out.println("        ¡¡OPCIÓN NO VÁLIDA!!    ");
+                }
+
+                System.out.println();
+                System.out.println("        ¡¡CLIENTE MODIFICADO CORRECTAMENTE!!    ");
+
+                return;
+            }
+        }
+
+        System.out.println();
+        System.out.println("        ¡¡NO EXISTE UN CLIENTE CON ESE ID!!    ");
+
+    }
     public void cancelarReserva() {}
 
 }

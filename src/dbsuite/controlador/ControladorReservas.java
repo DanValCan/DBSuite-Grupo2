@@ -29,12 +29,15 @@ public class ControladorReservas {
     }
 
 //--MÉTODOS---------------------------------------------------------------------------------------------------------
-    public void agregarReserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas, /*double importeTotal,*/ EstadoReserva estadoReserva, ArrayList<Habitacion> habitaciones) {
-        Reserva reserva = new Reserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, /*importeTotal,*/ estadoReserva, habitaciones);
+    public void crearReserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas, EstadoReserva estadoReserva, ArrayList<Habitacion> habitaciones) {
+        Reserva reserva = new Reserva(idReserva, fechaEntrada, fechaSalida, numeroPersonas, estadoReserva, habitaciones);
         datosReserva.agregarReserva(reserva);
     }
-    public ArrayList<Reserva> listarReservas() {
+    public ArrayList<Reserva> consultarReserva() {
         return datosReserva.getReservas();
+    }
+    public ArrayList<Reserva> consultarReservaPorId(int idReserva) {
+        return datosReserva.consultarReservaPorId(idReserva);
     }
     public void modificarReserva() {}
     public void cancelarReserva() {}

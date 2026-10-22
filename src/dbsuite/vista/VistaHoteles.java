@@ -41,15 +41,15 @@ public class VistaHoteles {
         System.out.println();
         System.out.println("         Agregar hotel ");
         System.out.println("        ---------------");
-        System.out.printf("         > IdHotel:");
+        System.out.print("         > IdHotel:");
         int idHotel = scanner.nextInt();
         scanner.nextLine();
-        System.out.printf("         > Nombre:");
+        System.out.print("         > Nombre:");
         String nombre = scanner.nextLine();
-        System.out.printf("         > Ciudad:");
+        System.out.print("         > Ciudad:");
         String ciudad = scanner.next();
         scanner.nextLine();
-        System.out.printf("         > Código Postal:");
+        System.out.print("         > Código Postal:");
         String codigoPostal = scanner.next();
         scanner.nextLine();
 
@@ -115,13 +115,4 @@ public class VistaHoteles {
             }
         }
     }
-    public void buscarHotelesCiudad(String ciudad) {}
-    public void mostrarHabitacionesDisponibles() {
-        System.out.println();
-    }
-    public void mostrarHabitacionesCategoria(String categoria) {}
-    public void mostrarNumeroHabitacionesDisponibles() {
-        System.out.println();
-    }
-
 }

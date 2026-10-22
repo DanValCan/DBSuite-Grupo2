@@ -51,10 +51,10 @@ public class ControladorHabitaciones {
     }
     public Habitacion buscarHabitacionPorId(int idHabitacion) {
 
-        for (Habitacion h : datosHabitacion.getHabitaciones()) {
+        for (Habitacion habitacion : datosHabitacion.getHabitaciones()) {
 
-            if (h.getIdHabitacion() == idHabitacion) {
-                return h; // ¡La encontró! La devuelve
+            if (habitacion.getIdHabitacion() == idHabitacion) {
+                return habitacion;
             }
         }
         return null;

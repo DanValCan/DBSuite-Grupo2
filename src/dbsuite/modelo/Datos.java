@@ -2,7 +2,6 @@ package dbsuite.modelo;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Iterator;
 
 public class Datos
 {
@@ -112,34 +111,26 @@ public class Datos
 
         ArrayList<Habitacion> disponibles = new ArrayList<>();
 
-        System.out.println("Número de reservas: " + reservas.size());
+        //System.out.println("Número de reservas: " + reservas.size());
 
         for (Habitacion habitacion : habitaciones) {
 
-            System.out.println(
-                    "\nComprobando habitación " + habitacion.getNumeroHabitacion());
+            //System.out.println("\nComprobando habitación " + habitacion.getNumeroHabitacion());
 
             boolean ocupada = false;
 
             for (Reserva reserva : reservas) {
 
-                System.out.println(
-                        "Comparando con reserva "
-                                + reserva.getIdReserva());
+                //System.out.println("Comparando con reserva " + reserva.getIdReserva());
 
-                System.out.println(
-                        "Está en reserva: "
-                                + reserva.getHabitaciones()
-                                .contains(habitacion));
+                //System.out.println("Está en reserva: " + reserva.getHabitaciones().contains(habitacion));
 
                 if (reserva.getHabitaciones().contains(habitacion)) {
 
                     boolean solapanFechas = fechaEntrada.isBefore(reserva.getFechaSalida()) &&
                                     fechaSalida.isAfter(reserva.getFechaEntrada());
 
-                    System.out.println(
-                            "Solapan fechas: "
-                                    + solapanFechas);
+                    //System.out.println("Solapan fechas: " + solapanFechas);
 
                     if (solapanFechas) {
                         ocupada = true;
@@ -155,16 +146,31 @@ public class Datos
 
         return disponibles;
     }
-    public void filtrarCapacidad() {}
+    public void filtrarPorCapacidad() {}
 
 //--MÉTODOS DE RESERVA-------------------------------------------------------------------------------------------------
     public void agregarReserva(Reserva reserva) {
         reservas.add(reserva);
     }
+    public ArrayList<Reserva> consultarReservaPorId(int idReserva) {
+
+        ArrayList<Reserva> resultados = new ArrayList<>();
+
+        for (Reserva reserva : reservas) {
+
+            if (reserva.getIdReserva() == idReserva) {
+
+                resultados.add(reserva);
+
+            }
+        }
+
+        return resultados;
+    }
     public void cancelarReserva() {}
     public void modificarReserva(Reserva reserva) {}
     public void comprobarDisponibilidad(int idFechas) {}
-    public void buscarReservas(int idFechas) {}
+
 
 //--MÉTODOS DE PRUEBA--------------------------------------------------------------------------------------------------
     public void cargarDatosPrueba() {

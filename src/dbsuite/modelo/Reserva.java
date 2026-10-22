@@ -18,16 +18,14 @@ public class Reserva
     private LocalDate fechaEntrada;
     private LocalDate fechaSalida;
     private int numeroPersonas;
-    //private double importeTotal;
     private EstadoReserva estado;
 
 //--CONSTRUCTOR--------------------------------------------------------------------------------------------------------
-    public Reserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas /*double importeTotal*/, EstadoReserva estado, ArrayList<Habitacion> habitaciones) {
+    public Reserva(int idReserva, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroPersonas, EstadoReserva estado, ArrayList<Habitacion> habitaciones) {
         this.idReserva = idReserva;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
         this.numeroPersonas = numeroPersonas;
-        //this.importeTotal = importeTotal;
         this.estado = estado;
         this.habitaciones = habitaciones;
     }
@@ -54,9 +52,6 @@ public class Reserva
     public int getNumeroPersonas() {
         return numeroPersonas;
     }
-    /*public double getImporteTotal() {
-        return importeTotal;
-    }*/
     public EstadoReserva getEstado() {
         return estado;
     }
@@ -84,9 +79,6 @@ public class Reserva
     public void setNumeroPersonas(int numeroPersonas) {
         this.numeroPersonas = numeroPersonas;
     }
-    /*public void setImporteTotal(double importeTotal) {
-        this.importeTotal = importeTotal;
-    }*/
     public void setEstado(EstadoReserva estado) {
         this.estado = estado;
     }
@@ -102,27 +94,11 @@ public class Reserva
                 ", fechaEntrada=" + fechaEntrada +
                 ", fechaSalida=" + fechaSalida +
                 ", numeroPersonas=" + numeroPersonas +
-                //", importeTotal=" + importeTotal +
                 ", estado=" + estado +
                 '}';
     }
 
 //--MÉTODOS------------------------------------------------------------------------------------------------------------
-    /*public void addHabitacion(Habitacion habitacion) {
-        habitaciones.add(habitacion);
-    }
-    public void removeHabitacion(Habitacion habitacion) {
-        habitaciones.remove(habitacion);
-    }
-    private String formatearFechaEspana(LocalDate fecha) {
-        if (fecha == null) {
-            return "";
-        }
-        DateTimeFormatter formato =
-                DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
-        return fecha.format(formato);
-    }*/
     public double calcularImporteTotal() {
 
         long noches = ChronoUnit.DAYS.between(fechaEntrada, fechaSalida);

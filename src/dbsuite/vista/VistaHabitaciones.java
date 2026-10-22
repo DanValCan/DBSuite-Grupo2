@@ -42,16 +42,16 @@ public class VistaHabitaciones {
         System.out.println();
         System.out.println("         Agregar habitación ");
         System.out.println("        --------------------");
-        System.out.printf("         > IdHabitación:");
+        System.out.print("         > IdHabitación:");
         int idHabitacion = Integer.parseInt(scanner.next());
         scanner.nextLine();
-        System.out.printf("         > Número habitacion:");
+        System.out.print("         > Número habitacion:");
         int numeroHabitacion = Integer.parseInt(scanner.next());
         scanner.nextLine();
-        System.out.printf("         > Capacidad:");
+        System.out.print("         > Capacidad:");
         int capacidad = Integer.parseInt(scanner.next());
         scanner.nextLine();
-        System.out.printf("         > Precio por noche:");
+        System.out.print("         > Precio por noche:");
         double precioPorNoche = Integer.parseInt(scanner.next());
         scanner.nextLine();;
 
