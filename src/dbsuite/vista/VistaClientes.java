@@ -1,58 +1,43 @@
 package dbsuite.vista;
 
-import dbsuite.modelo.Cliente;
-import dbsuite.modelo.TipoDocumento;
 import dbsuite.controlador.Controlador;
+import dbsuite.modelo.Cliente;
+import dbsuite.modelo.ClienteDuplicadoException;
+import dbsuite.modelo.TipoDocumento;
 
-import java.util.ArrayList;
-import java.util.Scanner;
+import java.util.Collection;
 
 public class VistaClientes {
 
-    //Declaración Variables.
-    private Controlador controlador;
-    private Scanner scanner;
+    private final Controlador controlador;
 
-    //Constructor.
     public VistaClientes(Controlador controlador) {
         this.controlador = controlador;
-        this.scanner = new Scanner(System.in);
     }
 
-    //method para agregar un cliente.
     public void agregarCliente() {
 
-        TipoDocumento tipoDocumento;
+        System.out.println();
+        int idCliente = Entrada.leerEnteroPositivo("IdCliente: ");
+        while (controlador.existeCliente(idCliente)) {
+            System.out.println("Error: ya existe un cliente con el ID " + idCliente);
+            idCliente = Entrada.leerEnteroPositivo("IdCliente: ");
+        }
+        String nombre = Entrada.leerTexto("Nombre: ");
+        String apellido = Entrada.leerTexto("Apellido: ");
+        String telefono = Entrada.leerTexto("Teléfono: ");
+        String email = Entrada.leerTexto("Email: ");
+        String codigoPostal = Entrada.leerTexto("Código Postal: ");
 
-        System.out.printf("IdCliente: ");
-        int idCliente = Integer.parseInt(scanner.next());
-        System.out.printf("Nombre: ");
-        String nombre = scanner.next();
-        scanner.nextLine();
-        System.out.printf("Apellido: ");
-        String apellido = scanner.next();
-        scanner.nextLine();
-        System.out.printf("Direccion: ");
-        String direccion = scanner.next();
-        scanner.nextLine();
-        System.out.printf("Telefono: ");
-        String telefono = scanner.next();
-        scanner.nextLine();
-        System.out.printf("Email: ");
-        String email = scanner.next();
-        scanner.nextLine();
-        System.out.printf("Código Postal: ");
-        String codigoPostal = scanner.next();
-        scanner.nextLine();
         System.out.println("Tipo Documento");
         System.out.println("--------------");
         System.out.println("1. DNI");
         System.out.println("2. PASAPORTE");
         System.out.println("3. NIE");
-        System.out.println("0. OTROS");
-        System.out.printf("Opción: ");
-        int opcion = Integer.parseInt(scanner.next());
+        System.out.println("4. OTROS");
+        int opcion = Entrada.leerEnteroEnRango("Opción: ", 1, 4);
 
+        TipoDocumento tipoDocumento;
         switch (opcion) {
             case 1:
                 tipoDocumento = TipoDocumento.DNI;
@@ -64,29 +49,25 @@ public class VistaClientes {
                 tipoDocumento = TipoDocumento.NIE;
                 break;
             default:
-                throw new IllegalArgumentException("Tipo de documento no válido");
+                tipoDocumento = TipoDocumento.OTROS;
         }
 
-        System.out.printf("Número de documento: ");
-        String numDocumento = scanner.next();
-        scanner.nextLine();
+        String numeroDocumento = Entrada.leerTexto("Número de documento: ");
 
-        controlador.agregarCliente(idCliente, nombre, apellido, direccion, telefono, email, codigoPostal, tipoDocumento, numDocumento);
-
+        try {
+            controlador.agregarCliente(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numeroDocumento);
+            System.out.println("Cliente añadido correctamente.");
+        } catch (ClienteDuplicadoException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
-    //method para listar los clientes.
     public void listarClientes() {
 
-        ArrayList<Cliente> clientes =
-                controlador.listarClientes();
+        Collection<Cliente> clientes = controlador.listarClientes();
 
         if (clientes.isEmpty()) {
-
-            System.out.println(
-                    "\nNo existen clientes en el sistema."
-            );
-
+            System.out.println("\nNo existen clientes en el sistema.");
             return;
         }
 
@@ -95,7 +76,6 @@ public class VistaClientes {
         System.out.println("-------------------");
 
         for (Cliente cliente : clientes) {
-
             System.out.println("Id: " + cliente.getIdCliente());
             System.out.println("Nombre: " + cliente.getNombre());
             System.out.println("Apellido: " + cliente.getApellido());
@@ -103,7 +83,8 @@ public class VistaClientes {
             System.out.println("Email: " + cliente.getEmail());
             System.out.println("Código Postal: " + cliente.getCodigoPostal());
             System.out.println("Tipo Documento: " + cliente.getTipoDocumento());
-            System.out.println("Numero Documento: " + cliente.getNumeroDocumento());
+            System.out.println("Número Documento: " + cliente.getNumeroDocumento());
+            System.out.println("Reservas: " + cliente.getReservas().size());
             System.out.println(" ");
         }
     }

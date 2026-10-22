@@ -1,46 +1,35 @@
 package dbsuite.modelo;
 
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class Datos {
 
-    //Declaración Variables.
-    private ArrayList<Cliente> clientes;
-    private ArrayList<Hotel> hoteles;
-    private ArrayList<Reserva> reservas;
+    private final Map<Integer, Cliente> clientes;
+    private final Map<Integer, Hotel> hoteles;
+    private final Map<Integer, Habitacion> habitaciones;
+    private final Map<Integer, Reserva> reservas;
 
-    //Controlador.
     public Datos() {
-        clientes = new ArrayList<>();
-        hoteles = new ArrayList<>();
-        reservas = new ArrayList<>();
+        clientes = new LinkedHashMap<>();
+        hoteles = new LinkedHashMap<>();
+        habitaciones = new LinkedHashMap<>();
+        reservas = new LinkedHashMap<>();
     }
 
-    //method para agregar un cliente.
-    public void agregarCliente(Cliente cliente) {
-        clientes.add(cliente);
-    }
-
-    //method para agregar un hotel.
-    public void agregarHotel(Hotel hotel) {
-        hoteles.add(hotel);
-    }
-
-    //method para agregar una reserva.
-    public void agregarReserva(Reserva reserva) {
-        reservas.add(reserva);
-    }
-
-    //method para listar los clientes.
-    public ArrayList<Cliente> getClientes() {
+    public Map<Integer, Cliente> getClientes() {
         return clientes;
     }
 
-    //method para listar los hoteles.
-    public ArrayList<Hotel> getHoteles() { return hoteles; }
+    public Map<Integer, Hotel> getHoteles() {
+        return hoteles;
+    }
 
-    //method para listar los reservas.
-    public ArrayList<Reserva> getReservas() {
+    public Map<Integer, Habitacion> getHabitaciones() {
+        return habitaciones;
+    }
+
+    public Map<Integer, Reserva> getReservas() {
         return reservas;
     }
 }

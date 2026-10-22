@@ -130,7 +130,7 @@ public class Reserva
 
     @Override
     public String toString() {
-        return "SourcePackages.Reserva{" +
+        return "Reserva{" +
                 "idReserva=" + idReserva +
                 ", fechaEntrada=" + formatearFechaEspana(fechaEntrada) +
                 ", fechaSalida=" + formatearFechaEspana(fechaSalida) +

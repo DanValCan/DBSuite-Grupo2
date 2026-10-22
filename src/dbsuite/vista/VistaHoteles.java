@@ -1,57 +1,45 @@
 package dbsuite.vista;
 
-import dbsuite.modelo.Cliente;
-import dbsuite.modelo.Hotel;
 import dbsuite.controlador.Controlador;
+import dbsuite.modelo.Hotel;
+import dbsuite.modelo.HotelDuplicadoException;
 
-import java.util.ArrayList;
-import java.util.Scanner;
+import java.util.Collection;
 
 public class VistaHoteles {
 
-    //Declaración Variables.
-    private Controlador controlador;
-    private Scanner scanner;
+    private final Controlador controlador;
 
-    //Constructor.
     public VistaHoteles(Controlador controlador) {
         this.controlador = controlador;
-        this.scanner = new Scanner (System.in);
     }
 
-    //method para agregar un hotel.
     public void agregarHotel() {
 
-        //int idHotel, String nombre, String ciudad, String codigoPostal
         System.out.println();
-        System.out.printf("IdHotel:");
-        int idHotel = scanner.nextInt();
-        scanner.nextLine();
-        System.out.printf("Nombre:");
-        String nombre = scanner.next();
-        scanner.nextLine();
-        System.out.printf("Ciudad:");
-        String ciudad = scanner.next();
-        scanner.nextLine();
-        System.out.printf("CodigoPostal:");
-        String codigoPostal = scanner.next();
-        scanner.nextLine();
+        int idHotel = Entrada.leerEnteroPositivo("IdHotel: ");
+        while (controlador.existeHotel(idHotel)) {
+            System.out.println("Error: ya existe un hotel con el ID " + idHotel);
+            idHotel = Entrada.leerEnteroPositivo("IdHotel: ");
+        }
+        String nombre = Entrada.leerTexto("Nombre: ");
+        String ciudad = Entrada.leerTexto("Ciudad: ");
+        String codigoPostal = Entrada.leerTexto("Código Postal: ");
 
-        controlador.agregarHotel(idHotel, nombre, ciudad, codigoPostal);
+        try {
+            controlador.agregarHotel(idHotel, nombre, ciudad, codigoPostal);
+            System.out.println("Hotel añadido correctamente.");
+        } catch (HotelDuplicadoException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
-    //method para listar los hoteles.
     public void listarHoteles() {
 
-        ArrayList<Hotel> hoteles =
-                controlador.listarHoteles();
+        Collection<Hotel> hoteles = controlador.listarHoteles();
 
         if (hoteles.isEmpty()) {
-
-            System.out.println(
-                    "\nNo existen clientes en el sistema."
-            );
-
+            System.out.println("\nNo existen hoteles en el sistema.");
             return;
         }
 
@@ -60,11 +48,12 @@ public class VistaHoteles {
         System.out.println("-------------------");
 
         for (Hotel hotel : hoteles) {
-
             System.out.println("Id: " + hotel.getIdHotel());
             System.out.println("Nombre: " + hotel.getNombre());
             System.out.println("Ciudad: " + hotel.getCiudad());
             System.out.println("Código Postal: " + hotel.getCodigoPostal());
+            System.out.println("Habitaciones: " + hotel.getHabitaciones().size());
+            System.out.println("Reservas: " + hotel.getReservas().size());
             System.out.println(" ");
         }
     }

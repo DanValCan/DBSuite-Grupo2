@@ -2,23 +2,19 @@ package dbsuite.vista;
 
 import dbsuite.controlador.Controlador;
 
-import java.util.Scanner;
-
 public class VistaMenu {
 
-    private Controlador controlador;
-    private Scanner scanner;
+    private final Controlador controlador;
 
     public VistaMenu(Controlador controlador) {
         this.controlador = controlador;
-        this.scanner = new Scanner (System.in);
     }
 
-    public void menuPrincipal(){
+    public void menuPrincipal() {
 
         int opcion;
 
-        do{
+        do {
             System.out.println();
             System.out.println("Menú Principal: ");
             System.out.println("__________________________________");
@@ -28,56 +24,44 @@ public class VistaMenu {
             System.out.println("4. Gestión de Reservas");
             System.out.println("5. Salir");
             System.out.println("__________________________________");
-            System.out.printf("Opción: ");
-            opcion = Integer.parseInt(scanner.next());
+            opcion = Entrada.leerEnteroEnRango("Opción: ", 1, 5);
 
             switch (opcion) {
                 case 1:
-                    System.out.println();
                     gestionHoteles();
                     break;
                 case 2:
-                    System.out.println();
-                    System.out.println("¡¡Gestionamos los habitaciones!!");
-                    System.out.println();
+                    gestionHabitaciones();
                     break;
                 case 3:
-                    System.out.println();
-                    System.out.println("¡¡Gestionamos los clientes!!");
-                    System.out.println();
+                    gestionClientes();
                     break;
                 case 4:
-                    System.out.println();
-                    System.out.println("¡¡Gestionamos los reservas!!");
-                    System.out.println();
+                    gestionReservas();
                     break;
-                case 5:
+                default:
                     System.out.println();
                     System.out.println("¡¡HASTA PRONTO!!");
                     System.out.println();
-                    break;
-                default:
-                    throw new IllegalArgumentException("Opción no válida");
             }
 
-        }while(opcion != 5);
+        } while (opcion != 5);
     }
 
-    public void gestionHoteles(){
+    public void gestionHoteles() {
 
         int opcion;
         VistaHoteles vistaHoteles = new VistaHoteles(controlador);
 
-        do{
+        do {
             System.out.println();
             System.out.println("Gestión Hoteles");
             System.out.println("__________________________________");
             System.out.println("1. Agregar un hotel");
             System.out.println("2. Listar hoteles");
-            System.out.println("3. Salir");
+            System.out.println("3. Volver");
             System.out.println("__________________________________");
-            System.out.printf("Opción: ");
-            opcion = Integer.parseInt(scanner.next());
+            opcion = Entrada.leerEnteroEnRango("Opción: ", 1, 3);
 
             switch (opcion) {
                 case 1:
@@ -86,13 +70,97 @@ public class VistaMenu {
                 case 2:
                     vistaHoteles.listarHoteles();
                     break;
-                case 3:
-                    break;
                 default:
-                    throw new IllegalArgumentException("Opción no válida");
+                    break;
             }
 
-        }while(opcion != 3);
+        } while (opcion != 3);
+    }
 
+    public void gestionHabitaciones() {
+
+        int opcion;
+        VistaHabitaciones vistaHabitaciones = new VistaHabitaciones(controlador);
+
+        do {
+            System.out.println();
+            System.out.println("Gestión Habitaciones");
+            System.out.println("__________________________________");
+            System.out.println("1. Agregar una habitación");
+            System.out.println("2. Listar habitaciones");
+            System.out.println("3. Volver");
+            System.out.println("__________________________________");
+            opcion = Entrada.leerEnteroEnRango("Opción: ", 1, 3);
+
+            switch (opcion) {
+                case 1:
+                    vistaHabitaciones.agregarHabitacion();
+                    break;
+                case 2:
+                    vistaHabitaciones.listarHabitaciones();
+                    break;
+                default:
+                    break;
+            }
+
+        } while (opcion != 3);
+    }
+
+    public void gestionClientes() {
+
+        int opcion;
+        VistaClientes vistaClientes = new VistaClientes(controlador);
+
+        do {
+            System.out.println();
+            System.out.println("Gestión Clientes");
+            System.out.println("__________________________________");
+            System.out.println("1. Agregar un cliente");
+            System.out.println("2. Listar clientes");
+            System.out.println("3. Volver");
+            System.out.println("__________________________________");
+            opcion = Entrada.leerEnteroEnRango("Opción: ", 1, 3);
+
+            switch (opcion) {
+                case 1:
+                    vistaClientes.agregarCliente();
+                    break;
+                case 2:
+                    vistaClientes.listarClientes();
+                    break;
+                default:
+                    break;
+            }
+
+        } while (opcion != 3);
+    }
+
+    public void gestionReservas() {
+
+        int opcion;
+        VistaReserva vistaReserva = new VistaReserva(controlador);
+
+        do {
+            System.out.println();
+            System.out.println("Gestión Reservas");
+            System.out.println("__________________________________");
+            System.out.println("1. Agregar una reserva");
+            System.out.println("2. Listar reservas");
+            System.out.println("3. Volver");
+            System.out.println("__________________________________");
+            opcion = Entrada.leerEnteroEnRango("Opción: ", 1, 3);
+
+            switch (opcion) {
+                case 1:
+                    vistaReserva.agregarReserva();
+                    break;
+                case 2:
+                    vistaReserva.listarReservas();
+                    break;
+                default:
+                    break;
+            }
+
+        } while (opcion != 3);
     }
 }

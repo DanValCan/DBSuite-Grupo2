@@ -87,7 +87,7 @@ public class Hotel
     @Override
     public String toString()
     {
-        return "SourcePackages.Hotel{" +
+        return "Hotel{" +
                 "habitaciones=" + habitaciones +
                 ", reservas=" + reservas +
                 ", idHotel=" + idHotel +
