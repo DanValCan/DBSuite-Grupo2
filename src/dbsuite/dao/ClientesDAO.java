@@ -140,7 +140,7 @@ public class ClientesDAO {
 
         } catch (SQLException e){
             e.printStackTrace(); //TODO
-            return null;
+            return clientes;
         }
         return clientes;
     }
