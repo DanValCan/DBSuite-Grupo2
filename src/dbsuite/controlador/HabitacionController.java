@@ -14,10 +14,9 @@ public class HabitacionController
     {
         this.datos = datos;
     }
-
     public List<Habitacion> listarHabitaciones(Hotel hotel)
     {
-        return hotel.getHabitaciones();
+        return datos.obtenerHabitacionesHotel(hotel);
     }
 
     public void agregarHabitacion(Hotel hotel, Habitacion habitacion)

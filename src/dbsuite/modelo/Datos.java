@@ -66,6 +66,9 @@ public class Datos {
     public List<Habitacion> obtenerListaHabitaciones() {
         return habitacionesDAO.obtenerListaHabitaciones();
     }
+    public List<Habitacion> obtenerHabitacionesHotel (Hotel hotel) {
+        return habitacionesDAO.obtenerHabitacionesHotel(hotel.getIdHotel());
+    }
     //RESERVAS
     public List<Reserva> getReservas() {
         return Collections.unmodifiableList(reservas);
