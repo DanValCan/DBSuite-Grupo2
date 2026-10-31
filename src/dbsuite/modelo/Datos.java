@@ -14,14 +14,12 @@ import java.util.Objects;
  */
 public class Datos {
 
-    private final List<Hotel> hoteles;
     private final List<Reserva> reservas;
 
     private final ClientesDAO clientesDAO = new ClientesDAO();
     private final HotelesDAO hotelesDAO = new HotelesDAO();
 
     public Datos() {
-        hoteles = new ArrayList<>();
         reservas = new ArrayList<>();
     }
 
@@ -49,10 +47,10 @@ public class Datos {
 
     //HOTELES
     public List<Hotel> getHoteles() {
-        return Collections.unmodifiableList(hoteles);
+        return hotelesDAO.listarHoteles();
     }
     public void agregarHotel(Hotel hotel) {
-        hoteles.add(Objects.requireNonNull(hotel));
+        hotelesDAO.agregarHotel(hotel);
     }
     public List<Hotel> getHotelesPorCiudad(String ciudad) {
         return hotelesDAO.getHotelesPorCiudad(ciudad);
