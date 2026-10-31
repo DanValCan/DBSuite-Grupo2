@@ -48,9 +48,9 @@ public class Controlador
         return clienteController.agregarCliente(cliente);
     }
 
-    public boolean modificarCliente(int idCliente, Cliente nuevosDatos)
+    public boolean modificarCliente(Cliente nuevosDatos)
     {
-        return clienteController.modificarCliente(idCliente, nuevosDatos);
+        return clienteController.modificarCliente(nuevosDatos);
     }
 
     public boolean eliminarCliente(int idCliente)

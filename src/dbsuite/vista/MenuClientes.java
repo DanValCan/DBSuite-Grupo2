@@ -106,10 +106,7 @@ public class MenuClientes
                 "Nombre o apellido: "
         );
 
-        List<Cliente> clientes =
-                controlador.buscarClientePorNombreApellido(
-                        texto
-                );
+        List<Cliente> clientes = controlador.buscarClientePorNombreApellido(texto.toLowerCase());
 
         if (clientes.isEmpty())
         {
@@ -239,7 +236,6 @@ public class MenuClientes
 
         boolean modificado =
                 controlador.modificarCliente(
-                        id,
                         nuevosDatos
                 );
 
