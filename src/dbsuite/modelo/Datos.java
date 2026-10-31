@@ -1,7 +1,7 @@
 package dbsuite.modelo;
 
-import dbsuite.dao.ClientesDAO;
-import dbsuite.dao.HotelesDAO;
+import dbsuite.dao.implementaciones.ClientesDAO;
+import dbsuite.dao.implementaciones.HotelesDAO;
 
 import java.util.ArrayList;
 import java.util.Collections;
