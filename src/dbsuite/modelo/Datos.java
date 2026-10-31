@@ -1,7 +1,8 @@
 package dbsuite.modelo;
 
-import dbsuite.dao.implementaciones.ClientesDAO;
-import dbsuite.dao.implementaciones.HotelesDAO;
+import dbsuite.dao.DAOFactory;
+import dbsuite.dao.interfaces.IClientesDAO;
+import dbsuite.dao.interfaces.IHotelesDAO;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,8 +17,8 @@ public class Datos {
 
     private final List<Reserva> reservas;
 
-    private final ClientesDAO clientesDAO = new ClientesDAO();
-    private final HotelesDAO hotelesDAO = new HotelesDAO();
+    private final IClientesDAO clientesDAO = DAOFactory.getClienteDAO();
+    private final IHotelesDAO hotelesDAO = DAOFactory.getHotelesDAO();
 
     public Datos() {
         reservas = new ArrayList<>();
