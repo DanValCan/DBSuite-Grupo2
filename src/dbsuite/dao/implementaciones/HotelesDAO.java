@@ -1,5 +1,6 @@
-package dbsuite.dao;
+package dbsuite.dao.implementaciones;
 
+import dbsuite.dao.interfaces.IHotelesDAO;
 import dbsuite.database.Conexion;
 import dbsuite.modelo.Hotel;
 
@@ -9,11 +10,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
-public class HotelesDAO {
+public class HotelesDAO implements IHotelesDAO {
 
     //CREATE
+    @Override
     public boolean agregarHotel(Hotel hotel) {
         String sql = "INSERT INTO hoteles(nombre, ciudad, codigoPostal) VALUES (?, ?, ?)";
 
@@ -34,7 +35,7 @@ public class HotelesDAO {
     }
 
     //READ
-
+    @Override
     public List<Hotel> listarHoteles(){
         String sql = "SELECT * FROM hoteles";
         List<Hotel> hoteles = new ArrayList<>();
@@ -62,6 +63,7 @@ public class HotelesDAO {
         return hoteles;
     }
 
+    @Override
     public Hotel buscarHotelPorId(int id) {
         String sql = "SELECT * FROM hoteles WHERE idHotel = ?";
 
@@ -89,6 +91,7 @@ public class HotelesDAO {
         }
     }
 
+    @Override
     public List<Hotel> getHotelesPorCiudad(String ciudad) {
         String sql = "SELECT * FROM hoteles WHERE LOWER(ciudad) LIKE ?";
         List<Hotel> hoteles = new ArrayList<>();
@@ -118,7 +121,7 @@ public class HotelesDAO {
         return hoteles;
     }
 
-    //UPDATE
+    @Override
     public boolean actualizarHotel(Hotel hotel) {
         String sql = "UPDATE hoteles SET nombre = ?, ciudad = ?, codigoPostal = ? WHERE idHotel = ?";
 
@@ -137,7 +140,7 @@ public class HotelesDAO {
         }
     }
 
-    //DELETE
+    @Override
     public boolean eliminarHotel(int idHotel) {
         String sql = "DELETE FROM hoteles WHERE idHotel = ?";
         try (Connection conexion = Conexion.conectar();
