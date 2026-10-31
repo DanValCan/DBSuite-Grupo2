@@ -13,6 +13,7 @@ public class Hotel
     private String nombre;
     private String ciudad;
     private String codigoPostal;
+    Datos datos;
 
     public Hotel(int idHotel, String nombre, String ciudad, String codigoPostal)
     {
@@ -20,27 +21,19 @@ public class Hotel
         this.nombre = nombre;
         this.ciudad = ciudad;
         this.codigoPostal = codigoPostal;
+        datos = new Datos();
     }
 
     public List<Habitacion> getHabitaciones()
     {
-        return Collections.unmodifiableList(habitaciones);
+        return datos.obtenerListaHabitaciones();
     }
 
-    public void setHabitaciones(List<Habitacion> habitaciones)
-    {
-        List<Habitacion> nuevasHabitaciones =
-                new ArrayList<>(Objects.requireNonNull(habitaciones));
-
-        for (Habitacion habitacion : this.habitaciones)
-        {
-            habitacion.setHotel(null);
-        }
-
+    public void setHabitaciones(List<Habitacion> habitaciones) {
+        //solo modificamos el array de habitaciones porque la asociacion ya está correcta en BD
         this.habitaciones.clear();
 
-        for (Habitacion habitacion : nuevasHabitaciones)
-        {
+        for (Habitacion habitacion : habitaciones) {
             agregarHabitacion(habitacion);
         }
     }

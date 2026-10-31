@@ -1,9 +1,7 @@
 package dbsuite.dao;
 
-import dbsuite.dao.implementaciones.ClientesDAO;
-import dbsuite.dao.implementaciones.HotelesDAO;
-import dbsuite.dao.interfaces.IClientesDAO;
-import dbsuite.dao.interfaces.IHotelesDAO;
+import dbsuite.dao.implementaciones.*;
+import dbsuite.dao.interfaces.*;
 
 public class DAOFactory {
     public static IClientesDAO getClienteDAO() {

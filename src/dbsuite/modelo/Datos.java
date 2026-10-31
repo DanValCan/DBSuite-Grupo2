@@ -2,6 +2,7 @@ package dbsuite.modelo;
 
 import dbsuite.dao.DAOFactory;
 import dbsuite.dao.interfaces.IClientesDAO;
+import dbsuite.dao.interfaces.IHabitacionesDAO;
 import dbsuite.dao.interfaces.IHotelesDAO;
 
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ public class Datos {
 
     private final IClientesDAO clientesDAO = DAOFactory.getClienteDAO();
     private final IHotelesDAO hotelesDAO = DAOFactory.getHotelesDAO();
+    private final IHabitacionesDAO habitacionesDAO = DAOFactory.getHabitacionesDAO();
 
     public Datos() {
         reservas = new ArrayList<>();
@@ -60,6 +62,10 @@ public class Datos {
         return hotelesDAO.buscarHotelPorId(idHotel);
     }
 
+    //HABITACIONES
+    public List<Habitacion> obtenerListaHabitaciones() {
+        return habitacionesDAO.obtenerListaHabitaciones();
+    }
     //RESERVAS
     public List<Reserva> getReservas() {
         return Collections.unmodifiableList(reservas);

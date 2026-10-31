@@ -1,4 +1,7 @@
 package dbsuite.dao.implementaciones;
 
-public class ReservasDAO {
+import dbsuite.dao.interfaces.IReservasDAO;
+
+public class ReservasDAO implements IReservasDAO {
+
 }
