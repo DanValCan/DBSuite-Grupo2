@@ -1,6 +1,6 @@
 package dbsuite.modelo;
 
-import dbsuite.dao.ClienteDAO;
+import dbsuite.dao.ClientesDAO;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,7 +16,7 @@ public class Datos {
     private final List<Hotel> hoteles;
     private final List<Reserva> reservas;
 
-    private final ClienteDAO clienteDAO = new ClienteDAO();
+    private final ClientesDAO clientesDAO = new ClientesDAO();
 
     public Datos() {
         hoteles = new ArrayList<>();
@@ -25,29 +25,29 @@ public class Datos {
 
     //CLIENTES
     public List<Cliente> getClientes() {
-        return clienteDAO.listarClientes();
+        return clientesDAO.listarClientes();
     }
 
     public Cliente obtenerClientePorId(int idCliente) {
-        return clienteDAO.buscarPorId(idCliente);
+        return clientesDAO.buscarPorId(idCliente);
     }
 
     public List<Cliente> obtenerClientePorNombreApellido(String texto) {
-        return clienteDAO.buscarClientePorNombreApellido(texto);
+        return clientesDAO.buscarClientePorNombreApellido(texto);
     }
 
     public boolean agregarCliente(Cliente cliente) {
         Objects.requireNonNull(cliente);
         //ya no hace falta comprobar cliente duplicado, lo obtenemos del agregar cliente
-        return clienteDAO.agregarCliente(cliente);
+        return clientesDAO.agregarCliente(cliente);
     }
 
     public boolean eliminarCliente(int idCliente) {
-        return clienteDAO.eliminarCliente(idCliente);
+        return clientesDAO.eliminarCliente(idCliente);
     }
 
     public boolean actualizarCliente(Cliente cliente) {
-        return clienteDAO.actualizarCliente(cliente);
+        return clientesDAO.actualizarCliente(cliente);
     }
 
     //HOTELES

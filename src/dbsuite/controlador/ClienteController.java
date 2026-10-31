@@ -2,9 +2,7 @@ package dbsuite.controlador;
 
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Datos;
-import dbsuite.modelo.Reserva;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ClienteController
