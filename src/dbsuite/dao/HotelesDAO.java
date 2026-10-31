@@ -43,7 +43,7 @@ public class HotelesDAO {
 
             try (ResultSet resultado = sentencia.executeQuery()){
                 while (resultado.next()){
-                    int id = resultado.getInt("id");
+                    int id = resultado.getInt("idHotel");
                     String nombre = resultado.getString("nombre");
                     String ciudad = resultado.getString("ciudad");
                     String codigoPostal = resultado.getString("codigoPostal");
@@ -99,7 +99,7 @@ public class HotelesDAO {
 
             try (ResultSet resultado = sentencia.executeQuery()){
                 while (resultado.next()){
-                    int id = resultado.getInt("id");
+                    int id = resultado.getInt("idHotel");
                     String nombre = resultado.getString("nombre");
                     String codigoPostal = resultado.getString("codigoPostal");
 
