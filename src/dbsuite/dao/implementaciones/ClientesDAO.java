@@ -1,5 +1,6 @@
-package dbsuite.dao;
+package dbsuite.dao.implementaciones;
 
+import dbsuite.dao.interfaces.IClientesDAO;
 import dbsuite.database.Conexion;
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.TipoDocumento;
@@ -11,7 +12,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClientesDAO {
+public class ClientesDAO implements IClientesDAO {
 
     // CRUD: Create    Read    Update    Delete
 
@@ -24,7 +25,7 @@ public class ClientesDAO {
 
     */
 
-    //CREATE
+    @Override
     public boolean agregarCliente(Cliente c){
         String sql = "INSERT INTO clientes(nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numeroDocumento) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
@@ -49,7 +50,7 @@ public class ClientesDAO {
 
     }
 
-    //READ
+    @Override
     public Cliente buscarPorId(int idCliente){
         String sql = "SELECT * FROM clientes WHERE idCliente = ?";
 
@@ -79,7 +80,7 @@ public class ClientesDAO {
         }
     }
 
-
+    @Override
     public List<Cliente> buscarClientePorNombreApellido(String texto){
         String sql = "SELECT * FROM clientes WHERE LOWER(apellido) LIKE ? OR LOWER(nombre) LIKE ?";
         List<Cliente> clientes = new ArrayList<>();
@@ -115,6 +116,7 @@ public class ClientesDAO {
         return clientes;
     }
 
+    @Override
     public List<Cliente> listarClientes(){
         String sql = "SELECT * FROM clientes";
         List<Cliente> clientes = new ArrayList<>();
@@ -144,7 +146,8 @@ public class ClientesDAO {
         }
         return clientes;
     }
-    //UPDATE
+
+    @Override
     public boolean actualizarCliente(Cliente c){ //no hace falta que sea bool porque controller ya lo devuelve¿?
         String sql = "UPDATE clientes SET nombre = ?, apellido = ?, telefono = ?, email = ?, codigoPostal = ?, tipoDocumento = ?, numeroDocumento = ? WHERE idCliente = ?";
 
@@ -168,7 +171,8 @@ public class ClientesDAO {
         }
 
     }
-    //DELETE
+
+    @Override
     public boolean eliminarCliente(int idCliente){
         String sql = "DELETE FROM clientes WHERE idCliente = ?";
 
