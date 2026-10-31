@@ -62,7 +62,7 @@ public class HotelesDAO {
     }
 
     public Hotel buscarHotelPorId(int id) {
-        String sql = "SELECT * FROM hoteles WHERE id = ?";
+        String sql = "SELECT * FROM hoteles WHERE idHotel = ?";
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
@@ -118,7 +118,7 @@ public class HotelesDAO {
 
     //UPDATE
     public boolean actualizarHotel(Hotel hotel) {
-        String sql = "UPDATE hoteles SET nombre = ?, ciudad = ?, codigoPostal = ? WHERE id = ?";
+        String sql = "UPDATE hoteles SET nombre = ?, ciudad = ?, codigoPostal = ? WHERE idHotel = ?";
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
@@ -137,7 +137,7 @@ public class HotelesDAO {
 
     //DELETE
     public boolean eliminarHotel(int idHotel) {
-        String sql = "DELETE FROM hoteles WHERE id = ?";
+        String sql = "DELETE FROM hoteles WHERE idHotel = ?";
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
 
