@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class HotelesDAO {
 
@@ -89,13 +90,14 @@ public class HotelesDAO {
     }
 
     public List<Hotel> getHotelesPorCiudad(String ciudad) {
-        String sql = "SELECT * FROM hoteles WHERE ciudad = ?";
+        String sql = "SELECT * FROM hoteles WHERE LOWER(ciudad) LIKE ?";
         List<Hotel> hoteles = new ArrayList<>();
+        ciudad = ciudad.toLowerCase();
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
 
-            sentencia.setString(1, ciudad);
+            sentencia.setString(1, "%" + ciudad + "%");
 
             try (ResultSet resultado = sentencia.executeQuery()){
                 while (resultado.next()){
