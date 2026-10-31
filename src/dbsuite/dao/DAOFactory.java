@@ -13,5 +13,13 @@ public class DAOFactory {
     public static IHotelesDAO getHotelesDAO() {
         return new HotelesDAO();
     }
+
+    public static IHabitacionesDAO getHabitacionesDAO() {
+        return new HabitacionesDAO();
+    }
+
+    public static IReservasDAO getReservasDAO() {
+        return new ReservasDAO();
+    }
 }
 
