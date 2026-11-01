@@ -18,11 +18,9 @@ public class HabitacionController
     {
         return datos.obtenerHabitacionesHotel(hotel);
     }
-
     public void agregarHabitacion(Hotel hotel, Habitacion habitacion) {
         datos.agregarHabitacion(habitacion, hotel.getIdHotel());
     }
-
     public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion) {
         return datos.obtenerHabitacionPorId(hotel.getIdHotel(), idHabitacion);
     }
@@ -70,30 +68,11 @@ public class HabitacionController
             Habitacion habitacion,
             LocalDate fechaEntrada,
             LocalDate fechaSalida,
-            Integer idReservaIgnorar)
-    {
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (idReservaIgnorar != null
-                    && reserva.getIdReserva() == idReservaIgnorar)
-            {
-                continue;
-            }
+            Integer idReservaIgnorar) {
 
-            if (reserva.getHabitaciones().contains(habitacion))
-            {
-                if (reserva.getEstado() != EstadoReserva.CANCELADA)
-                {
-                    if (fechaEntrada.isBefore(reserva.getFechaSalida())
-                            && fechaSalida.isAfter(reserva.getFechaEntrada()))
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
+        String fEntrada = fechaEntrada.toString();
+        String fSalida = fechaSalida.toString();
+        return datos.estaHabitacionDisponible(habitacion, fEntrada, fSalida, idReservaIgnorar);
     }
 
     public List<Habitacion> buscarHabitacionesDisponibles(
@@ -129,10 +108,7 @@ public class HabitacionController
         ).size();
     }
 
-    public List<Habitacion> filtrarHabitacionesPorTipo(
-            Hotel hotel,
-            Class<? extends Habitacion> tipo)
-    {
+    public List<Habitacion> filtrarHabitacionesPorTipo(Hotel hotel, Class<? extends Habitacion> tipo) {
         String tipoHabitacion = tipo.getSimpleName();
         return datos.filtrarHabitacionesPorTipo(hotel.getIdHotel(), tipoHabitacion);
     }

@@ -4,6 +4,7 @@ import dbsuite.dao.DAOFactory;
 import dbsuite.dao.interfaces.IClientesDAO;
 import dbsuite.dao.interfaces.IHabitacionesDAO;
 import dbsuite.dao.interfaces.IHotelesDAO;
+import dbsuite.dao.interfaces.IReservasDAO;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -21,6 +22,7 @@ public class Datos {
     private final IClientesDAO clientesDAO = DAOFactory.getClienteDAO();
     private final IHotelesDAO hotelesDAO = DAOFactory.getHotelesDAO();
     private final IHabitacionesDAO habitacionesDAO = DAOFactory.getHabitacionesDAO();
+    private final IReservasDAO reservasDAO = DAOFactory.getReservasDAO();
 
     public Datos() {
         reservas = new ArrayList<>();
@@ -86,7 +88,15 @@ public class Datos {
     public List<Habitacion> filtrarHabitacionesPorTipo(int idHotel, String tipo){
         return habitacionesDAO.filtrarHabitacionesPorTipo(idHotel, tipo);
     }
+
+    public boolean estaHabitacionDisponible(Habitacion habitacion, String fechaEntrada, String fechaSalida, Integer idReservaIgnorar){
+        boolean ocupada = reservasDAO.habitacionOcupada(habitacion.getIdHabitacion(), fechaEntrada, fechaSalida, idReservaIgnorar);
+
+        return (!ocupada); //ergo, disponible
+    }
     //RESERVAS
+
+
     public List<Reserva> getReservas() {
         return Collections.unmodifiableList(reservas);
     }

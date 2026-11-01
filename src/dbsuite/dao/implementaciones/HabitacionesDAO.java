@@ -17,6 +17,42 @@ import java.util.List;
 
 public class HabitacionesDAO implements IHabitacionesDAO {
 
+    //MÉTODO AUXILIAR
+    private Habitacion crearHabitacion(ResultSet resultado) throws SQLException{
+        Habitacion h = null;
+
+        int idHabitacion = resultado.getInt("idHabitacion");
+        int numeroHabitacion = resultado.getInt("numeroHabitacion");
+        int capacidad = resultado.getInt("capacidad");
+        double precioPorNoche = resultado.getDouble("precioPorNoche");
+        String tipoHabitacion = resultado.getString("tipoHabitacion");
+
+
+        switch (tipoHabitacion) {
+            case "Suite":
+                boolean kingBed = resultado.getBoolean("kingBed");
+                boolean twinBed = resultado.getBoolean("twinBed");
+                h = new Suite(kingBed, twinBed, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+                break;
+
+            case "DobleTerraza":
+                boolean balcon = resultado.getBoolean("balcon");
+                boolean terraza = resultado.getBoolean("terraza");
+                h = new DobleTerraza(balcon, terraza, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+                break;
+
+            case "DobleVistaMar":
+                boolean playaGrande = resultado.getBoolean("playaGrande");
+                boolean playaPequena = resultado.getBoolean("playaPequena");
+                h = new DobleVistaMar(playaGrande, playaPequena, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+                break;
+
+            default:
+                throw new SQLException("Tipo de habitación desconocido: " + tipoHabitacion);
+        }
+        return h;
+
+    }
 
     @Override
     public boolean agregarHabitacion (Habitacion habitacion, int idHotel){
@@ -47,7 +83,7 @@ public class HabitacionesDAO implements IHabitacionesDAO {
                 sentencia.setNull(10, java.sql.Types.BOOLEAN);
                 sentencia.setNull(11, java.sql.Types.BOOLEAN);
             }else if (habitacion instanceof DobleVistaMar) {
-                sentencia.setString(5, "DobleTerraza");
+                sentencia.setString(5, "DobleVistaMar");
                 sentencia.setNull(6, java.sql.Types.BOOLEAN);
                 sentencia.setNull(7, java.sql.Types.BOOLEAN);
                 sentencia.setNull(8, java.sql.Types.BOOLEAN);
@@ -71,38 +107,9 @@ public class HabitacionesDAO implements IHabitacionesDAO {
         try (Connection conexion = Conexion.conectar();
         PreparedStatement sentencia = conexion.prepareStatement(sql)){
 
-
             try (ResultSet resultado = sentencia.executeQuery()) {
                 while (resultado.next()) {
-                    int idHabitacion = resultado.getInt("idHabitacion");
-                    int numeroHabitacion = resultado.getInt("numeroHabitacion");
-                    int capacidad = resultado.getInt("capacidad");
-                    double precioPorNoche = resultado.getDouble("precioPorNoche");
-                    String tipoHabitacion = resultado.getString("tipoHabitacion");
-
-                    Habitacion h = null;
-                    switch (tipoHabitacion) {
-                        case "Suite":
-                            boolean kingBed = resultado.getBoolean("kingBed");
-                            boolean twinBed = resultado.getBoolean("twinBed");
-                            h = new Suite(kingBed, twinBed, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleTerraza":
-                            boolean balcon = resultado.getBoolean("balcon");
-                            boolean terraza = resultado.getBoolean("terraza");
-                            h = new DobleTerraza(balcon, terraza, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleVistaMar":
-                            boolean playaGrande = resultado.getBoolean("playaGrande");
-                            boolean playaPequena = resultado.getBoolean("playaPequena");
-                            h = new DobleVistaMar(playaGrande, playaPequena, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        default:
-                            throw new SQLException("Tipo de habitación desconocido: " + tipoHabitacion);
-                    }
+                    Habitacion h = crearHabitacion(resultado);
                     listaHabitaciones.add(h);
 
                 }
@@ -110,8 +117,7 @@ public class HabitacionesDAO implements IHabitacionesDAO {
             return listaHabitaciones;
 
         } catch (SQLException e){
-            e.printStackTrace(); //TODO
-            return listaHabitaciones;
+            throw new RuntimeException("Error al obtener las habitaciones", e);
         }
     }
 
@@ -122,49 +128,19 @@ public class HabitacionesDAO implements IHabitacionesDAO {
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)){
-
             sentencia.setInt(1, idHotel);
 
             try (ResultSet resultado = sentencia.executeQuery()) {
                 while (resultado.next()) {
-                    int idHabitacion = resultado.getInt("idHabitacion");
-                    int numeroHabitacion = resultado.getInt("numeroHabitacion");
-                    int capacidad = resultado.getInt("capacidad");
-                    double precioPorNoche = resultado.getDouble("precioPorNoche");
-                    String tipoHabitacion = resultado.getString("tipoHabitacion");
-
-                    Habitacion h = null;
-                    switch (tipoHabitacion) {
-                        case "Suite":
-                            boolean kingBed = resultado.getBoolean("kingBed");
-                            boolean twinBed = resultado.getBoolean("twinBed");
-                            h = new Suite(kingBed, twinBed, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleTerraza":
-                            boolean balcon = resultado.getBoolean("balcon");
-                            boolean terraza = resultado.getBoolean("terraza");
-                            h = new DobleTerraza(balcon, terraza, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleVistaMar":
-                            boolean playaGrande = resultado.getBoolean("playaGrande");
-                            boolean playaPequena = resultado.getBoolean("playaPequena");
-                            h = new DobleVistaMar(playaGrande, playaPequena, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        default:
-                            throw new SQLException("Tipo de habitación desconocido: " + tipoHabitacion);
-                    }
+                    Habitacion h = crearHabitacion(resultado);
                     listaHabitaciones.add(h);
 
                 }
             }
             return listaHabitaciones;
 
-        }catch (SQLException e){
-            e.printStackTrace();
-            return listaHabitaciones;
+        } catch (SQLException e){
+            throw new RuntimeException("Error al obtener las habitaciones", e);
         }
     }
 
@@ -174,46 +150,20 @@ public class HabitacionesDAO implements IHabitacionesDAO {
 
         Habitacion h = null;
 
-        try(Connection conexion = Conexion.conectar();
-            PreparedStatement sentencia = conexion.prepareStatement(sql)){
-
+        try (Connection conexion = Conexion.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)){
             sentencia.setInt(1, idHotel);
             sentencia.setInt(2, idHabitacion);
 
             try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    int numeroHabitacion = resultado.getInt("numeroHabitacion");
-                    int capacidad = resultado.getInt("capacidad");
-                    double precioPorNoche = resultado.getDouble("precioPorNoche");
-                    String tipoHabitacion = resultado.getString("tipoHabitacion");
-
-                    switch (tipoHabitacion) {
-                        case "Suite":
-                            boolean kingBed = resultado.getBoolean("kingBed");
-                            boolean twinBed = resultado.getBoolean("twinBed");
-                            h = new Suite(kingBed, twinBed, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleTerraza":
-                            boolean balcon = resultado.getBoolean("balcon");
-                            boolean terraza = resultado.getBoolean("terraza");
-                            h = new DobleTerraza(balcon, terraza, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleVistaMar":
-                            boolean playaGrande = resultado.getBoolean("playaGrande");
-                            boolean playaPequena = resultado.getBoolean("playaPequena");
-                            h = new DobleVistaMar(playaGrande, playaPequena, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        default:
-                            throw new SQLException("Tipo de habitación desconocido: " + tipoHabitacion);
-                    }
+                if (resultado.next()) {
+                    h = crearHabitacion(resultado);
                 }
             }
 
-        }catch(SQLException e){
-            e.printStackTrace();
+
+        } catch (SQLException e){
+            throw new RuntimeException("Error al obtener las habitaciones", e);
         }
         return h;
     }
@@ -225,49 +175,20 @@ public class HabitacionesDAO implements IHabitacionesDAO {
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)){
-
             sentencia.setInt(1, idHotel);
             sentencia.setInt(2, capacidad);
 
             try (ResultSet resultado = sentencia.executeQuery()) {
                 while (resultado.next()) {
-                    int idHabitacion = resultado.getInt("idHabitacion");
-                    int numeroHabitacion = resultado.getInt("numeroHabitacion");
-                    double precioPorNoche = resultado.getDouble("precioPorNoche");
-                    String tipoHabitacion = resultado.getString("tipoHabitacion");
-
-                    Habitacion h = null;
-                    switch (tipoHabitacion) {
-                        case "Suite":
-                            boolean kingBed = resultado.getBoolean("kingBed");
-                            boolean twinBed = resultado.getBoolean("twinBed");
-                            h = new Suite(kingBed, twinBed, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleTerraza":
-                            boolean balcon = resultado.getBoolean("balcon");
-                            boolean terraza = resultado.getBoolean("terraza");
-                            h = new DobleTerraza(balcon, terraza, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleVistaMar":
-                            boolean playaGrande = resultado.getBoolean("playaGrande");
-                            boolean playaPequena = resultado.getBoolean("playaPequena");
-                            h = new DobleVistaMar(playaGrande, playaPequena, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        default:
-                            throw new SQLException("Tipo de habitación desconocido: " + tipoHabitacion);
-                    }
+                    Habitacion h = crearHabitacion(resultado);
                     listaHabitaciones.add(h);
 
                 }
             }
             return listaHabitaciones;
 
-        }catch (SQLException e){
-            e.printStackTrace();
-            return listaHabitaciones;
+        } catch (SQLException e){
+            throw new RuntimeException("Error al obtener las habitaciones", e);
         }
     }
 
@@ -278,49 +199,20 @@ public class HabitacionesDAO implements IHabitacionesDAO {
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)){
-
             sentencia.setInt(1, idHotel);
             sentencia.setString(2, tipoHabitacion);
 
             try (ResultSet resultado = sentencia.executeQuery()) {
                 while (resultado.next()) {
-                    int idHabitacion = resultado.getInt("idHabitacion");
-                    int numeroHabitacion = resultado.getInt("numeroHabitacion");
-                    double precioPorNoche = resultado.getDouble("precioPorNoche");
-                    int capacidad =  resultado.getInt("capacidad");
-
-                    Habitacion h = null;
-                    switch (tipoHabitacion) {
-                        case "Suite":
-                            boolean kingBed = resultado.getBoolean("kingBed");
-                            boolean twinBed = resultado.getBoolean("twinBed");
-                            h = new Suite(kingBed, twinBed, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleTerraza":
-                            boolean balcon = resultado.getBoolean("balcon");
-                            boolean terraza = resultado.getBoolean("terraza");
-                            h = new DobleTerraza(balcon, terraza, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        case "DobleVistaMar":
-                            boolean playaGrande = resultado.getBoolean("playaGrande");
-                            boolean playaPequena = resultado.getBoolean("playaPequena");
-                            h = new DobleVistaMar(playaGrande, playaPequena, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
-                            break;
-
-                        default:
-                            throw new SQLException("Tipo de habitación desconocido: " + tipoHabitacion);
-                    }
+                    Habitacion h = crearHabitacion(resultado);
                     listaHabitaciones.add(h);
 
                 }
             }
             return listaHabitaciones;
 
-        }catch (SQLException e){
-            e.printStackTrace();
-            return listaHabitaciones;
+        } catch (SQLException e){
+            throw new RuntimeException("Error al obtener las habitaciones", e);
         }
     }
 
