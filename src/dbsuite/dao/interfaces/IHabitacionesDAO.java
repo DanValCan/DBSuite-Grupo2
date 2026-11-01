@@ -8,5 +8,10 @@ public interface IHabitacionesDAO {
     List<Habitacion> obtenerListaHabitaciones();
     List<Habitacion> obtenerHabitacionesHotel(int idHotel);
 
-    boolean agregarHabitacion(Habitacion habitacion);
+    boolean agregarHabitacion(Habitacion habitacion, int idHotel);
+    Habitacion obtenerHabitacionPorId(int idHotel, int idHabitacion);
+    boolean eliminarHabitacion(int idHabitacion);
+
+    List<Habitacion> obtenerHabitacionesCapacidad(int idHotel, int capacidad);
+    List<Habitacion> filtrarHabitacionesPorTipo(int idHotel, String tipo);
 }

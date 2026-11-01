@@ -19,60 +19,29 @@ public class HabitacionController
         return datos.obtenerHabitacionesHotel(hotel);
     }
 
-    public void agregarHabitacion(Hotel hotel, Habitacion habitacion)
-    {
-        hotel.agregarHabitacion(habitacion);
+    public void agregarHabitacion(Hotel hotel, Habitacion habitacion) {
+        datos.agregarHabitacion(habitacion, hotel.getIdHotel());
     }
 
-    public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion)
-    {
-        for (Habitacion habitacion : hotel.getHabitaciones())
-        {
-            if (habitacion.getIdHabitacion() == idHabitacion)
-            {
-                return habitacion;
-            }
-        }
-
-        return null;
+    public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion) {
+        return datos.obtenerHabitacionPorId(hotel.getIdHotel(), idHabitacion);
     }
 
     public boolean eliminarHabitacion(Hotel hotel, int idHabitacion)
     {
         Habitacion habitacion =
-                buscarHabitacionPorId(hotel, idHabitacion);
+                buscarHabitacionPorId(hotel, idHabitacion); //TODO esto podemos eliminarlo a menos que quiera comprobar que la hab pertenece al hotel
 
         if (habitacion == null)
         {
             return false;
         }
 
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getHabitaciones().contains(habitacion))
-            {
-                return false;
-            }
-        }
-
-        return hotel.eliminarHabitacion(habitacion);
+        return datos.eliminarHabitacion(habitacion.getIdHabitacion());
     }
 
-    public List<Habitacion> filtrarHabitacionesPorCapacidad(
-            Hotel hotel,
-            int numeroPersonas)
-    {
-        List<Habitacion> encontradas = new ArrayList<>();
-
-        for (Habitacion habitacion : hotel.getHabitaciones())
-        {
-            if (habitacion.getCapacidad() >= numeroPersonas)
-            {
-                encontradas.add(habitacion);
-            }
-        }
-
-        return encontradas;
+    public List<Habitacion> filtrarHabitacionesPorCapacidad(Hotel hotel, int numeroPersonas) {
+        return datos.obtenerHabitacionesCapacidad(hotel, numeroPersonas);
     }
 
     /**
@@ -97,7 +66,7 @@ public class HabitacionController
      * Comprueba la disponibilidad excluyendo, si se indica, la reserva que se
      * está modificando.
      */
-    public boolean estaHabitacionDisponible(
+    public boolean estaHabitacionDisponible( //TODO cuando haga reservas
             Habitacion habitacion,
             LocalDate fechaEntrada,
             LocalDate fechaSalida,
@@ -164,17 +133,8 @@ public class HabitacionController
             Hotel hotel,
             Class<? extends Habitacion> tipo)
     {
-        List<Habitacion> encontradas = new ArrayList<>();
-
-        for (Habitacion habitacion : hotel.getHabitaciones())
-        {
-            if (tipo.isInstance(habitacion))
-            {
-                encontradas.add(habitacion);
-            }
-        }
-
-        return encontradas;
+        String tipoHabitacion = tipo.getSimpleName();
+        return datos.filtrarHabitacionesPorTipo(hotel.getIdHotel(), tipoHabitacion);
     }
 
     public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(

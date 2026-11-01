@@ -69,6 +69,23 @@ public class Datos {
     public List<Habitacion> obtenerHabitacionesHotel (Hotel hotel) {
         return habitacionesDAO.obtenerHabitacionesHotel(hotel.getIdHotel());
     }
+    public boolean agregarHabitacion(Habitacion habitacion, int idHotel){
+        return habitacionesDAO.agregarHabitacion(habitacion, idHotel);
+    }
+
+    public Habitacion obtenerHabitacionPorId(int idHotel, int idHabitacion) {
+        return habitacionesDAO.obtenerHabitacionPorId(idHotel, idHabitacion);
+    }
+    public boolean eliminarHabitacion(int idHabitacion) {
+        return habitacionesDAO.eliminarHabitacion(idHabitacion);
+    }
+
+    public List<Habitacion> obtenerHabitacionesCapacidad(Hotel hotel, int capacidad){
+        return habitacionesDAO.obtenerHabitacionesCapacidad(hotel.getIdHotel(), capacidad);
+    }
+    public List<Habitacion> filtrarHabitacionesPorTipo(int idHotel, String tipo){
+        return habitacionesDAO.filtrarHabitacionesPorTipo(idHotel, tipo);
+    }
     //RESERVAS
     public List<Reserva> getReservas() {
         return Collections.unmodifiableList(reservas);
