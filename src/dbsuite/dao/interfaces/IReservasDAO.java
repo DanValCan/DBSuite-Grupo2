@@ -1,7 +1,11 @@
 package dbsuite.dao.interfaces;
 
 import dbsuite.modelo.Habitacion;
+import dbsuite.modelo.Reserva;
+
+import java.util.List;
 
 public interface IReservasDAO {
-    public boolean habitacionOcupada(int idHabitacion, String fechaEntrada, String fechaSalida, Integer idReservaIgnorar);
+    boolean habitacionOcupada(int idHabitacion, String fechaEntrada, String fechaSalida, Integer idReservaIgnorar);
+    List<Reserva> getReservas();
 }

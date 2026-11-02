@@ -4,7 +4,7 @@ import dbsuite.dao.implementaciones.*;
 import dbsuite.dao.interfaces.*;
 
 public class DAOFactory {
-    public static IClientesDAO getClienteDAO() {
+    public static IClientesDAO getClientesDAO() {
         return new ClientesDAO();
     }
 

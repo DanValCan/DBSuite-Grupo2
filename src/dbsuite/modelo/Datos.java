@@ -19,7 +19,7 @@ public class Datos {
 
     private final List<Reserva> reservas;
 
-    private final IClientesDAO clientesDAO = DAOFactory.getClienteDAO();
+    private final IClientesDAO clientesDAO = DAOFactory.getClientesDAO();
     private final IHotelesDAO hotelesDAO = DAOFactory.getHotelesDAO();
     private final IHabitacionesDAO habitacionesDAO = DAOFactory.getHabitacionesDAO();
     private final IReservasDAO reservasDAO = DAOFactory.getReservasDAO();
@@ -98,7 +98,7 @@ public class Datos {
 
 
     public List<Reserva> getReservas() {
-        return Collections.unmodifiableList(reservas);
+        return reservasDAO.getReservas();
     }
     public void agregarReserva(Reserva reserva) {
         reservas.add(Objects.requireNonNull(reserva));
