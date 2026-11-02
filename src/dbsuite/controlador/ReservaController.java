@@ -27,22 +27,14 @@ public class ReservaController
 
     public Reserva buscarReservaPorId(int idReserva)
     {
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getIdReserva() == idReserva)
-            {
-                return reserva;
-            }
-        }
-
-        return null;
+        datos.buscarReservaPorId(idReserva);
     }
 
-    public double calcularImporte(
+    public double calcularImporte( 
             LocalDate fechaEntrada,
             LocalDate fechaSalida,
             List<Habitacion> habitaciones)
-    {
+    { //esto se queda igual, el java estara en la lista de habitaciones que recibe como patrametro y en el get precio por noche
         long noches = ChronoUnit.DAYS.between(
                 fechaEntrada,
                 fechaSalida
@@ -50,6 +42,7 @@ public class ReservaController
 
         double precioPorNocheTotal = 0;
 
+    
         for (Habitacion habitacion : habitaciones)
         {
             precioPorNocheTotal += habitacion.getPrecioPorNoche();
@@ -76,27 +69,7 @@ public class ReservaController
             throws FechaReservaInvalidaException,
             HabitacionNoDisponibleException
     {
-        if (buscarReservaPorId(idReserva) != null)
-        {
-            return false;
-        }
-
-        if (numeroPersonas <= 0)
-        {
-            return false;
-        }
-
-        if (cliente == null || hotel == null)
-        {
-            return false;
-        }
-
-        if (!datos.getClientes().contains(cliente)
-                || !datos.getHoteles().contains(hotel))
-        {
-            return false;
-        }
-
+        
         if (habitaciones == null
                 || habitaciones.isEmpty()
                 || hayHabitacionesNulas(habitaciones))

@@ -80,20 +80,10 @@ public class HabitacionController
             LocalDate fechaEntrada,
             LocalDate fechaSalida)
     {
-        List<Habitacion> disponibles = new ArrayList<>();
+        String fEntrada = fechaEntrada.toString();
+        String fSalida = fechaSalida.toString();
 
-        for (Habitacion habitacion : hotel.getHabitaciones())
-        {
-            if (estaHabitacionDisponible(
-                    habitacion,
-                    fechaEntrada,
-                    fechaSalida))
-            {
-                disponibles.add(habitacion);
-            }
-        }
-
-        return disponibles;
+        return datos.buscarHabitacionesDisponibles(hotel, fEntrada, fSalida);
     }
 
     public int contarHabitacionesDisponibles(
@@ -119,23 +109,9 @@ public class HabitacionController
             LocalDate fechaSalida,
             Class<? extends Habitacion> tipo)
     {
-        List<Habitacion> encontradas = new ArrayList<>();
-
-        List<Habitacion> disponibles =
-                buscarHabitacionesDisponibles(
-                        hotel,
-                        fechaEntrada,
-                        fechaSalida
-                );
-
-        for (Habitacion habitacion : disponibles)
-        {
-            if (tipo.isInstance(habitacion))
-            {
-                encontradas.add(habitacion);
-            }
-        }
-
-        return encontradas;
-    }
+        
+        String fEntrada = fechaEntrada.toString();
+        String fSalida = fechaSalida.toString();
+        String sTipo = tipo.getSimpleName();
+        return datos.buscarHabitacionesDisponiblesPorTipo(hotel, sTipo, fEntrada, fSalida);
 }

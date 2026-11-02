@@ -14,4 +14,6 @@ public interface IHabitacionesDAO {
 
     List<Habitacion> obtenerHabitacionesCapacidad(int idHotel, int capacidad);
     List<Habitacion> filtrarHabitacionesPorTipo(int idHotel, String tipo);
+    List<Habitacion> buscarHabitacionesDisponibles(int idHotel, String fEntrada, String fSalida);
+    List<Habitacion> buscarHabitacionesDisponiblesPorTipo(int idHotel, String tipo, String fEntrada, String fSalida);
 }

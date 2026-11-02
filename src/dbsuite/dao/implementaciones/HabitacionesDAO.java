@@ -231,4 +231,75 @@ public class HabitacionesDAO implements IHabitacionesDAO {
             return false;
         }
     }
+
+    @Override
+    public List<Habitacion> buscarHabitacionesDisponibles(int idHotel, String fechaEntrada, String fechaSalida){
+        String sql = """
+                    SELECT *
+                    FROM habitaciones
+                    WHERE idHotel = ?
+                        AND habitaciones.idHabitacion NOT IN (
+                            SELECT detallereservas.idHabitacion
+                            FROM detalleReservas
+                            JOIN reservas ON detallereservas.idReserva = reservas.idReserva
+                            WHERE reservas.estadoReserva <> 'CANCELADA'
+                                AND reservas.fechaEntrada < ?
+                                AND reservas.fechaSalida > ?
+                            );
+                    """;
+        List<Habitacion> habitacionesDisponibles = new ArrayList<>();
+        try(Connection conexion = Conexion.conectar();
+            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+            sentencia.setInt(1, idHotel);
+            sentencia.setString(2, fechaSalida);
+            sentencia.setString(3, fechaEntrada);
+
+            try(ResultSet resultado = sentencia.executeQuery()){
+                while(resultado.next()){
+                    Habitacion h = crearHabitacion(resultado);
+                    habitacionesDisponibles.add(h); 
+                }
+            }
+
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return habitacionesDisponibles;
+    }
+
+    public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(int idHotel, String tipo, String fEntrada, String fSalida){
+        String sql = """
+                    SELECT *
+                    FROM habitaciones
+                    WHERE idHotel = ?
+                        AND habitaciones.tipoHabitacion = ?
+                        AND habitaciones.idHabitacion NOT IN (
+                            SELECT detallereservas.idHabitacion
+                            FROM detalleReservas
+                            JOIN reservas ON detallereservas.idReserva = reservas.idReserva
+                            WHERE reservas.estadoReserva <> 'CANCELADA'
+                                AND reservas.fechaEntrada < ?
+                                AND reservas.fechaSalida > ?
+                            );            
+        """;
+
+        List<Habitacion> habitacionesDisponibles = new ArrayList<>();
+        try(Connection conexion = Conexion.conectar();
+            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+            sentencia.setInt(1, idHotel);
+            sentencia.setString(2, fechaSalida);
+            sentencia.setString(3, fechaEntrada);
+
+            try(ResultSet resultado = sentencia.executeQuery()){
+                while(resultado.next()){
+                    Habitacion h = crearHabitacion(resultado);
+                    habitacionesDisponibles.add(h); 
+                }
+            }
+
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return habitacionesDisponibles;
+    }
 }
