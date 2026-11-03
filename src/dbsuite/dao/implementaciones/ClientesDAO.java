@@ -148,7 +148,7 @@ public class ClientesDAO implements IClientesDAO {
     }
 
     @Override
-    public boolean actualizarCliente(Cliente c){ //no hace falta que sea bool porque controller ya lo devuelve¿?
+    public boolean actualizarCliente(Cliente c){
         String sql = "UPDATE clientes SET nombre = ?, apellido = ?, telefono = ?, email = ?, codigoPostal = ?, tipoDocumento = ?, numeroDocumento = ? WHERE idCliente = ?";
 
         try (Connection conexion = Conexion.conectar();

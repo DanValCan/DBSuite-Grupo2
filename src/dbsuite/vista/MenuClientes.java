@@ -106,7 +106,7 @@ public class MenuClientes
                 "Nombre o apellido: "
         );
 
-        List<Cliente> clientes = controlador.buscarClientePorNombreApellido(texto.toLowerCase());
+        List<Cliente> clientes = controlador.buscarClientePorNombreApellido(texto);
 
         if (clientes.isEmpty())
         {
@@ -154,7 +154,6 @@ public class MenuClientes
         );
 
         Cliente cliente = new Cliente(
-                id,
                 nombre,
                 apellido,
                 telefono,

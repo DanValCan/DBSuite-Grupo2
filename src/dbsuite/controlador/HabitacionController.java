@@ -21,21 +21,13 @@ public class HabitacionController
     public void agregarHabitacion(Hotel hotel, Habitacion habitacion) {
         datos.agregarHabitacion(habitacion, hotel.getIdHotel());
     }
-    public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion) {
-        return datos.obtenerHabitacionPorId(hotel.getIdHotel(), idHabitacion);
+    public Habitacion buscarHabitacionPorId(int idHabitacion) {
+        return datos.obtenerHabitacionPorId(idHabitacion);
     }
 
-    public boolean eliminarHabitacion(Hotel hotel, int idHabitacion)
+    public boolean eliminarHabitacion(int idHabitacion)
     {
-        Habitacion habitacion =
-                buscarHabitacionPorId(hotel, idHabitacion); //TODO esto podemos eliminarlo a menos que quiera comprobar que la hab pertenece al hotel
-
-        if (habitacion == null)
-        {
-            return false;
-        }
-
-        return datos.eliminarHabitacion(habitacion.getIdHabitacion());
+        return datos.eliminarHabitacion(idHabitacion);
     }
 
     public List<Habitacion> filtrarHabitacionesPorCapacidad(Hotel hotel, int numeroPersonas) {
@@ -114,4 +106,5 @@ public class HabitacionController
         String fSalida = fechaSalida.toString();
         String sTipo = tipo.getSimpleName();
         return datos.buscarHabitacionesDisponiblesPorTipo(hotel, sTipo, fEntrada, fSalida);
+    }
 }

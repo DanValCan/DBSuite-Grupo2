@@ -5,6 +5,13 @@ public class DobleTerraza extends Habitacion
     private boolean balcon;
     private boolean terraza;
 
+    public DobleTerraza(boolean balcon, boolean terraza, int numeroHabitacion,
+                        int capacidad, double precioPorNoche){
+        super(numeroHabitacion, capacidad, precioPorNoche);
+        this.balcon = balcon;
+        this.terraza = terraza;
+    }
+
     public DobleTerraza(boolean balcon, boolean terraza, int idHabitacion, int numeroHabitacion,
                         int capacidad, double precioPorNoche){
         super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche);

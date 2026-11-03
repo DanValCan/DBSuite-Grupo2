@@ -145,22 +145,20 @@ public class HabitacionesDAO implements IHabitacionesDAO {
     }
 
     @Override
-    public Habitacion obtenerHabitacionPorId(int idHotel, int idHabitacion){
-        String sql = "SELECT * FROM habitaciones WHERE idHotel = ? AND idHabitacion = ?";
+    public Habitacion obtenerHabitacionPorId(int idHabitacion){
+        String sql = "SELECT * FROM habitaciones WHERE idHabitacion = ?";
 
         Habitacion h = null;
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)){
-            sentencia.setInt(1, idHotel);
-            sentencia.setInt(2, idHabitacion);
+            sentencia.setInt(1, idHabitacion);
 
             try (ResultSet resultado = sentencia.executeQuery()) {
                 if (resultado.next()) {
                     h = crearHabitacion(resultado);
                 }
             }
-
 
         } catch (SQLException e){
             throw new RuntimeException("Error al obtener las habitaciones", e);
@@ -340,10 +338,15 @@ public class HabitacionesDAO implements IHabitacionesDAO {
                         WHERE
                             detalleReservas.idReserva = ?
                     """;
-        int capacidadTotal = null;
+        int capacidadTotal = 0;
         try(Connection conexion = Conexion.conectar();
             PreparedStatement sentencia = conexion.prepareStatement(sql)){
-                sentencia.setInt(1, idReserva)
+            sentencia.setInt(1, idReserva);
+            try(ResultSet resultado = sentencia.executeQuery()){
+                if(resultado.next()){
+                    capacidadTotal = resultado.getInt(1);//si la consulta no diese resultados obtendriamos un 0 igualmente
+                }
+            }
         
         } catch (SQLException e){
             e.printStackTrace();

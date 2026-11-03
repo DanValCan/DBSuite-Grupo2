@@ -1,9 +1,9 @@
 # Tareas Pendientes - DBSuite - Producto 3
 
 ## Vistas - ojo los setters con ID
-- [ ] Menu Principal
-- [ ] Menu Clientes
-- [ ] Menu Habitaciones
+- [x] Menu Principal
+- [x] Menu Clientes
+- [x] Menu Habitaciones
 - [ ] Menu Hoteles
 - [ ] Menu Reservas
 

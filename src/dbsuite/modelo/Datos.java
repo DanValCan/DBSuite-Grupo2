@@ -17,16 +17,11 @@ import java.util.Objects;
  */
 public class Datos {
 
-    private final List<Reserva> reservas;
-
     private final IClientesDAO clientesDAO = DAOFactory.getClientesDAO();
     private final IHotelesDAO hotelesDAO = DAOFactory.getHotelesDAO();
     private final IHabitacionesDAO habitacionesDAO = DAOFactory.getHabitacionesDAO();
     private final IReservasDAO reservasDAO = DAOFactory.getReservasDAO();
 
-    public Datos() {
-        reservas = new ArrayList<>();
-    }
 
     //CLIENTES
     public List<Cliente> getClientes() {
@@ -75,8 +70,8 @@ public class Datos {
         return habitacionesDAO.agregarHabitacion(habitacion, idHotel);
     }
 
-    public Habitacion obtenerHabitacionPorId(int idHotel, int idHabitacion) {
-        return habitacionesDAO.obtenerHabitacionPorId(idHotel, idHabitacion);
+    public Habitacion obtenerHabitacionPorId(int idHabitacion) {
+        return habitacionesDAO.obtenerHabitacionPorId(idHabitacion);
     }
     public boolean eliminarHabitacion(int idHabitacion) {
         return habitacionesDAO.eliminarHabitacion(idHabitacion);
