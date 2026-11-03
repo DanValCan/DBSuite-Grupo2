@@ -59,7 +59,6 @@ public class ReservaController
     }
 
     public boolean crearReserva(
-            int idReserva,
             Cliente cliente,
             Hotel hotel,
             LocalDate fechaEntrada,
@@ -131,7 +130,6 @@ public class ReservaController
         );
 
         Reserva reserva = new Reserva(
-                idReserva,
                 cliente,
                 hotel,
                 fechaEntrada,
@@ -193,51 +191,26 @@ public class ReservaController
             return false;
         }
 
-        if (nuevosDatos.getNumeroPersonas() <= 0)
+        List<Habitacion> habitacionesNuevosDatos = datos.obtenerHabitacionesPorReserva(nuevosDatos);
+
+        if (habitacionesNuevosDatos == null
+                || habitacionesNuevosDatos.isEmpty()) 
         {
             return false;
         }
 
-        if (nuevosDatos.getCliente() == null
-                || nuevosDatos.getHotel() == null)
-        {
-            return false;
-        }
-
-        if (!datos.getClientes().contains(nuevosDatos.getCliente())
-                || !datos.getHoteles().contains(nuevosDatos.getHotel()))
-        {
-            return false;
-        }
-
-        if (nuevosDatos.getHabitaciones() == null
-                || nuevosDatos.getHabitaciones().isEmpty()
-                || hayHabitacionesNulas(
-                        nuevosDatos.getHabitaciones()))
-        {
-            return false;
-        }
-
-        if (hayHabitacionesDuplicadas(
-                nuevosDatos.getHabitaciones()))
+        if (hayHabitacionesDuplicadas(habitacionesNuevosDatos))
         {
             return false;
         }
 
         if (!validarCapacidad(
-                nuevosDatos.getHabitaciones(),
-                nuevosDatos.getNumeroPersonas()))
+                habitacionesNuevosDatos,
+                datos.obtenerCapacidadListaHabitaciones(nuevosDatos)))
         {
             return false;
         }
 
-        if (nuevosDatos.getFechaEntrada() == null
-                || nuevosDatos.getFechaSalida() == null)
-        {
-            throw new FechaReservaInvalidaException(
-                    "Las fechas de entrada y salida son obligatorias."
-            );
-        }
 
         if (!validarFechas(
                 nuevosDatos.getFechaEntrada(),
@@ -252,7 +225,7 @@ public class ReservaController
         }
 
         for (Habitacion habitacion
-                : nuevosDatos.getHabitaciones())
+                : habitacionesNuevosDatos)
         {
             if (habitacion.getHotel()
                     != nuevosDatos.getHotel())
@@ -280,50 +253,13 @@ public class ReservaController
                 nuevosDatos.getHabitaciones()
         );
 
-        reserva.setCliente(
-                nuevosDatos.getCliente()
-        );
-
-        reserva.setHotel(
-                nuevosDatos.getHotel()
-        );
-
-        reserva.setFechaEntrada(
-                nuevosDatos.getFechaEntrada()
-        );
-
-        reserva.setFechaSalida(
-                nuevosDatos.getFechaSalida()
-        );
-
-        reserva.setNumeroPersonas(
-                nuevosDatos.getNumeroPersonas()
-        );
-
-        reserva.setHabitaciones(
-                nuevosDatos.getHabitaciones()
-        );
-
-        reserva.setImporteTotal(nuevoImporte);
-
-        return true;
+        return datos.modificarReserva(idReserva, nuevosDatos, nuevoImporte);
     }
 
     public List<Reserva> buscarReservasPorCliente(
             int idCliente)
     {
-        List<Reserva> encontradas = new ArrayList<>();
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getCliente().getIdCliente()
-                    == idCliente)
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+        return datos.buscarReservasPorCliente(idCliente);
     }
 
     public List<Reserva> buscarReservasPorHotel(

@@ -27,6 +27,7 @@ public class ReservasDAO implements IReservasDAO {
 
     @Override 
     public boolean agregarReserva(Reserva reserva){
+        String sql = "INSERT INTO reservas ("
         
     }
     @Override
@@ -107,6 +108,30 @@ public class ReservasDAO implements IReservasDAO {
             e.printStackTrace();
         }
         return reserva;
+
+    }
+
+    @Override
+    public List<Reserva> obtenerReservasPorCliente(int idCliente){
+        String sql = "SELECT * FROM reservas WHERE idCliente = ?";
+
+        List<Reserva> reservas = new ArrayList<>();
+        try(Connection conexion = Conexion.conectar();
+            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+            sentencia.setString(1, idCliente);
+
+            try(ResultSet resultado = sentencia.executeQuery()){
+                while(resultado.next()){
+                    Reserva reserva = crearReserva(resultado);
+                    reservas.add(reserva);
+                }
+                
+            }
+
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return reservas;
 
     }
 }

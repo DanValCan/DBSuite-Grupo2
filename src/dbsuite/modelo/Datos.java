@@ -102,14 +102,24 @@ public class Datos {
     public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(Hotel hotel, String tipo, String fEntrada, String fSalida){
         return habitacionesDAO.buscarHabitacionesDisponiblesPorTipo(hotel.getIdHotel(), tipo, fEntrada, fSalida);
     }
-    //RESERVAS
 
+    public List<Habitacion> obtenerHabitacionesPorReserva(Reserva reserva){
+        return habitacionesDAO.obtenerHabitacionesPorReserva(reserva.getIdReserva());
+    }
+
+    public int obtenerCapacidadListaHabitaciones(Reserva reserva){
+        return habitacionesDAO.obtenerCapacidadListaHabitaciones(reserva.getIdReserva());
+    }
+    //RESERVAS
+    public List<Reserva> buscarReservasPorCliente(int idCliente){
+        return reservasDAO.buscarReservasPorCliente(idCliente);
+    }
 
     public List<Reserva> getReservas() {
         return reservasDAO.getReservas();
     }
     public boolean agregarReserva(Reserva reserva) {
-        reservasDAO.agregarReserva(reserva);
+        return reservasDAO.agregarReserva(reserva);
     }
     public Reserva buscarReservaPorId(int idReserva){
         return reservasDAO.buscarReservaPorId(idReserva);

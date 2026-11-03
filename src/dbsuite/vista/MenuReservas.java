@@ -104,19 +104,7 @@ public class MenuReservas
 
     private void crearReserva()
     {
-        int idReserva = entrada.leerEntero(
-                "ID de la nueva reserva: "
-        );
-
-        if (controlador.buscarReservaPorId(idReserva) != null)
-        {
-            System.out.println(
-                    "Ya existe una reserva con ese ID."
-            );
-
-            return;
-        }
-
+        
         Cliente cliente = seleccionarCliente();
 
         if (cliente == null)
@@ -175,7 +163,6 @@ public class MenuReservas
         {
             boolean creada =
                     controlador.crearReserva(
-                            idReserva,
                             cliente,
                             hotel,
                             fechaEntrada,

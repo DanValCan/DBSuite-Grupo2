@@ -302,4 +302,53 @@ public class HabitacionesDAO implements IHabitacionesDAO {
         }
         return habitacionesDisponibles;
     }
+
+    @Override
+    public List<Habitacion> obtenerHabitacionesPorReserva(int idReserva){
+        String sql = """
+                    SELECT *
+                    FROM habitaciones
+                    JOIN detalleReservas ON habitaciones.idHabitacion = detalleReservas.idHabitacion
+                    WHERE habitaciones.idReserva = ?
+                    """;
+        List<Habitacion> habitaciones = new ArrayList<>();
+        try(Connection conexion = Conexion.conectar();
+            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+            
+            sentencia.setInt(1, idReserva);
+
+            try(ResultSet resultado = sentencia.executeQuery()){
+                while(resultado.next()){
+                    Habitacion h = crearHabitacion(resultado);
+                    habitaciones.add(h);
+                }
+            }
+
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return habitaciones;
+    }
+
+    @Override 
+    public int obtenerCapacidadListaHabitaciones(int idReserva){
+        String sql = """
+                    SELECT
+                        SUM(habitaciones.capacidad)
+                        FROM habitaciones
+                        JOIN detalleReservas ON habitaciones.idHabitacion = detalleReservas.idHabitacion
+                        WHERE
+                            detalleReservas.idReserva = ?
+                    """;
+        int capacidadTotal = null;
+        try(Connection conexion = Conexion.conectar();
+            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+                sentencia.setInt(1, idReserva)
+        
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+        return capacidadTotal;
+
+    }
 }

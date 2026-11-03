@@ -10,5 +10,6 @@ public interface IReservasDAO {
     List<Reserva> getReservas();
     Reserva buscarReservaPorId(int idReserva);
     boolean agregarReserva(Reserva reserva);
+    List<Reserva> obtenerReservasPorCliente(int idCliente);
    
 }
