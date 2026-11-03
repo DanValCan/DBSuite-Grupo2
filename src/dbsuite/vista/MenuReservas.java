@@ -28,7 +28,7 @@ public class MenuReservas
             System.out.println("""
                     
                     ╭──────────────────────────────────╮
-                    │      GESTIÓN DE RESERVAS        │
+                    │      GESTIÓN DE RESERVAS         │
                     ╰──────────────────────────────────╯
                     ╭──────────────────────────────────╮
                     │ 1. Listar reservas               │

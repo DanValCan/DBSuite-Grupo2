@@ -31,3 +31,4 @@ bin/
 ### Nuestro Ignores ###
 Diagramas/
 /.idea/
+/resources/db.properties
