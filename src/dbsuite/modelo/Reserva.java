@@ -20,6 +20,23 @@ public class Reserva
     private double importeTotal;
     private EstadoReserva estado;
 
+    public Reserva(Cliente cliente,
+                   Hotel hotel,
+                   LocalDate fechaEntrada,
+                   LocalDate fechaSalida,
+                   int numeroPersonas,
+                   double importeTotal,
+                   EstadoReserva estado) {
+
+        this.cliente = cliente;
+        this.hotel = hotel;
+        this.fechaEntrada = fechaEntrada;
+        this.fechaSalida = fechaSalida;
+        this.numeroPersonas = numeroPersonas;
+        this.importeTotal = importeTotal;
+        this.estado = estado;
+    }
+    
     public Reserva(int idReserva,
                    Cliente cliente,
                    Hotel hotel,

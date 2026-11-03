@@ -15,6 +15,14 @@ public class Hotel
     private String codigoPostal;
     Datos datos;
 
+    public Hotel(String nombre, String ciudad, String codigoPostal)
+    {
+        this.nombre = nombre;
+        this.ciudad = ciudad;
+        this.codigoPostal = codigoPostal;
+        datos = new Datos();
+    }
+
     public Hotel(int idHotel, String nombre, String ciudad, String codigoPostal)
     {
         this.idHotel = idHotel;

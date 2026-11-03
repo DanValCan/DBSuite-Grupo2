@@ -14,7 +14,8 @@
 - [ ] ReservaController
 
 ## Modelo -- getters y setters. OJO CON LOS ID
-- [ ] Cliente
-- [ ] Habitacion
-- [ ] Hotel
-- [ ] Reserva
+- [x] Cliente
+- [x] Habitacion
+- [ ] Hotel -- revisar si necesito el array habitaciones
+- [ ] Reserva -- revisar si necesito el array habitaciones -- reservas definidas con CLIENTE no ID CLIENTE OJOOOO
+metodos para crear sin id hechos

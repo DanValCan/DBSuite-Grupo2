@@ -15,6 +15,19 @@ public class Cliente
     private TipoDocumento tipoDocumento;
     private String numeroDocumento;
 
+    public Cliente(String nombre, String apellido,
+                   String telefono, String email, String codigoPostal,
+                   TipoDocumento tipoDocumento, String numeroDocumento) {
+
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.telefono = telefono;
+        this.email = email;
+        this.codigoPostal = codigoPostal;
+        this.tipoDocumento = tipoDocumento;
+        this.numeroDocumento = numeroDocumento;
+    }
+
     public Cliente(int idCliente, String nombre, String apellido,
                    String telefono, String email, String codigoPostal,
                    TipoDocumento tipoDocumento, String numeroDocumento) {

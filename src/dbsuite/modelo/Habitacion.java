@@ -9,6 +9,14 @@ public abstract class Habitacion
     private int capacidad;
     private double precioPorNoche;
 
+    public Habitacion(int numeroHabitacion,
+                      int capacidad, double precioPorNoche)
+    {
+        this.numeroHabitacion = numeroHabitacion;
+        this.capacidad = capacidad;
+        this.precioPorNoche = precioPorNoche;
+    }
+
     public Habitacion(int idHabitacion, int numeroHabitacion,
                       int capacidad, double precioPorNoche)
     {
