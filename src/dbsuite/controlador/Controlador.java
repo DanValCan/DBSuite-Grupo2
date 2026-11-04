@@ -76,8 +76,8 @@ public class Controlador
     {
         return habitacionController.listarHabitaciones(hotel);
     }
-    public void agregarHabitacion(Hotel hotel, Habitacion habitacion) {
-        habitacionController.agregarHabitacion(hotel, habitacion);
+    public boolean agregarHabitacion(Hotel hotel, Habitacion habitacion) {
+        return habitacionController.agregarHabitacion(hotel, habitacion);
     }
     public Habitacion buscarHabitacionPorId(int idHabitacion) {
         return habitacionController.buscarHabitacionPorId(

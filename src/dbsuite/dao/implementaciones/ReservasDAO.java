@@ -1,6 +1,5 @@
 package dbsuite.dao.implementaciones;
 
-import com.mysql.cj.protocol.a.SqlDateValueEncoder;
 import dbsuite.dao.interfaces.IReservasDAO;
 import dbsuite.database.Conexion;
 import dbsuite.modelo.EstadoReserva;
@@ -25,9 +24,7 @@ public class ReservasDAO implements IReservasDAO {
         double importeTotal = resultado.getDouble("importeTotal");
         EstadoReserva estadoReserva = EstadoReserva.valueOf(resultado.getString("estadoReserva"));
 
-        Reserva reserva = new Reserva(idReserva, idCliente, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
-
-        return reserva;
+        return new Reserva(idReserva, idCliente, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
     }
 
     @Override
@@ -110,7 +107,7 @@ public class ReservasDAO implements IReservasDAO {
                 );
                 """;
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql);){
+             PreparedStatement sentencia = conexion.prepareStatement(sql)){
 
             sentencia.setInt(1, idHabitacion);
             sentencia.setString(2, fechaEntrada);
@@ -259,7 +256,13 @@ public class ReservasDAO implements IReservasDAO {
 
     @Override
     public List<Reserva> buscarReservasPorHotel(int idHotel){
-        String sql = "SELECT * FROM reservas WHERE idHotel = ?";
+        String sql = """
+                    SELECT DISTINCT reservas.*
+                    FROM reservas
+                    JOIN detallereservas ON reservas.idReserva = detallereservas.idReserva
+                    JOIN habitaciones ON detallereservas.idHabitacion = habitaciones.idHabitacion
+                    WHERE habitaciones.idHotel = ?;
+                    """;
         List<Reserva> reservas = new ArrayList<>();
 
         try(Connection conexion = Conexion.conectar();
@@ -341,5 +344,24 @@ public class ReservasDAO implements IReservasDAO {
         return reservas;
     }
 
+    @Override
+    public boolean cambiarEstadoReserva(int idReserva, EstadoReserva estado){
+        String sql = """
+                    UPDATE reservas
+                    SET estadoReserva = ?
+                    WHERE idReserva = ?;
+        """;
+        try(Connection conexion = Conexion.conectar();
+            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+            sentencia.setString(1, estado.name());
+            sentencia.setInt(2, idReserva);
+            sentencia.executeUpdate();
+            return true;
+        }catch (SQLException e){
+            e.printStackTrace();
+            return false;
+        }
+
+    }
 
 }

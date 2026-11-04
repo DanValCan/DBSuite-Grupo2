@@ -508,14 +508,17 @@ public class MenuHabitaciones
             return;
         }
 
-        controlador.agregarHabitacion(
+        if (controlador.agregarHabitacion(
                 hotel,
                 habitacion
-        );
+        )) {
 
-        System.out.println(
-                "Habitación añadida correctamente."
-        );
+            System.out.println(
+                    "Habitación añadida correctamente."
+            );
+        }else{
+            System.out.println("Error al agregar la habitacion");
+        }
 
     }
     private boolean leerSiNo(String mensaje)

@@ -19,4 +19,6 @@ public interface IReservasDAO {
     List<Reserva> buscarReservasPorFechaEntrada(LocalDate fechaEntrada);
     List<Reserva> buscarReservasPorFechaSalida(LocalDate fechaSalida);
     List<Reserva> buscarReservasPorEstado(EstadoReserva estado);
+
+    boolean cambiarEstadoReserva(int idReserva, EstadoReserva estado);
 }

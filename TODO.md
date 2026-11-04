@@ -1,42 +1,11 @@
-# Tareas Pendientes - DBSuite - Producto 3
+# TESTS
 
-## Vistas - ojo los setters con ID
-- [x] Menu Principal
-- [x] Menu Clientes
-- [x] Menu Habitaciones
-- [x] Menu Hoteles
-- [x] Menu Reservas
+### Controladores
+1. [ ] aa
+2. [ ] peo
 
-## Controladores
-- [x] ClienteController
-- [ ] HabitacionController
-- [x] HotelController
-- [ ] ReservaController
+### DAO
+* aa
+* aa
 
-## Modelo -- getters y setters. OJO CON LOS ID
-- [x] Cliente
-- [x] Habitacion
-- [x] Hotel 
-- [x] Reserva 
-metodos para crear sin id hechos
-
-ojo reservas ya no tienen idHotel
-
-## RESERVAS
-Reservas contiene:
-- idReserva
-- fechEntrada
-- fechaSalida
-- numeroPersonas
-- estadoReserva
-- importeTotal
-- idCliente (FK)
-
-detalleReservas contiene:
-- idReserva
-- idHabitacion
-
-habitacion contiene
-- idHabitacion
-- [...]
-- idHotel
+### Integracion

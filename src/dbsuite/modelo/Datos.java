@@ -7,8 +7,6 @@ import dbsuite.dao.interfaces.IHotelesDAO;
 import dbsuite.dao.interfaces.IReservasDAO;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -136,5 +134,9 @@ public class Datos {
     }
     public List<Reserva> buscarReservasPorEstado(EstadoReserva estado){
         return reservasDAO.buscarReservasPorEstado(estado);
+    }
+
+    public boolean cambiarEstadoReserva(int idReserva, EstadoReserva estado){
+        return reservasDAO.cambiarEstadoReserva(idReserva, estado);
     }
 }

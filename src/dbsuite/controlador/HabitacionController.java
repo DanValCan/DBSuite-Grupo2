@@ -18,8 +18,8 @@ public class HabitacionController
     {
         return datos.obtenerHabitacionesHotel(hotel);
     }
-    public void agregarHabitacion(Hotel hotel, Habitacion habitacion) {
-        datos.agregarHabitacion(habitacion, hotel.getIdHotel());
+    public boolean agregarHabitacion(Hotel hotel, Habitacion habitacion) {
+        return datos.agregarHabitacion(habitacion, hotel.getIdHotel());
     }
     public Habitacion buscarHabitacionPorId(int idHabitacion) {
         return datos.obtenerHabitacionPorId(idHabitacion);

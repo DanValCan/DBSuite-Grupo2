@@ -1,6 +1,5 @@
 package dbsuite.dao.implementaciones;
 
-import com.mysql.cj.jdbc.StatementImpl;
 import dbsuite.dao.interfaces.IHabitacionesDAO;
 import dbsuite.database.Conexion;
 import dbsuite.modelo.DobleTerraza;
@@ -19,7 +18,7 @@ public class HabitacionesDAO implements IHabitacionesDAO {
 
     //MÉTODO AUXILIAR
     private Habitacion crearHabitacion(ResultSet resultado) throws SQLException{
-        Habitacion h = null;
+        Habitacion h;
 
         int idHabitacion = resultado.getInt("idHabitacion");
         int numeroHabitacion = resultado.getInt("numeroHabitacion");
@@ -168,7 +167,7 @@ public class HabitacionesDAO implements IHabitacionesDAO {
 
     @Override
     public List<Habitacion> obtenerHabitacionesCapacidad(int idHotel, int capacidad){
-        String sql =  "SELECT * FROM habitaciones WHERE idHotel = ? AND capacidad = ?";
+        String sql =  "SELECT * FROM habitaciones WHERE idHotel = ? AND capacidad >= ?";
         List<Habitacion> listaHabitaciones = new ArrayList<>();
 
         try (Connection conexion = Conexion.conectar();
@@ -278,15 +277,15 @@ public class HabitacionesDAO implements IHabitacionesDAO {
                             WHERE reservas.estadoReserva <> 'CANCELADA'
                                 AND reservas.fechaEntrada < ?
                                 AND reservas.fechaSalida > ?
-                            );            
-        """;
+                            );""";
 
         List<Habitacion> habitacionesDisponibles = new ArrayList<>();
         try(Connection conexion = Conexion.conectar();
             PreparedStatement sentencia = conexion.prepareStatement(sql)){
             sentencia.setInt(1, idHotel);
-            sentencia.setString(2, fSalida);
-            sentencia.setString(3, fEntrada);
+            sentencia.setString(2, tipo);
+            sentencia.setString(3, fSalida);
+            sentencia.setString(4, fEntrada);
 
             try(ResultSet resultado = sentencia.executeQuery()){
                 while(resultado.next()){

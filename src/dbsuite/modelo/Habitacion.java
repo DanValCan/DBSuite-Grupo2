@@ -30,12 +30,14 @@ public abstract class Habitacion
     }
     protected String datosHabitacion()
     {
-        return "ID: %d | Nº: %d | Capacidad: %d | %.2f €/noche"
+        return "ID: %d | Nº: %d | Capacidad: %d | %.2f €/noche | idHotel: %d"
                 .formatted(
                         idHabitacion,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        idHotel
+
                 );
     }
 

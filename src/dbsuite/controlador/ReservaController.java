@@ -4,7 +4,6 @@ import dbsuite.modelo.*;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -153,9 +152,7 @@ public class ReservaController
             return false;
         }
 
-        reserva.setEstado(EstadoReserva.CANCELADA);
-
-        return true;
+        return datos.cambiarEstadoReserva(idReserva, EstadoReserva.CANCELADA);
     }
 
     public Reserva modificarReserva(
