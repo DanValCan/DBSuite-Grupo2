@@ -1,25 +1,76 @@
 # DBSuite - Sistema de Gestión Hotelera
 
-DBSuite es una aplicación de consola en Java diseñada para la gestión integral de reservas, clientes y servicios de una cadena hotelera.
-<br> El proyecto implementa una arquitectura **MVC (Modelo-Vista-Controlador)** con persistencia en **MySQL** mediante JDBC y patrones de diseño como **DAO** y **Factory**.
+DBSuite es una aplicación de consola desarrollada en Java para la gestión integral de reservas, clientes, habitaciones y servicios de una cadena hotelera.
+
+El proyecto implementa una arquitectura **MVC (Modelo-Vista-Controlador)**, con persistencia de datos en **MySQL** mediante JDBC y patrones de diseño como **DAO (Data Access Object)** y **Factory**, favoreciendo la separación de responsabilidades, la modularidad y el mantenimiento del código.
 
 ---
 
-## 🙋 Autores
-* Daniel Valid Cano
-* Carlota Losada Hernandez
-* Oriol González García
-* Alvaro García Álvarez
-* Manuel Luis Fernández Delgado
+## ✨ Funcionalidades
+
+La aplicación permite gestionar los principales elementos de un sistema hotelero:
+
+- **Gestión de habitaciones:** registro, consulta y administración de habitaciones.
+- **Gestión de clientes:** creación, búsqueda y consulta de clientes.
+- **Gestión de reservas:** creación, consulta, modificación y cancelación de reservas.
+- **Gestión de servicios:** administración de los servicios disponibles en el hotel.
+- **Consulta de disponibilidad:** búsqueda de habitaciones disponibles en función de las fechas.
+- **Persistencia de datos:** almacenamiento y recuperación de información mediante una base de datos MySQL.
 
 ---
 
-## 📁 Estructura del Proyecto
+## 🛠️ Tecnologías utilizadas
+
+| Tecnología    | Utilización                                |
+|---------------|--------------------------------------------|
+| Java          | Lenguaje de programación principal         |
+| MySQL         | Sistema gestor de bases de datos           |
+| JDBC          | Conexión y comunicación entre Java y MySQL |
+| IntelliJ IDEA | Entorno de desarrollo                      |
+| Git           | Control de versiones                       |
+| GitHub        | Repositorio y colaboración                 |
+
+---
+
+## 🏗️ Arquitectura y patrones de diseño
+
+El proyecto sigue una arquitectura **MVC (Modelo-Vista-Controlador)**, que permite separar las responsabilidades de la aplicación y organizar el código en diferentes capas.
+
+### Arquitectura MVC
+
+- **Modelo (Model):** contiene las entidades y clases que representan los elementos del dominio, como clientes, habitaciones y reservas.
+- **Vista (View):** proporciona la interfaz de usuario mediante consola, mostrando información y recogiendo las entradas del usuario.
+- **Controlador (Controller):** gestiona las operaciones de la aplicación, recibe las acciones de la vista y coordina las operaciones sobre el modelo.
+
+### Patrones de diseño
+
+Además, se utilizan los siguientes patrones:
+
+- **DAO (Data Access Object):** encapsula las operaciones de acceso a la base de datos, separando la lógica de persistencia del resto de la aplicación. Se utilizan interfaces e implementaciones concretas para definir las operaciones de cada entidad.
+- **Factory:** centraliza la creación de los objetos DAO y proporciona las implementaciones correspondientes, reduciendo el acoplamiento entre los controladores y las clases de acceso a datos.
+
+### Acceso a datos
+
+La comunicación con MySQL se realiza mediante **JDBC**, utilizando conexiones y sentencias preparadas (`PreparedStatement`) para ejecutar las operaciones SQL.
+
+---
+
+## 📁 Estructura del proyecto
 
 ```text
+DBSuite/
 ├── src/
-│   └── dbsuite/         # Código fuente (Modelo, Vista, Controlador, DAO, Factores)
+│   └── dbsuite/
+│       ├── controlador/          # Lógica de control y gestión de eventos
+│       ├── dao/                  # Capa de acceso a datos (Patrón DAO)
+│       │   ├── implementaciones/ # Implementaciones JDBC de los DAOs
+│       │   └── interfaces/       # Interfaces de los DAOs
+│       ├── database/             # Conexión y gestión de MySQL
+│       ├── modelo/               # Entidades y clases de dominio
+│       └── vista/                # Interfaz de usuario por consola
 ├── test/
-│   └── dbsuite/         # Pruebas unitarias de controladores y componentes
-├── .gitignore           # Exclusiones de Git (archivos .iml, .idea, etc.)
-└── README.md            # Documentación principal del proyecto
+│   └── dbsuite/
+│       ├── controlador/          # Pruebas de los controladores
+│       └── dao/                  # Pruebas de integración de los DAOs
+├── .gitignore                    # Archivos y directorios excluidos de Git
+└── README.md                     # Documentación principal del proyecto
