@@ -1,6 +1,7 @@
 package dbsuite.controlador;
 
 import dbsuite.modelo.*;
+import dbsuite.modelo.dao.DAOException;
 
 import org.junit.jupiter.api.Test;
 
@@ -13,53 +14,26 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ReservaControllerTest
 {
     @Test
-    void calcularImporteTresNoches()
-    {
-        Datos datos = new Datos();
-
-        ReservaController controller =
-                new ReservaController(datos);
-
-        Habitacion habitacion =
-                new Suite(
-                        true,
-                        false,
-                        1,
-                        101,
-                        2,
-                        100.0
-                );
-
-        List<Habitacion> habitaciones =
-                List.of(habitacion);
-
-        LocalDate entrada =
-                LocalDate.of(2026, 11, 10);
-
-        LocalDate salida =
-                LocalDate.of(2026, 11, 13);
-
-        double resultado =
-                controller.calcularImporte(
-                        entrada,
-                        salida,
-                        habitaciones
-                );
-
-        assertEquals(
-                300.0,
-                resultado
-        );
-    }
-
-    @Test
-    void crearReservaValidaCalculaImporteYConfirmaReserva()
-            throws Exception
+    void calcularImporteTresNoches() throws DAOException
     {
         Fixture fixture = new Fixture();
 
-        boolean creada = fixture.controller.crearReserva(
-                1,
+        double resultado =
+                fixture.controller.calcularImporte(
+                        LocalDate.of(2026, 11, 10),
+                        LocalDate.of(2026, 11, 13),
+                        List.of(fixture.habitacion)
+                );
+
+        assertEquals(300.0, resultado);
+    }
+
+    @Test
+    void crearReservaValidaCalculaImporteYConfirmaReserva() throws Exception
+    {
+        Fixture fixture = new Fixture();
+
+        Reserva reserva = fixture.controller.crearReserva(
                 fixture.cliente,
                 fixture.hotel,
                 LocalDate.of(2026, 11, 10),
@@ -68,24 +42,21 @@ public class ReservaControllerTest
                 List.of(fixture.habitacion)
         );
 
-        Reserva reserva = fixture.controller.buscarReservaPorId(1);
-
-        assertTrue(creada);
         assertNotNull(reserva);
+        assertEquals(1, reserva.getIdReserva());
         assertEquals(300.0, reserva.getImporteTotal());
         assertEquals(EstadoReserva.CONFIRMADA, reserva.getEstado());
+        assertSame(reserva, fixture.controller.buscarReservaPorId(1));
     }
 
     @Test
-    void crearReservaRechazaHabitacionesNulas()
-            throws Exception
+    void crearReservaRechazaHabitacionesNulas() throws Exception
     {
         Fixture fixture = new Fixture();
         List<Habitacion> habitaciones =
                 Arrays.asList(fixture.habitacion, null);
 
-        boolean creada = fixture.controller.crearReserva(
-                1,
+        Reserva reserva = fixture.controller.crearReserva(
                 fixture.cliente,
                 fixture.hotel,
                 LocalDate.of(2026, 11, 10),
@@ -94,8 +65,8 @@ public class ReservaControllerTest
                 habitaciones
         );
 
-        assertFalse(creada);
-        assertTrue(fixture.datos.getReservas().isEmpty());
+        assertNull(reserva);
+        assertTrue(fixture.controller.listarReservas().isEmpty());
     }
 
     @Test
@@ -106,7 +77,6 @@ public class ReservaControllerTest
         assertThrows(
                 FechaReservaInvalidaException.class,
                 () -> fixture.controller.crearReserva(
-                        1,
                         fixture.cliente,
                         fixture.hotel,
                         LocalDate.of(2026, 11, 13),
@@ -118,12 +88,10 @@ public class ReservaControllerTest
     }
 
     @Test
-    void modificarReservaIgnoraLaReservaActualYRecalculaImporte()
-            throws Exception
+    void modificarReservaIgnoraLaReservaActualYRecalculaImporte() throws Exception
     {
         Fixture fixture = new Fixture();
-        fixture.controller.crearReserva(
-                1,
+        Reserva creada = fixture.controller.crearReserva(
                 fixture.cliente,
                 fixture.hotel,
                 LocalDate.of(2026, 11, 10),
@@ -133,7 +101,7 @@ public class ReservaControllerTest
         );
 
         Reserva nuevosDatos = new Reserva(
-                1,
+                creada.getIdReserva(),
                 fixture.cliente,
                 fixture.hotel,
                 LocalDate.of(2026, 11, 10),
@@ -144,20 +112,20 @@ public class ReservaControllerTest
         );
         nuevosDatos.setHabitaciones(List.of(fixture.habitacion));
 
-        assertTrue(fixture.controller.modificarReserva(1, nuevosDatos));
+        assertTrue(fixture.controller.modificarReserva(
+                creada.getIdReserva(), nuevosDatos));
         assertEquals(
                 500.0,
-                fixture.controller.buscarReservaPorId(1).getImporteTotal()
+                fixture.controller.buscarReservaPorId(
+                        creada.getIdReserva()).getImporteTotal()
         );
     }
 
     @Test
-    void cancelarReservaEsIdempotenteYExigeUnaReservaExistente()
-            throws Exception
+    void cancelarReservaEsIdempotenteYExigeUnaReservaExistente() throws Exception
     {
         Fixture fixture = new Fixture();
-        fixture.controller.crearReserva(
-                1,
+        Reserva creada = fixture.controller.crearReserva(
                 fixture.cliente,
                 fixture.hotel,
                 LocalDate.of(2026, 11, 10),
@@ -166,8 +134,8 @@ public class ReservaControllerTest
                 List.of(fixture.habitacion)
         );
 
-        assertTrue(fixture.controller.cancelarReserva(1));
-        assertFalse(fixture.controller.cancelarReserva(1));
+        assertTrue(fixture.controller.cancelarReserva(creada.getIdReserva()));
+        assertFalse(fixture.controller.cancelarReserva(creada.getIdReserva()));
         assertThrows(
                 ReservaNoEncontradaException.class,
                 () -> fixture.controller.cancelarReserva(99)
@@ -176,39 +144,37 @@ public class ReservaControllerTest
 
     private static class Fixture
     {
-        private final Datos datos = new Datos();
+        private final ClienteDAOEnMemoria clienteDAO = new ClienteDAOEnMemoria();
+        private final HotelDAOEnMemoria hotelDAO = new HotelDAOEnMemoria();
+        private final ReservaDAOEnMemoria reservaDAO = new ReservaDAOEnMemoria();
+        private final HabitacionDAOEnMemoria habitacionDAO =
+                new HabitacionDAOEnMemoria(reservaDAO.getReservas());
+
         private final Cliente cliente = new Cliente(
-                1,
-                "Leonhard",
-                "Euler",
-                "123456789",
-                "euler@test.com",
-                "07001",
-                TipoDocumento.DNI,
-                "12345678A"
+                1, "Leonhard", "Euler", "123456789",
+                "euler@test.com", "07001",
+                TipoDocumento.DNI, "12345678A"
         );
         private final Hotel hotel = new Hotel(
-                1,
-                "Hotel Test",
-                "Palma",
-                "07001"
+                1, "Hotel Test", "Palma", "07001"
         );
         private final Habitacion habitacion = new Suite(
-                true,
-                false,
-                1,
-                101,
-                2,
-                100.0
+                true, false, 1, 101, 2, 100.0
         );
         private final ReservaController controller;
 
         private Fixture()
         {
-            datos.agregarCliente(cliente);
-            datos.agregarHotel(hotel);
+            clienteDAO.agregar(cliente);
+            hotelDAO.agregar(hotel);
             hotel.agregarHabitacion(habitacion);
-            controller = new ReservaController(datos);
+
+            HabitacionController habitacionController =
+                    new HabitacionController(habitacionDAO, reservaDAO);
+
+            controller = new ReservaController(
+                    reservaDAO, clienteDAO, hotelDAO, habitacionController
+            );
         }
     }
 }

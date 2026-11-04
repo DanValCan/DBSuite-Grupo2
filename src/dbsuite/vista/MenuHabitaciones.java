@@ -2,6 +2,7 @@ package dbsuite.vista;
 
 import dbsuite.controlador.Controlador;
 import dbsuite.modelo.*;
+import dbsuite.modelo.dao.DAOException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -9,6 +10,7 @@ import java.util.Scanner;
 
 public class MenuHabitaciones
 {
+
     private final Controlador controlador;
     private final Entrada entrada;
 
@@ -48,27 +50,43 @@ public class MenuHabitaciones
                     "Selecciona una opción: "
             );
 
-            switch (opcion)
+            try
             {
-                case 1 -> listarHabitaciones();
-                case 2 -> buscarHabitacionPorId();
-                case 3 -> agregarHabitacion();
-                case 4 -> eliminarHabitacion();
-                case 5 -> filtrarPorCapacidad();
-                case 6 -> buscarDisponibles();
-                case 7 -> contarDisponibles();
-                case 8 -> filtrarPorTipo();
-                case 9 -> buscarDisponiblesPorTipo();
-                case 0 -> { }
-
-                default ->
-                        System.out.println("Opción no válida.");
+                ejecutarOpcion(opcion);
+            }
+            catch (DAOException e)
+            {
+                System.out.println(
+                        "Error de base de datos: " + e.getMessage()
+                );
             }
 
         } while (opcion != 0);
     }
 
-    private Hotel seleccionarHotel()
+    // Sacamos el switch aqui para tener un solo try catch en el bucle de arriba ya que si no habria
+    // que repetirlo en cada opcion
+    private void ejecutarOpcion(int opcion) throws DAOException
+    {
+        switch (opcion)
+        {
+            case 1 -> listarHabitaciones();
+            case 2 -> buscarHabitacionPorId();
+            case 3 -> agregarHabitacion();
+            case 4 -> eliminarHabitacion();
+            case 5 -> filtrarPorCapacidad();
+            case 6 -> buscarDisponibles();
+            case 7 -> contarDisponibles();
+            case 8 -> filtrarPorTipo();
+            case 9 -> buscarDisponiblesPorTipo();
+            case 0 -> { }
+
+            default ->
+                    System.out.println("Opción no válida.");
+        }
+    }
+
+    private Hotel seleccionarHotel() throws DAOException
     {
         List<Hotel> hoteles = controlador.listarHoteles();
 
@@ -102,7 +120,7 @@ public class MenuHabitaciones
         return hotel;
     }
 
-    private void listarHabitaciones()
+    private void listarHabitaciones() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 
@@ -126,7 +144,7 @@ public class MenuHabitaciones
         habitaciones.forEach(System.out::println);
     }
 
-    private void buscarHabitacionPorId()
+    private void buscarHabitacionPorId() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 
@@ -157,7 +175,7 @@ public class MenuHabitaciones
         System.out.println(habitacion);
     }
 
-    private void eliminarHabitacion()
+    private void eliminarHabitacion() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 
@@ -190,7 +208,7 @@ public class MenuHabitaciones
         }
     }
 
-    private void filtrarPorCapacidad()
+    private void filtrarPorCapacidad() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 
@@ -221,7 +239,7 @@ public class MenuHabitaciones
         mostrarHabitaciones(habitaciones);
     }
 
-    private void buscarDisponibles()
+    private void buscarDisponibles() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 
@@ -250,7 +268,7 @@ public class MenuHabitaciones
         mostrarHabitaciones(habitaciones);
     }
 
-    private void contarDisponibles()
+    private void contarDisponibles() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 
@@ -281,7 +299,7 @@ public class MenuHabitaciones
         );
     }
 
-    private void filtrarPorTipo()
+    private void filtrarPorTipo() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 
@@ -307,7 +325,7 @@ public class MenuHabitaciones
         mostrarHabitaciones(habitaciones);
     }
 
-    private void buscarDisponiblesPorTipo()
+    private void buscarDisponiblesPorTipo() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 
@@ -392,7 +410,7 @@ public class MenuHabitaciones
         habitaciones.forEach(System.out::println);
     }
 
-    private void agregarHabitacion()
+    private void agregarHabitacion() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 

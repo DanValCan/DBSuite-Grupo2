@@ -1,92 +1,71 @@
 package dbsuite.controlador;
 
 import dbsuite.modelo.Cliente;
-import dbsuite.modelo.Datos;
-import dbsuite.modelo.Reserva;
+import dbsuite.modelo.dao.ClienteDAO;
+import dbsuite.modelo.dao.DAOException;
+import dbsuite.modelo.dao.ReservaDAO;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ClienteController
 {
-    private Datos datos;
+    // El tipo es la interfaz y no ClienteDAOMySQL ya que asi el controlador no sabe que hay MySQL
+    // detras
+    private final ClienteDAO clienteDAO;
+    private final ReservaDAO reservaDAO;
 
-    public ClienteController(Datos datos)
+    public ClienteController(ClienteDAO clienteDAO, ReservaDAO reservaDAO)
     {
-        this.datos = datos;
+        this.clienteDAO = clienteDAO;
+        this.reservaDAO = reservaDAO;
     }
 
-    public boolean agregarCliente(Cliente cliente)
+    // Solo delega en el DAO porque el controlador no sabe ni de SQL ni de conexiones
+    public boolean agregarCliente(Cliente cliente) throws DAOException
     {
-        return datos.agregarCliente(cliente);
-    }
-    public List<Cliente> listarClientes()
-    {
-        return datos.getClientes();
+        clienteDAO.insertar(cliente);
+        return true;
     }
 
-    public Cliente buscarClientePorId(int idCliente)
+    public List<Cliente> listarClientes() throws DAOException
     {
-        for(Cliente cliente : datos.getClientes())
-        {
-            if(cliente.getIdCliente() == idCliente)
-            {
-                return cliente;
-            }
-        }
-        return null;
+        return clienteDAO.listar();
     }
 
-    public boolean eliminarCliente(int idCliente)
+    public Cliente buscarClientePorId(int idCliente) throws DAOException
     {
-        Cliente cliente = buscarClientePorId(idCliente);
+        return clienteDAO.buscarPorId(idCliente);
+    }
 
-        if (cliente == null)
+    // Unico metodo con logica propia ya que no dejamos borrar un cliente que tenga reservas y eso es
+    // una regla de negocio y no de almacenamiento
+    public boolean eliminarCliente(int idCliente) throws DAOException
+    {
+        if (clienteDAO.buscarPorId(idCliente) == null)
         {
             return false;
         }
 
-        for (Reserva reserva : datos.getReservas())
+        if (!reservaDAO.buscarPorCliente(idCliente).isEmpty())
         {
-            if (reserva.getCliente() == cliente)
-            {
-                return false;
-            }
+            return false;
         }
 
-        return datos.eliminarCliente(cliente);
+        return clienteDAO.eliminar(idCliente);
     }
 
+    // Le forzamos el id al objeto por si la vista nos lo paso con otro distinto
     public boolean modificarCliente(int idCliente, Cliente nuevosDatos)
+            throws DAOException
     {
-        Cliente cliente = buscarClientePorId(idCliente);
+        nuevosDatos.setIdCliente(idCliente);
 
-        if(cliente != null)
-        {
-            cliente.setNombre(nuevosDatos.getNombre());
-            cliente.setApellido(nuevosDatos.getApellido());
-            cliente.setTelefono(nuevosDatos.getTelefono());
-            cliente.setEmail(nuevosDatos.getEmail());
-            cliente.setCodigoPostal(nuevosDatos.getCodigoPostal());
-            cliente.setTipoDocumento(nuevosDatos.getTipoDocumento());
-            cliente.setNumeroDocumento(nuevosDatos.getNumeroDocumento());
-
-            return true;
-        }
-        return false;
+        return clienteDAO.actualizar(nuevosDatos);
     }
 
     public List<Cliente> buscarClientePorNombreApellido(String texto)
+            throws DAOException
     {
-        List<Cliente> encontrados = new ArrayList<>();
-
-        for(Cliente cliente : datos.getClientes())
-        {
-            if(cliente.getNombre().equalsIgnoreCase(texto) || cliente.getApellido().equalsIgnoreCase(texto))
-            {
-                encontrados.add(cliente);
-            }
-        }
-        return encontrados;
+        return clienteDAO.buscarPorNombreApellido(texto);
     }
 }

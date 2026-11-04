@@ -2,6 +2,7 @@ package dbsuite.vista;
 
 import dbsuite.controlador.Controlador;
 import dbsuite.modelo.*;
+import dbsuite.modelo.dao.DAOException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -50,29 +51,46 @@ public class MenuReservas
                     "Selecciona una opción: "
             );
 
-            switch (opcion)
+            try
             {
-                case 1 -> listarReservas();
-                case 2 -> buscarReservaPorId();
-                case 3 -> crearReserva();
-                case 4 -> modificarReserva();
-                case 5 -> cancelarReserva();
-                case 6 -> buscarPorCliente();
-                case 7 -> buscarPorHotel();
-                case 8 -> buscarPorFechaEntrada();
-                case 9 -> buscarPorFechaSalida();
-                case 10 -> buscarPorEstado();
-                case 0 -> { }
-
-                default ->
-                        System.out.println("Opción no válida.");
+                ejecutarOpcion(opcion);
+            }
+            catch (DAOException e)
+            {
+                System.out.println(
+                        "Error de base de datos: " + e.getMessage()
+                );
             }
 
         } while (opcion != 0);
     }
 
 
-    private void listarReservas()
+    // Sacamos el switch aqui para tener un solo try catch en el bucle de arriba ya que si no habria
+    // que repetirlo en cada opcion
+    private void ejecutarOpcion(int opcion) throws DAOException
+    {
+        switch (opcion)
+        {
+            case 1 -> listarReservas();
+            case 2 -> buscarReservaPorId();
+            case 3 -> crearReserva();
+            case 4 -> modificarReserva();
+            case 5 -> cancelarReserva();
+            case 6 -> buscarPorCliente();
+            case 7 -> buscarPorHotel();
+            case 8 -> buscarPorFechaEntrada();
+            case 9 -> buscarPorFechaSalida();
+            case 10 -> buscarPorEstado();
+            case 0 -> { }
+
+            default ->
+                    System.out.println("Opción no válida.");
+        }
+    }
+
+
+    private void listarReservas() throws DAOException
     {
         mostrarReservas(
                 controlador.listarReservas()
@@ -80,7 +98,7 @@ public class MenuReservas
     }
 
 
-    private void buscarReservaPorId()
+    private void buscarReservaPorId() throws DAOException
     {
         int idReserva = entrada.leerEntero(
                 "ID de la reserva: "
@@ -102,21 +120,8 @@ public class MenuReservas
     }
 
 
-    private void crearReserva()
+    private void crearReserva() throws DAOException
     {
-        int idReserva = entrada.leerEntero(
-                "ID de la nueva reserva: "
-        );
-
-        if (controlador.buscarReservaPorId(idReserva) != null)
-        {
-            System.out.println(
-                    "Ya existe una reserva con ese ID."
-            );
-
-            return;
-        }
-
         Cliente cliente = seleccionarCliente();
 
         if (cliente == null)
@@ -173,9 +178,8 @@ public class MenuReservas
 
         try
         {
-            boolean creada =
+            Reserva reserva =
                     controlador.crearReserva(
-                            idReserva,
                             cliente,
                             hotel,
                             fechaEntrada,
@@ -184,21 +188,14 @@ public class MenuReservas
                             habitaciones
                     );
 
-            if (creada)
+            if (reserva != null)
             {
                 System.out.println(
-                        "Reserva creada correctamente."
+                        "Reserva creada correctamente con el ID "
+                                + reserva.getIdReserva() + "."
                 );
 
-                Reserva reserva =
-                        controlador.buscarReservaPorId(
-                                idReserva
-                        );
-
-                if (reserva != null)
-                {
-                    mostrarReserva(reserva);
-                }
+                mostrarReserva(reserva);
             }
             else
             {
@@ -217,7 +214,7 @@ public class MenuReservas
     }
 
 
-    private void modificarReserva()
+    private void modificarReserva() throws DAOException
     {
         int idReserva = entrada.leerEntero(
                 "ID de la reserva a modificar: "
@@ -335,7 +332,7 @@ public class MenuReservas
     }
 
 
-    private void cancelarReserva()
+    private void cancelarReserva() throws DAOException
     {
         int idReserva = entrada.leerEntero(
                 "ID de la reserva a cancelar: "
@@ -370,7 +367,7 @@ public class MenuReservas
     }
 
 
-    private void buscarPorCliente()
+    private void buscarPorCliente() throws DAOException
     {
         Cliente cliente = seleccionarCliente();
 
@@ -388,7 +385,7 @@ public class MenuReservas
     }
 
 
-    private void buscarPorHotel()
+    private void buscarPorHotel() throws DAOException
     {
         Hotel hotel = seleccionarHotel();
 
@@ -406,7 +403,7 @@ public class MenuReservas
     }
 
 
-    private void buscarPorFechaEntrada()
+    private void buscarPorFechaEntrada() throws DAOException
     {
         LocalDate fecha =
                 entrada.leerFecha(
@@ -421,7 +418,7 @@ public class MenuReservas
     }
 
 
-    private void buscarPorFechaSalida()
+    private void buscarPorFechaSalida() throws DAOException
     {
         LocalDate fecha =
                 entrada.leerFecha(
@@ -436,7 +433,7 @@ public class MenuReservas
     }
 
 
-    private void buscarPorEstado()
+    private void buscarPorEstado() throws DAOException
     {
         EstadoReserva estado =
                 seleccionarEstado();
@@ -454,7 +451,7 @@ public class MenuReservas
     }
 
 
-    private Cliente seleccionarCliente()
+    private Cliente seleccionarCliente() throws DAOException
     {
         List<Cliente> clientes =
                 controlador.listarClientes();
@@ -497,7 +494,7 @@ public class MenuReservas
     }
 
 
-    private Hotel seleccionarHotel()
+    private Hotel seleccionarHotel() throws DAOException
     {
         List<Hotel> hoteles =
                 controlador.listarHoteles();
@@ -544,6 +541,7 @@ public class MenuReservas
             Hotel hotel,
             LocalDate fechaEntrada,
             LocalDate fechaSalida)
+            throws DAOException
     {
         List<Habitacion> disponibles =
                 controlador.buscarHabitacionesDisponibles(

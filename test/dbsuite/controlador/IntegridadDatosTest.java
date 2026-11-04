@@ -1,6 +1,7 @@
 package dbsuite.controlador;
 
 import dbsuite.modelo.*;
+import dbsuite.modelo.dao.DAOException;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -13,26 +14,13 @@ class IntegridadDatosTest
     @Test
     void lasColeccionesPublicasSonDeSoloLectura()
     {
-        Datos datos = new Datos();
-        Cliente cliente = crearCliente();
         Hotel hotel = crearHotel();
         Habitacion habitacion = crearHabitacion();
-        Reserva reserva = crearReserva(cliente, hotel, habitacion);
+        Reserva reserva = crearReserva(crearCliente(), hotel, habitacion);
 
-        datos.agregarCliente(cliente);
-        datos.agregarHotel(hotel);
-        datos.agregarReserva(reserva);
         hotel.agregarHabitacion(habitacion);
 
         assertAll(
-                () -> assertThrows(
-                        UnsupportedOperationException.class,
-                        () -> datos.getClientes().clear()
-                ),
-                () -> assertThrows(
-                        UnsupportedOperationException.class,
-                        () -> datos.getReservas().clear()
-                ),
                 () -> assertThrows(
                         UnsupportedOperationException.class,
                         () -> hotel.getHabitaciones().clear()
@@ -45,23 +33,26 @@ class IntegridadDatosTest
     }
 
     @Test
-    void noEliminaEntidadesReferenciadasPorUnaReserva()
+    void noEliminaEntidadesReferenciadasPorUnaReserva() throws DAOException
     {
-        Datos datos = new Datos();
+        ClienteDAOEnMemoria clienteDAO = new ClienteDAOEnMemoria();
+        ReservaDAOEnMemoria reservaDAO = new ReservaDAOEnMemoria();
+        HabitacionDAOEnMemoria habitacionDAO =
+                new HabitacionDAOEnMemoria(reservaDAO.getReservas());
+
         Cliente cliente = crearCliente();
+        clienteDAO.insertar(cliente);
+
         Hotel hotel = crearHotel();
         Habitacion habitacion = crearHabitacion();
-        Reserva reserva = crearReserva(cliente, hotel, habitacion);
-
-        datos.agregarCliente(cliente);
-        datos.agregarHotel(hotel);
-        datos.agregarReserva(reserva);
         hotel.agregarHabitacion(habitacion);
 
+        reservaDAO.agregar(crearReserva(cliente, hotel, habitacion));
+
         ClienteController clienteController =
-                new ClienteController(datos);
+                new ClienteController(clienteDAO, reservaDAO);
         HabitacionController habitacionController =
-                new HabitacionController(datos);
+                new HabitacionController(habitacionDAO, reservaDAO);
 
         assertFalse(clienteController.eliminarCliente(cliente.getIdCliente()));
         assertFalse(habitacionController.eliminarHabitacion(
@@ -76,21 +67,24 @@ class IntegridadDatosTest
     }
 
     @Test
-    void eliminaEntidadesSinReferencias()
+    void eliminaEntidadesSinReferencias() throws DAOException
     {
-        Datos datos = new Datos();
+        ClienteDAOEnMemoria clienteDAO = new ClienteDAOEnMemoria();
+        ReservaDAOEnMemoria reservaDAO = new ReservaDAOEnMemoria();
+        HabitacionDAOEnMemoria habitacionDAO =
+                new HabitacionDAOEnMemoria(reservaDAO.getReservas());
+
         Cliente cliente = crearCliente();
+        clienteDAO.insertar(cliente);
+
         Hotel hotel = crearHotel();
         Habitacion habitacion = crearHabitacion();
-
-        datos.agregarCliente(cliente);
-        datos.agregarHotel(hotel);
         hotel.agregarHabitacion(habitacion);
 
         ClienteController clienteController =
-                new ClienteController(datos);
+                new ClienteController(clienteDAO, reservaDAO);
         HabitacionController habitacionController =
-                new HabitacionController(datos);
+                new HabitacionController(habitacionDAO, reservaDAO);
 
         assertTrue(clienteController.eliminarCliente(cliente.getIdCliente()));
         assertTrue(habitacionController.eliminarHabitacion(
@@ -103,14 +97,9 @@ class IntegridadDatosTest
     private Cliente crearCliente()
     {
         return new Cliente(
-                1,
-                "Leonhard",
-                "Euler",
-                "123456789",
-                "euler@test.com",
-                "07001",
-                TipoDocumento.DNI,
-                "12345678A"
+                0, "Leonhard", "Euler", "123456789",
+                "euler@test.com", "07001",
+                TipoDocumento.DNI, "12345678A"
         );
     }
 
@@ -130,14 +119,10 @@ class IntegridadDatosTest
             Habitacion habitacion)
     {
         Reserva reserva = new Reserva(
-                1,
-                cliente,
-                hotel,
+                1, cliente, hotel,
                 LocalDate.of(2026, 11, 10),
                 LocalDate.of(2026, 11, 13),
-                2,
-                300.0,
-                EstadoReserva.CONFIRMADA
+                2, 300.0, EstadoReserva.CONFIRMADA
         );
         reserva.setHabitaciones(List.of(habitacion));
         return reserva;

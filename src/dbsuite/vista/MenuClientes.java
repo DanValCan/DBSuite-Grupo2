@@ -3,6 +3,7 @@ package dbsuite.vista;
 import dbsuite.controlador.Controlador;
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.TipoDocumento;
+import dbsuite.modelo.dao.DAOException;
 
 import java.util.List;
 import java.util.Scanner;
@@ -25,7 +26,7 @@ public class MenuClientes
         do
         {
             System.out.println("""
-                    
+
                     ╭───────────────────────────────╮
                     │      GESTIÓN DE CLIENTES      │
                     ╰───────────────────────────────╯
@@ -46,23 +47,39 @@ public class MenuClientes
                     "Selecciona una opción: "
             );
 
-            switch (opcion)
+            try
             {
-                case 1 -> listarClientes();
-                case 2 -> buscarClientePorId();
-                case 3 -> buscarClientePorNombreApellido();
-                case 4 -> agregarCliente();
-                case 5 -> modificarCliente();
-                case 6 -> eliminarCliente();
-                case 0 -> { }
-                default ->
-                        System.out.println("Opción no válida.");
+                ejecutarOpcion(opcion);
+            }
+            catch (DAOException e)
+            {
+                System.out.println(
+                        "Error de base de datos: " + e.getMessage()
+                );
             }
 
         } while (opcion != 0);
     }
 
-    private void listarClientes()
+    // Sacamos el switch aqui para tener un solo try catch en el bucle de arriba ya que si no habria
+    // que repetirlo en cada opcion
+    private void ejecutarOpcion(int opcion) throws DAOException
+    {
+        switch (opcion)
+        {
+            case 1 -> listarClientes();
+            case 2 -> buscarClientePorId();
+            case 3 -> buscarClientePorNombreApellido();
+            case 4 -> agregarCliente();
+            case 5 -> modificarCliente();
+            case 6 -> eliminarCliente();
+            case 0 -> { }
+            default ->
+                    System.out.println("Opción no válida.");
+        }
+    }
+
+    private void listarClientes() throws DAOException
     {
         List<Cliente> clientes =
                 controlador.listarClientes();
@@ -79,7 +96,7 @@ public class MenuClientes
         clientes.forEach(System.out::println);
     }
 
-    private void buscarClientePorId()
+    private void buscarClientePorId() throws DAOException
     {
         int id = entrada.leerEntero(
                 "ID del cliente: "
@@ -100,7 +117,7 @@ public class MenuClientes
         System.out.println(cliente);
     }
 
-    private void buscarClientePorNombreApellido()
+    private void buscarClientePorNombreApellido() throws DAOException
     {
         String texto = entrada.leerTexto(
                 "Nombre o apellido: "
@@ -123,12 +140,8 @@ public class MenuClientes
         clientes.forEach(System.out::println);
     }
 
-    private void agregarCliente()
+    private void agregarCliente() throws DAOException
     {
-        int id = entrada.leerEntero(
-                "ID: "
-        );
-
         String nombre = entrada.leerTexto(
                 "Nombre: "
         );
@@ -157,7 +170,7 @@ public class MenuClientes
         );
 
         Cliente cliente = new Cliente(
-                id,
+                0,
                 nombre,
                 apellido,
                 telefono,
@@ -170,18 +183,19 @@ public class MenuClientes
         if (controlador.agregarCliente(cliente))
         {
             System.out.println(
-                    "Cliente añadido correctamente."
+                    "Cliente añadido correctamente con el ID "
+                            + cliente.getIdCliente() + "."
             );
         }
         else
         {
             System.out.println(
-                    "Ya existe un cliente con el ID " + id + "."
+                    "No se pudo añadir el cliente."
             );
         }
     }
 
-    private void modificarCliente()
+    private void modificarCliente() throws DAOException
     {
         int id = entrada.leerEntero(
                 "ID del cliente a modificar: "
@@ -257,7 +271,7 @@ public class MenuClientes
         }
     }
 
-    private void eliminarCliente()
+    private void eliminarCliente() throws DAOException
     {
         int id = entrada.leerEntero(
                 "ID del cliente a eliminar: "
@@ -275,7 +289,7 @@ public class MenuClientes
         else
         {
             System.out.println(
-                    "Cliente no encontrado."
+                    "No se pudo eliminar: el cliente no existe o tiene reservas."
             );
         }
     }
@@ -285,7 +299,7 @@ public class MenuClientes
         while (true)
         {
             System.out.println("""
-                    
+
                     Tipo de documento:
                     1. DNI
                     2. NIE

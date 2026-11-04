@@ -1,18 +1,18 @@
 package dbsuite.controlador;
 
 import dbsuite.modelo.*;
+import dbsuite.modelo.dao.DAOException;
+import dbsuite.modelo.dao.DAOFactory;
 
 import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Fachada de la aplicación: coordina los controladores que comparten el mismo
- * almacén de datos en memoria.
+ * Fachada de la aplicación: coordina los controladores, que acceden a los
+ * datos a través de los DAO entregados por la factoría.
  */
 public class Controlador
 {
-    private Datos datos;
-
     private ClienteController clienteController;
     private HotelController hotelController;
     private HabitacionController habitacionController;
@@ -20,75 +20,95 @@ public class Controlador
 
     public Controlador()
     {
-        datos = new Datos();
+        // Esta es la unica linea de todo el programa que elige la base de datos asi que para cambiar de
+        // motor solo habria que tocarla a ella
+        DAOFactory fabrica = DAOFactory.getDAOFactory(DAOFactory.MYSQL);
 
-        clienteController = new ClienteController(datos);
-        hotelController = new HotelController(datos);
-        habitacionController = new HabitacionController(datos);
-        reservaController = new ReservaController(datos);
+        // Les pasamos los DAO ya hechos en vez de que se los fabriquen ellos ya que asi en los tests les
+        // podemos dar unos falsos
+        clienteController = new ClienteController(
+                fabrica.getClienteDAO(),
+                fabrica.getReservaDAO()
+        );
+
+        hotelController = new HotelController(
+                fabrica.getHotelDAO()
+        );
+
+        habitacionController = new HabitacionController(
+                fabrica.getHabitacionDAO(),
+                fabrica.getReservaDAO()
+        );
+
+        reservaController = new ReservaController(
+                fabrica.getReservaDAO(),
+                fabrica.getClienteDAO(),
+                fabrica.getHotelDAO(),
+                habitacionController
+        );
     }
 
-    public List<Cliente> listarClientes()
+    public List<Cliente> listarClientes() throws DAOException
     {
         return clienteController.listarClientes();
     }
 
-    public Cliente buscarClientePorId(int idCliente)
+    public Cliente buscarClientePorId(int idCliente) throws DAOException
     {
         return clienteController.buscarClientePorId(idCliente);
     }
 
-    public List<Cliente> buscarClientePorNombreApellido(String texto)
+    public List<Cliente> buscarClientePorNombreApellido(String texto) throws DAOException
     {
         return clienteController.buscarClientePorNombreApellido(texto);
     }
 
-    public boolean agregarCliente(Cliente cliente)
+    public boolean agregarCliente(Cliente cliente) throws DAOException
     {
         return clienteController.agregarCliente(cliente);
     }
 
-    public boolean modificarCliente(int idCliente, Cliente nuevosDatos)
+    public boolean modificarCliente(int idCliente, Cliente nuevosDatos) throws DAOException
     {
         return clienteController.modificarCliente(idCliente, nuevosDatos);
     }
 
-    public boolean eliminarCliente(int idCliente)
+    public boolean eliminarCliente(int idCliente) throws DAOException
     {
         return clienteController.eliminarCliente(idCliente);
     }
 
-    public List<Hotel> listarHoteles()
+    public List<Hotel> listarHoteles() throws DAOException
     {
         return hotelController.listarHoteles();
     }
 
-    public Hotel buscarHotelPorId(int idHotel)
+    public Hotel buscarHotelPorId(int idHotel) throws DAOException
     {
         return hotelController.buscarHotelPorId(idHotel);
     }
 
-    public List<Hotel> buscarHotelesPorCiudad(String ciudad)
+    public List<Hotel> buscarHotelesPorCiudad(String ciudad) throws DAOException
     {
         return hotelController.buscarHotelesPorCiudad(ciudad);
     }
 
-    public void agregarHotel(Hotel hotel)
+    public void agregarHotel(Hotel hotel) throws DAOException
     {
         hotelController.agregarHotel(hotel);
     }
 
-    public List<Habitacion> listarHabitaciones(Hotel hotel)
+    public List<Habitacion> listarHabitaciones(Hotel hotel) throws DAOException
     {
         return habitacionController.listarHabitaciones(hotel);
     }
 
-    public void agregarHabitacion(Hotel hotel, Habitacion habitacion)
+    public void agregarHabitacion(Hotel hotel, Habitacion habitacion) throws DAOException
     {
         habitacionController.agregarHabitacion(hotel, habitacion);
     }
 
-    public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion)
+    public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion) throws DAOException
     {
         return habitacionController.buscarHabitacionPorId(
                 hotel,
@@ -96,7 +116,7 @@ public class Controlador
         );
     }
 
-    public boolean eliminarHabitacion(Hotel hotel, int idHabitacion)
+    public boolean eliminarHabitacion(Hotel hotel, int idHabitacion) throws DAOException
     {
         return habitacionController.eliminarHabitacion(
                 hotel,
@@ -107,6 +127,7 @@ public class Controlador
     public List<Habitacion> filtrarHabitacionesPorCapacidad(
             Hotel hotel,
             int numeroPersonas)
+            throws DAOException
     {
         return habitacionController.filtrarHabitacionesPorCapacidad(
                 hotel,
@@ -118,6 +139,7 @@ public class Controlador
             Hotel hotel,
             LocalDate fechaEntrada,
             LocalDate fechaSalida)
+            throws DAOException
     {
         return habitacionController.buscarHabitacionesDisponibles(
                 hotel,
@@ -130,6 +152,7 @@ public class Controlador
             Hotel hotel,
             LocalDate fechaEntrada,
             LocalDate fechaSalida)
+            throws DAOException
     {
         return habitacionController.contarHabitacionesDisponibles(
                 hotel,
@@ -141,6 +164,7 @@ public class Controlador
     public List<Habitacion> filtrarHabitacionesPorTipo(
             Hotel hotel,
             Class<? extends Habitacion> tipo)
+            throws DAOException
     {
         return habitacionController.filtrarHabitacionesPorTipo(
                 hotel,
@@ -153,6 +177,7 @@ public class Controlador
             LocalDate fechaEntrada,
             LocalDate fechaSalida,
             Class<? extends Habitacion> tipo)
+            throws DAOException
     {
         return habitacionController.buscarHabitacionesDisponiblesPorTipo(
                 hotel,
@@ -162,18 +187,17 @@ public class Controlador
         );
     }
 
-    public List<Reserva> listarReservas()
+    public List<Reserva> listarReservas() throws DAOException
     {
         return reservaController.listarReservas();
     }
 
-    public Reserva buscarReservaPorId(int idReserva)
+    public Reserva buscarReservaPorId(int idReserva) throws DAOException
     {
         return reservaController.buscarReservaPorId(idReserva);
     }
 
-    public boolean crearReserva(
-            int idReserva,
+    public Reserva crearReserva(
             Cliente cliente,
             Hotel hotel,
             LocalDate fechaEntrada,
@@ -181,10 +205,10 @@ public class Controlador
             int numeroPersonas,
             List<Habitacion> habitaciones)
             throws FechaReservaInvalidaException,
-            HabitacionNoDisponibleException
+            HabitacionNoDisponibleException,
+            DAOException
     {
         return reservaController.crearReserva(
-                idReserva,
                 cliente,
                 hotel,
                 fechaEntrada,
@@ -195,7 +219,7 @@ public class Controlador
     }
 
     public boolean cancelarReserva(int idReserva)
-            throws ReservaNoEncontradaException
+            throws ReservaNoEncontradaException, DAOException
     {
         return reservaController.cancelarReserva(idReserva);
     }
@@ -205,7 +229,8 @@ public class Controlador
             Reserva nuevosDatos)
             throws ReservaNoEncontradaException,
             FechaReservaInvalidaException,
-            HabitacionNoDisponibleException
+            HabitacionNoDisponibleException,
+            DAOException
     {
         return reservaController.modificarReserva(
                 idReserva,
@@ -213,18 +238,19 @@ public class Controlador
         );
     }
 
-    public List<Reserva> buscarReservasPorCliente(int idCliente)
+    public List<Reserva> buscarReservasPorCliente(int idCliente) throws DAOException
     {
         return reservaController.buscarReservasPorCliente(idCliente);
     }
 
-    public List<Reserva> buscarReservasPorHotel(int idHotel)
+    public List<Reserva> buscarReservasPorHotel(int idHotel) throws DAOException
     {
         return reservaController.buscarReservasPorHotel(idHotel);
     }
 
     public List<Reserva> buscarReservasPorFechaEntrada(
             LocalDate fechaEntrada)
+            throws DAOException
     {
         return reservaController.buscarReservasPorFechaEntrada(
                 fechaEntrada
@@ -233,6 +259,7 @@ public class Controlador
 
     public List<Reserva> buscarReservasPorFechaSalida(
             LocalDate fechaSalida)
+            throws DAOException
     {
         return reservaController.buscarReservasPorFechaSalida(
                 fechaSalida
@@ -241,6 +268,7 @@ public class Controlador
 
     public List<Reserva> buscarReservasPorEstado(
             EstadoReserva estado)
+            throws DAOException
     {
         return reservaController.buscarReservasPorEstado(
                 estado

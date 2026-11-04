@@ -1,43 +1,56 @@
 package dbsuite.controlador;
 
-import dbsuite.modelo.*;
+import dbsuite.modelo.Cliente;
+import dbsuite.modelo.EstadoReserva;
+import dbsuite.modelo.FechaReservaInvalidaException;
+import dbsuite.modelo.Habitacion;
+import dbsuite.modelo.HabitacionNoDisponibleException;
+import dbsuite.modelo.Hotel;
+import dbsuite.modelo.Reserva;
+import dbsuite.modelo.ReservaNoEncontradaException;
+import dbsuite.modelo.dao.ClienteDAO;
+import dbsuite.modelo.dao.DAOException;
+import dbsuite.modelo.dao.HotelDAO;
+import dbsuite.modelo.dao.ReservaDAO;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 public class ReservaController
 {
-    private Datos datos;
-    private HabitacionController habitacionController;
+    private final ReservaDAO reservaDAO;
+    private final ClienteDAO clienteDAO;
+    private final HotelDAO hotelDAO;
+    private final HabitacionController habitacionController;
 
-    public ReservaController(Datos datos)
+    // Recibe cuatro cosas ya que una reserva toca clientes hoteles y habitaciones y necesita comprobar
+    // que todo existe
+    public ReservaController(
+            ReservaDAO reservaDAO,
+            ClienteDAO clienteDAO,
+            HotelDAO hotelDAO,
+            HabitacionController habitacionController)
     {
-        this.datos = datos;
-        this.habitacionController = new HabitacionController(datos);
+        this.reservaDAO = reservaDAO;
+        this.clienteDAO = clienteDAO;
+        this.hotelDAO = hotelDAO;
+        this.habitacionController = habitacionController;
     }
 
-    public List<Reserva> listarReservas()
+    public List<Reserva> listarReservas() throws DAOException
     {
-        return datos.getReservas();
+        return reservaDAO.listar();
     }
 
-    public Reserva buscarReservaPorId(int idReserva)
+    public Reserva buscarReservaPorId(int idReserva) throws DAOException
     {
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getIdReserva() == idReserva)
-            {
-                return reserva;
-            }
-        }
-
-        return null;
+        return reservaDAO.buscarPorId(idReserva);
     }
 
+    // Logica pura que ni toca la base ni lanza DAOException y por eso es la mas facil de testear
     public double calcularImporte(
             LocalDate fechaEntrada,
             LocalDate fechaSalida,
@@ -65,8 +78,8 @@ public class ReservaController
         return fechaSalida.isAfter(fechaEntrada);
     }
 
-    public boolean crearReserva(
-            int idReserva,
+    // Valida todo antes de insertar y devuelve la reserva ya con el id que le ha puesto MySQL
+    public Reserva crearReserva(
             Cliente cliente,
             Hotel hotel,
             LocalDate fechaEntrada,
@@ -74,44 +87,40 @@ public class ReservaController
             int numeroPersonas,
             List<Habitacion> habitaciones)
             throws FechaReservaInvalidaException,
-            HabitacionNoDisponibleException
+            HabitacionNoDisponibleException,
+            DAOException
     {
-        if (buscarReservaPorId(idReserva) != null)
-        {
-            return false;
-        }
-
         if (numeroPersonas <= 0)
         {
-            return false;
+            return null;
         }
 
         if (cliente == null || hotel == null)
         {
-            return false;
+            return null;
         }
 
-        if (!datos.getClientes().contains(cliente)
-                || !datos.getHoteles().contains(hotel))
+        if (clienteDAO.buscarPorId(cliente.getIdCliente()) == null
+                || hotelDAO.buscarPorId(hotel.getIdHotel()) == null)
         {
-            return false;
+            return null;
         }
 
         if (habitaciones == null
                 || habitaciones.isEmpty()
                 || hayHabitacionesNulas(habitaciones))
         {
-            return false;
+            return null;
         }
 
         if (hayHabitacionesDuplicadas(habitaciones))
         {
-            return false;
+            return null;
         }
 
         if (!validarCapacidad(habitaciones, numeroPersonas))
         {
-            return false;
+            return null;
         }
 
         if (fechaEntrada == null || fechaSalida == null)
@@ -133,9 +142,9 @@ public class ReservaController
 
         for (Habitacion habitacion : habitaciones)
         {
-            if (habitacion.getHotel() != hotel)
+            if (!perteneceAlHotel(habitacion, hotel))
             {
-                return false;
+                return null;
             }
 
             if (!habitacionController.estaHabitacionDisponible(
@@ -158,7 +167,7 @@ public class ReservaController
         );
 
         Reserva reserva = new Reserva(
-                idReserva,
+                0,
                 cliente,
                 hotel,
                 fechaEntrada,
@@ -170,15 +179,17 @@ public class ReservaController
 
         reserva.setHabitaciones(habitaciones);
 
-        datos.agregarReserva(reserva);
+        reservaDAO.insertar(reserva);
 
-        return true;
+        return reserva;
     }
 
+    // Cancelar cambia el estado y si ya estaba cancelada devuelve false para no hacer lo mismo dos
+    // veces
     public boolean cancelarReserva(int idReserva)
-            throws ReservaNoEncontradaException
+            throws ReservaNoEncontradaException, DAOException
     {
-        Reserva reserva = buscarReservaPorId(idReserva);
+        Reserva reserva = reservaDAO.buscarPorId(idReserva);
 
         if (reserva == null)
         {
@@ -193,19 +204,20 @@ public class ReservaController
             return false;
         }
 
-        reserva.setEstado(EstadoReserva.CANCELADA);
-
-        return true;
+        return reservaDAO.cancelar(idReserva);
     }
 
+    // Al comprobar disponibilidad le pasamos el id para que la reserva no choque consigo misma al
+    // cambiarle las fechas
     public boolean modificarReserva(
             int idReserva,
             Reserva nuevosDatos)
             throws ReservaNoEncontradaException,
             FechaReservaInvalidaException,
-            HabitacionNoDisponibleException
+            HabitacionNoDisponibleException,
+            DAOException
     {
-        Reserva reserva = buscarReservaPorId(idReserva);
+        Reserva reserva = reservaDAO.buscarPorId(idReserva);
 
         if (reserva == null)
         {
@@ -231,8 +243,8 @@ public class ReservaController
             return false;
         }
 
-        if (!datos.getClientes().contains(nuevosDatos.getCliente())
-                || !datos.getHoteles().contains(nuevosDatos.getHotel()))
+        if (clienteDAO.buscarPorId(nuevosDatos.getCliente().getIdCliente()) == null
+                || hotelDAO.buscarPorId(nuevosDatos.getHotel().getIdHotel()) == null)
         {
             return false;
         }
@@ -281,8 +293,7 @@ public class ReservaController
         for (Habitacion habitacion
                 : nuevosDatos.getHabitaciones())
         {
-            if (habitacion.getHotel()
-                    != nuevosDatos.getHotel())
+            if (!perteneceAlHotel(habitacion, nuevosDatos.getHotel()))
             {
                 return false;
             }
@@ -307,115 +318,49 @@ public class ReservaController
                 nuevosDatos.getHabitaciones()
         );
 
-        reserva.setCliente(
-                nuevosDatos.getCliente()
-        );
+        nuevosDatos.setIdReserva(idReserva);
+        nuevosDatos.setImporteTotal(nuevoImporte);
+        nuevosDatos.setEstado(reserva.getEstado());
 
-        reserva.setHotel(
-                nuevosDatos.getHotel()
-        );
-
-        reserva.setFechaEntrada(
-                nuevosDatos.getFechaEntrada()
-        );
-
-        reserva.setFechaSalida(
-                nuevosDatos.getFechaSalida()
-        );
-
-        reserva.setNumeroPersonas(
-                nuevosDatos.getNumeroPersonas()
-        );
-
-        reserva.setHabitaciones(
-                nuevosDatos.getHabitaciones()
-        );
-
-        reserva.setImporteTotal(nuevoImporte);
-
-        return true;
+        return reservaDAO.actualizar(nuevosDatos);
     }
 
-    public List<Reserva> buscarReservasPorCliente(
-            int idCliente)
+    public List<Reserva> buscarReservasPorCliente(int idCliente)
+            throws DAOException
     {
-        List<Reserva> encontradas = new ArrayList<>();
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getCliente().getIdCliente()
-                    == idCliente)
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+        return reservaDAO.buscarPorCliente(idCliente);
     }
 
-    public List<Reserva> buscarReservasPorHotel(
-            int idHotel)
+    public List<Reserva> buscarReservasPorHotel(int idHotel)
+            throws DAOException
     {
-        List<Reserva> encontradas = new ArrayList<>();
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getHotel().getIdHotel()
-                    == idHotel)
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+        return reservaDAO.buscarPorHotel(idHotel);
     }
 
-    public List<Reserva> buscarReservasPorFechaEntrada(
-            LocalDate fechaEntrada)
+    public List<Reserva> buscarReservasPorFechaEntrada(LocalDate fechaEntrada)
+            throws DAOException
     {
-        List<Reserva> encontradas = new ArrayList<>();
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getFechaEntrada().equals(fechaEntrada))
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+        return reservaDAO.buscarPorFechaEntrada(fechaEntrada);
     }
 
-    public List<Reserva> buscarReservasPorFechaSalida(
-            LocalDate fechaSalida)
+    public List<Reserva> buscarReservasPorFechaSalida(LocalDate fechaSalida)
+            throws DAOException
     {
-        List<Reserva> encontradas = new ArrayList<>();
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getFechaSalida().equals(fechaSalida))
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+        return reservaDAO.buscarPorFechaSalida(fechaSalida);
     }
 
-    public List<Reserva> buscarReservasPorEstado(
-            EstadoReserva estado)
+    public List<Reserva> buscarReservasPorEstado(EstadoReserva estado)
+            throws DAOException
     {
-        List<Reserva> encontradas = new ArrayList<>();
+        return reservaDAO.buscarPorEstado(estado);
+    }
 
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getEstado() == estado)
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+    private boolean perteneceAlHotel(
+            Habitacion habitacion,
+            Hotel hotel)
+    {
+        return habitacion.getHotel() != null
+                && habitacion.getHotel().getIdHotel() == hotel.getIdHotel();
     }
 
     private boolean validarCapacidad(
