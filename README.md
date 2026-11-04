@@ -1,16 +1,16 @@
 # DBSuite - Sistema de Gestión Hotelera
 
-DBSuite es una aplicación de consola en Java diseñada para la gestión integral de reservas, clientes y servicios de una cadena hotelera. El proyecto implementa una arquitectura **MVC (Modelo-Vista-Controlador)** con persistencia en **MySQL** mediante JDBC y patrones de diseño como **DAO** y **Factory**.
+DBSuite es una aplicación de consola en Java diseñada para la gestión integral de reservas, clientes y servicios de una cadena hotelera.
+<br> El proyecto implementa una arquitectura **MVC (Modelo-Vista-Controlador)** con persistencia en **MySQL** mediante JDBC y patrones de diseño como **DAO** y **Factory**.
 
 ---
 
-## 🛠️ Tecnologías y Requisitos
-
-* **Lenguaje:** Java (JDK 17 o superior recomendado)
-* **Base de Datos:** MySQL Server 8.0+
-* **Conector:** MySQL Connector/J
-* **IDE Recomendado:** IntelliJ IDEA, Eclipse o VS Code
-* **Control de Versiones:** Git
+## 🙋 Autores
+* Daniel Valid Cano
+* Carlota Losada Hernandez
+* Oriol González García
+* Alvaro García Álvarez
+* Manuel Luis Fernández Delgado
 
 ---
 
