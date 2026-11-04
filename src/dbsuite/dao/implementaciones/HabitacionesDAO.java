@@ -285,8 +285,8 @@ public class HabitacionesDAO implements IHabitacionesDAO {
         try(Connection conexion = Conexion.conectar();
             PreparedStatement sentencia = conexion.prepareStatement(sql)){
             sentencia.setInt(1, idHotel);
-            sentencia.setString(2, fechaSalida);
-            sentencia.setString(3, fechaEntrada);
+            sentencia.setString(2, fSalida);
+            sentencia.setString(3, fEntrada);
 
             try(ResultSet resultado = sentencia.executeQuery()){
                 while(resultado.next()){

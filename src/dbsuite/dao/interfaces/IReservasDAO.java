@@ -1,8 +1,10 @@
 package dbsuite.dao.interfaces;
 
+import dbsuite.modelo.EstadoReserva;
 import dbsuite.modelo.Habitacion;
 import dbsuite.modelo.Reserva;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservasDAO {
@@ -12,4 +14,9 @@ public interface IReservasDAO {
     Reserva agregarReserva(Reserva reserva, List<Habitacion> habitaciones);
     List<Reserva> obtenerReservasPorCliente(int idCliente);
    Reserva modificarReserva(int idReserva, Reserva nuevosDatos, List<Habitacion> habitaciones);
+
+    List<Reserva> buscarReservasPorHotel(int idHotel);
+    List<Reserva> buscarReservasPorFechaEntrada(LocalDate fechaEntrada);
+    List<Reserva> buscarReservasPorFechaSalida(LocalDate fechaSalida);
+    List<Reserva> buscarReservasPorEstado(EstadoReserva estado);
 }

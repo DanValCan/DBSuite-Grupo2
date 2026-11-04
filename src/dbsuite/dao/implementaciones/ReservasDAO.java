@@ -1,5 +1,6 @@
 package dbsuite.dao.implementaciones;
 
+import com.mysql.cj.protocol.a.SqlDateValueEncoder;
 import dbsuite.dao.interfaces.IReservasDAO;
 import dbsuite.database.Conexion;
 import dbsuite.modelo.EstadoReserva;
@@ -255,4 +256,90 @@ public class ReservasDAO implements IReservasDAO {
             return null;
         }
     }
+
+    @Override
+    public List<Reserva> buscarReservasPorHotel(int idHotel){
+        String sql = "SELECT * FROM reservas WHERE idHotel = ?";
+        List<Reserva> reservas = new ArrayList<>();
+
+        try(Connection conexion = Conexion.conectar();
+        PreparedStatement sentencia = conexion.prepareStatement(sql)){
+            sentencia.setInt(1, idHotel);
+
+            try(ResultSet resultado = sentencia.executeQuery()){
+                while(resultado.next()){
+                    Reserva reserva = crearReserva(resultado);
+                    reservas.add(reserva);
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return reservas;
+    }
+
+    @Override
+    public List<Reserva> buscarReservasPorFechaEntrada(LocalDate fechaEntrada){
+        String sql = "SELECT * FROM reservas WHERE fechaEntrada = ?";
+        List<Reserva> reservas = new ArrayList<>();
+
+        try(Connection conexion = Conexion.conectar();
+            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+            sentencia.setObject(1, fechaEntrada);
+
+            try(ResultSet resultado = sentencia.executeQuery()){
+                while(resultado.next()){
+                    Reserva reserva = crearReserva(resultado);
+                    reservas.add(reserva);
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return reservas;
+    }
+
+    @Override
+    public List<Reserva> buscarReservasPorFechaSalida(LocalDate fechaSalida){
+        String sql = "SELECT * FROM reservas WHERE fechaSalida = ?";
+        List<Reserva> reservas = new ArrayList<>();
+
+        try(Connection conexion = Conexion.conectar();
+            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+            sentencia.setObject(1, fechaSalida);
+
+            try(ResultSet resultado = sentencia.executeQuery()){
+                while(resultado.next()){
+                    Reserva reserva = crearReserva(resultado);
+                    reservas.add(reserva);
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return reservas;
+    }
+
+    @Override
+    public List<Reserva> buscarReservasPorEstado(EstadoReserva estado) {
+        String sql = "SELECT * FROM reservas WHERE estadoReserva = ?";
+        List<Reserva> reservas = new ArrayList<>();
+
+        try (Connection conexion = Conexion.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setString(1, estado.name());
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
+                    Reserva reserva = crearReserva(resultado);
+                    reservas.add(reserva);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return reservas;
+    }
+
+
 }

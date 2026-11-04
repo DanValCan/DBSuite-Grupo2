@@ -220,81 +220,30 @@ public class ReservaController
         double nuevoImporte = calcularImporte(
                 nuevosDatos.getFechaEntrada(),
                 nuevosDatos.getFechaSalida(),
-                nuevosDatos.getHabitaciones()
+                habitaciones
         );
         nuevosDatos.setImporteTotal(nuevoImporte);
         return datos.modificarReserva(idReserva, nuevosDatos, habitaciones);
     }
 
-    public List<Reserva> buscarReservasPorCliente(
-            int idCliente)
-    {
+    public List<Reserva> buscarReservasPorCliente(int idCliente) {
         return datos.buscarReservasPorCliente(idCliente);
     }
 
-    public List<Reserva> buscarReservasPorHotel(
-            int idHotel)
-    {
-        List<Reserva> encontradas = new ArrayList<>();
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getHotel().getIdHotel()
-                    == idHotel)
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+    public List<Reserva> buscarReservasPorHotel(int idHotel) {
+        return datos.buscarReservasPorHotel(idHotel);
     }
 
-    public List<Reserva> buscarReservasPorFechaEntrada(
-            LocalDate fechaEntrada)
-    {
-        List<Reserva> encontradas = new ArrayList<>();
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getFechaEntrada().equals(fechaEntrada))
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+    public List<Reserva> buscarReservasPorFechaEntrada(LocalDate fechaEntrada) {
+        return datos.buscarReservasPorFechaEntrada(fechaEntrada);
     }
 
-    public List<Reserva> buscarReservasPorFechaSalida(
-            LocalDate fechaSalida)
-    {
-        List<Reserva> encontradas = new ArrayList<>();
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getFechaSalida().equals(fechaSalida))
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+    public List<Reserva> buscarReservasPorFechaSalida(LocalDate fechaSalida) {
+        return datos.buscarReservasPorFechaSalida(fechaSalida);
     }
 
-    public List<Reserva> buscarReservasPorEstado(
-            EstadoReserva estado)
-    {
-        List<Reserva> encontradas = new ArrayList<>();
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getEstado() == estado)
-            {
-                encontradas.add(reserva);
-            }
-        }
-
-        return encontradas;
+    public List<Reserva> buscarReservasPorEstado(EstadoReserva estado) {
+        return datos.buscarReservasPorEstado(estado);
     }
 
     private boolean validarCapacidad(
@@ -303,11 +252,9 @@ public class ReservaController
     {
         int capacidadTotal = 0;
 
-        for (Habitacion habitacion : habitaciones)
-        {
+        for (Habitacion habitacion : habitaciones) {
             capacidadTotal += habitacion.getCapacidad();
         }
-
         return capacidadTotal >= numeroPersonas;
     }
 

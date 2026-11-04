@@ -6,6 +6,7 @@ import dbsuite.dao.interfaces.IHabitacionesDAO;
 import dbsuite.dao.interfaces.IHotelesDAO;
 import dbsuite.dao.interfaces.IReservasDAO;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -122,5 +123,18 @@ public class Datos {
 
     public Reserva modificarReserva (int idReserva, Reserva nuevosDatos, List<Habitacion> habitaciones){
         return reservasDAO.modificarReserva(idReserva, nuevosDatos, habitaciones);
+    }
+
+    public List<Reserva> buscarReservasPorHotel(int idHotel){
+        return reservasDAO.buscarReservasPorHotel(idHotel);
+    }
+    public List<Reserva> buscarReservasPorFechaEntrada(LocalDate fechaEntrada){
+        return reservasDAO.buscarReservasPorFechaEntrada(fechaEntrada);
+    }
+    public List<Reserva> buscarReservasPorFechaSalida(LocalDate fechaSalida){
+        return reservasDAO.buscarReservasPorFechaSalida(fechaSalida);
+    }
+    public List<Reserva> buscarReservasPorEstado(EstadoReserva estado){
+        return reservasDAO.buscarReservasPorEstado(estado);
     }
 }
