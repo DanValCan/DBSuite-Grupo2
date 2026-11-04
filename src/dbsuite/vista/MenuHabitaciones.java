@@ -134,9 +134,7 @@ public class MenuHabitaciones
         );
         
         Habitacion habitacion =
-                controlador.buscarHabitacionPorId(
-                        idHabitacion
-                );
+                controlador.buscarHabitacionPorId(idHabitacion);
 
         if (habitacion == null)
         {

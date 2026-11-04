@@ -79,12 +79,12 @@ public class Controlador
     public void agregarHabitacion(Hotel hotel, Habitacion habitacion) {
         habitacionController.agregarHabitacion(hotel, habitacion);
     }
-    public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion) {
+    public Habitacion buscarHabitacionPorId(int idHabitacion) {
         return habitacionController.buscarHabitacionPorId(
                 idHabitacion
         );
     }
-    public boolean eliminarHabitacion(Hotel hotel, int idHabitacion) {
+    public boolean eliminarHabitacion(int idHabitacion) {
         return habitacionController.eliminarHabitacion(
                 idHabitacion
         );
