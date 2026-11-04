@@ -17,7 +17,7 @@
 - [x] Cliente
 - [x] Habitacion
 - [ ] Hotel -- revisar si necesito el array habitaciones
-- [ ] Reserva -- revisar si necesito el array habitaciones -- reservas definidas con CLIENTE no ID CLIENTE OJOOOO
+- [x] Reserva -- revisar si necesito el array habitaciones -- reservas definidas con CLIENTE no ID CLIENTE OJOOOO
 metodos para crear sin id hechos
 
 ojo reservas ya no tienen idHotel

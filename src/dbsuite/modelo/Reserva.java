@@ -2,15 +2,10 @@ package dbsuite.modelo;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
 
 public class Reserva
 {
     private int idCliente;
-    private List<Habitacion> habitaciones = new ArrayList<>(); //?
 
     private int idReserva;
     private LocalDate fechaEntrada;
@@ -54,12 +49,9 @@ public class Reserva
 
     private String formatearFechaEspana(LocalDate fecha) {
 
-        if (fecha == null) {
-            return "";
-        }
+        if (fecha == null) return "";
 
-        DateTimeFormatter formato =
-                DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         return fecha.format(formato);
     }
@@ -67,33 +59,13 @@ public class Reserva
     public int getIdCliente() {
         return idCliente;
     }
-
     public void setIdCliente(int idCliente) {
         this.idCliente = idCliente;
-    }
-
-
-    public List<Habitacion> getHabitaciones() {
-        return Collections.unmodifiableList(habitaciones);
-    }
-
-    public void setHabitaciones(List<Habitacion> habitaciones) {
-        List<Habitacion> nuevasHabitaciones =
-                new ArrayList<>(Objects.requireNonNull(habitaciones));
-
-        if (nuevasHabitaciones.contains(null)) {
-            throw new IllegalArgumentException(
-                    "La reserva no puede contener habitaciones nulas."
-            );
-        }
-
-        this.habitaciones = nuevasHabitaciones;
     }
 
     public int getIdReserva() {
         return idReserva;
     }
-
     public void setIdReserva(int idReserva) {
         this.idReserva = idReserva;
     }
@@ -101,7 +73,6 @@ public class Reserva
     public LocalDate getFechaEntrada() {
         return fechaEntrada;
     }
-
     public void setFechaEntrada(LocalDate fechaEntrada) {
         this.fechaEntrada = fechaEntrada;
     }
@@ -109,7 +80,6 @@ public class Reserva
     public LocalDate getFechaSalida() {
         return fechaSalida;
     }
-
     public void setFechaSalida(LocalDate fechaSalida) {
         this.fechaSalida = fechaSalida;
     }
@@ -117,7 +87,6 @@ public class Reserva
     public int getNumeroPersonas() {
         return numeroPersonas;
     }
-
     public void setNumeroPersonas(int numeroPersonas) {
         this.numeroPersonas = numeroPersonas;
     }
@@ -125,7 +94,6 @@ public class Reserva
     public double getImporteTotal() {
         return importeTotal;
     }
-
     public void setImporteTotal(double importeTotal) {
         this.importeTotal = importeTotal;
     }
@@ -133,7 +101,6 @@ public class Reserva
     public EstadoReserva getEstado() {
         return estado;
     }
-
     public void setEstado(EstadoReserva estado) {
         this.estado = estado;
     }
