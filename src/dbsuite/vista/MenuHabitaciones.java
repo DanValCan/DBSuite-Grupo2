@@ -452,7 +452,8 @@ public class MenuHabitaciones
                         playaPequena,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        hotel.getIdHotel()
                 );
             }
 
@@ -469,7 +470,8 @@ public class MenuHabitaciones
                         terraza,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        hotel.getIdHotel()
                 );
             }
 
@@ -486,7 +488,8 @@ public class MenuHabitaciones
                         twinBed,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        hotel.getIdHotel()
                 );
             }
 
