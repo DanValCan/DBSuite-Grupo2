@@ -107,16 +107,20 @@ public class Datos {
     }
     //RESERVAS
     public List<Reserva> buscarReservasPorCliente(int idCliente){
-        return reservasDAO.buscarReservasPorCliente(idCliente);
+        return reservasDAO.obtenerReservasPorCliente(idCliente);
     }
 
     public List<Reserva> getReservas() {
         return reservasDAO.getReservas();
     }
-    public boolean agregarReserva(Reserva reserva) {
-        return reservasDAO.agregarReserva(reserva);
+    public Reserva agregarReserva(Reserva reserva, List<Habitacion> habitaciones) {
+        return reservasDAO.agregarReserva(reserva, habitaciones);
     }
     public Reserva buscarReservaPorId(int idReserva){
         return reservasDAO.buscarReservaPorId(idReserva);
+    }
+
+    public Reserva modificarReserva (int idReserva, Reserva nuevosDatos, List<Habitacion> habitaciones){
+        return reservasDAO.modificarReserva(idReserva, nuevosDatos, habitaciones);
     }
 }

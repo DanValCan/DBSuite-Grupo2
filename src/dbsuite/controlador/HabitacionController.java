@@ -33,6 +33,10 @@ public class HabitacionController
     public List<Habitacion> filtrarHabitacionesPorCapacidad(Hotel hotel, int numeroPersonas) {
         return datos.obtenerHabitacionesCapacidad(hotel, numeroPersonas);
     }
+    public List<Habitacion> obtenerHabitacionesPorReserva(Reserva reserva){
+        return datos.obtenerHabitacionesPorReserva(reserva);
+    }
+
 
     /**
      * Comprueba la disponibilidad usando intervalos de estancia semiabiertos:

@@ -72,126 +72,59 @@ public class MenuReservas
     }
 
 
-    private void listarReservas()
-    {
-        mostrarReservas(
-                controlador.listarReservas()
-        );
+    private void listarReservas() {
+        mostrarReservas(controlador.listarReservas());
     }
 
+    private void buscarReservaPorId() {
+        int idReserva = entrada.leerEntero("ID de la reserva: ");
 
-    private void buscarReservaPorId()
-    {
-        int idReserva = entrada.leerEntero(
-                "ID de la reserva: "
-        );
-
-        Reserva reserva =
-                controlador.buscarReservaPorId(idReserva);
-
-        if (reserva == null)
-        {
-            System.out.println(
-                    "Reserva no encontrada."
-            );
-
+        Reserva reserva = controlador.buscarReservaPorId(idReserva);
+        if (reserva == null) {
+            System.out.println("Reserva no encontrada.");
             return;
         }
-
         mostrarReserva(reserva);
     }
 
-
-    private void crearReserva()
-    {
-        
+    private void crearReserva() {
         Cliente cliente = seleccionarCliente();
-
-        if (cliente == null)
-        {
-            return;
-        }
+        if (cliente == null) return;
 
         Hotel hotel = seleccionarHotel();
+        if (hotel == null) return;
 
-        if (hotel == null)
-        {
+        LocalDate fechaEntrada = entrada.leerFecha("Fecha de entrada (AAAA-MM-DD): ");
+        LocalDate fechaSalida = entrada.leerFecha("Fecha de salida (AAAA-MM-DD): ");
+
+        int numeroPersonas = entrada.leerEntero("Número de personas: ");
+        if (numeroPersonas <= 0) {
+            System.out.println("El número de personas debe ser mayor que 0.");
             return;
         }
 
-        LocalDate fechaEntrada =
-                entrada.leerFecha(
-                        "Fecha de entrada (AAAA-MM-DD): "
-                );
+        List<Habitacion> habitaciones = seleccionarHabitacionesDisponibles(hotel, fechaEntrada, fechaSalida);
 
-        LocalDate fechaSalida =
-                entrada.leerFecha(
-                        "Fecha de salida (AAAA-MM-DD): "
-                );
-
-        int numeroPersonas =
-                entrada.leerEntero(
-                        "Número de personas: "
-                );
-
-        if (numeroPersonas <= 0)
-        {
-            System.out.println(
-                    "El número de personas debe ser mayor que 0."
-            );
-
-            return;
-        }
-
-        List<Habitacion> habitaciones =
-                seleccionarHabitacionesDisponibles(
-                        hotel,
-                        fechaEntrada,
-                        fechaSalida
-                );
-
-        if (habitaciones.isEmpty())
-        {
-            System.out.println(
-                    "No se han seleccionado habitaciones."
-            );
-
+        if (habitaciones.isEmpty()) {
+            System.out.println("No se han seleccionado habitaciones.");
             return;
         }
 
         try
         {
-            boolean creada =
-                    controlador.crearReserva(
-                            cliente,
-                            hotel,
-                            fechaEntrada,
-                            fechaSalida,
-                            numeroPersonas,
-                            habitaciones
-                    );
+            Reserva reserva = controlador.crearReserva(
+                    cliente,
+                    fechaEntrada,
+                    fechaSalida,
+                    numeroPersonas,
+                    habitaciones
+            );
 
-            if (creada)
-            {
-                System.out.println(
-                        "Reserva creada correctamente."
-                );
-
-                Reserva reserva =
-                        controlador.buscarReservaPorId(
-                                idReserva
-                        );
-
-                if (reserva != null)
-                {
-                    mostrarReserva(reserva);
-                }
-            }
-            else
-            {
-                System.out.println(
-                        "No se pudo crear la reserva. Revisa los datos introducidos."
-                );
+            if (reserva != null) {
+                System.out.println("Reserva creada correctamente.");
+                mostrarReserva(reserva);
+            } else {
+                System.out.println("No se pudo crear la reserva. Revisa los datos introducidos.");
             }
         }
         catch (FechaReservaInvalidaException
@@ -206,127 +139,70 @@ public class MenuReservas
 
     private void modificarReserva()
     {
-        int idReserva = entrada.leerEntero(
-                "ID de la reserva a modificar: "
-        );
-
-        Reserva reservaActual =
-                controlador.buscarReservaPorId(idReserva);
-
+        int idReserva = entrada.leerEntero("ID de la reserva a modificar: ");
+        Reserva reservaActual = controlador.buscarReservaPorId(idReserva);
         if (reservaActual == null)
         {
-            System.out.println(
-                    "Reserva no encontrada."
-            );
-
+            System.out.println("Reserva no encontrada.");
             return;
         }
 
         Cliente cliente = seleccionarCliente();
-
-        if (cliente == null)
-        {
-            return;
-        }
+        if (cliente == null) return;
 
         Hotel hotel = seleccionarHotel();
+        if (hotel == null) return;
 
-        if (hotel == null)
-        {
-            return;
-        }
+        LocalDate fechaEntrada = entrada.leerFecha("Nueva fecha de entrada (AAAA-MM-DD): ");
+        LocalDate fechaSalida = entrada.leerFecha("Nueva fecha de salida (AAAA-MM-DD): ");
 
-        LocalDate fechaEntrada =
-                entrada.leerFecha(
-                        "Nueva fecha de entrada (AAAA-MM-DD): "
-                );
-
-        LocalDate fechaSalida =
-                entrada.leerFecha(
-                        "Nueva fecha de salida (AAAA-MM-DD): "
-                );
-
-        int numeroPersonas =
-                entrada.leerEntero(
-                        "Nuevo número de personas: "
-                );
-
-        if (numeroPersonas <= 0)
-        {
-            System.out.println(
-                    "El número de personas debe ser mayor que 0."
-            );
-
+        int numeroPersonas = entrada.leerEntero("Nuevo número de personas: ");
+        if (numeroPersonas <= 0) {
+            System.out.println("El número de personas debe ser mayor que 0.");
             return;
         }
 
         // Se muestran todas: al validar se excluye la reserva que se edita.
-        List<Habitacion> habitaciones =
-                seleccionarHabitaciones(
-                        controlador.listarHabitaciones(hotel)
-                );
-
-        if (habitaciones.isEmpty())
-        {
-            System.out.println(
-                    "No se han seleccionado habitaciones."
-            );
-
+        List<Habitacion> habitaciones = seleccionarHabitaciones(controlador.listarHabitaciones(hotel));
+        if (habitaciones.isEmpty()) {
+            System.out.println("No se han seleccionado habitaciones.");
             return;
         }
 
         Reserva nuevosDatos = new Reserva(
                 idReserva,
-                cliente,
-                hotel,
+                cliente.getIdCliente(),
                 fechaEntrada,
                 fechaSalida,
                 numeroPersonas,
-                0.0,
+                0.0, //TODO
                 reservaActual.getEstado()
         );
 
-        nuevosDatos.setHabitaciones(
-                habitaciones
-        );
-
-        try
-        {
-            boolean modificada =
-                    controlador.modificarReserva(
+        try {
+            Reserva modificada = controlador.modificarReserva(
                             idReserva,
-                            nuevosDatos
+                            nuevosDatos,
+                            habitaciones
                     );
 
-            if (modificada)
-            {
-                System.out.println(
-                        "Reserva modificada correctamente."
-                );
-            }
-            else
-            {
-                System.out.println(
-                        "No se pudo modificar la reserva. Revisa los datos introducidos."
-                );
+            if (modificada!= null) {
+                System.out.println("Reserva modificada correctamente.");
+            } else {
+                System.out.println("No se pudo modificar la reserva. Revisa los datos introducidos.");
             }
         }
         catch (ReservaNoEncontradaException
                | FechaReservaInvalidaException
                | HabitacionNoDisponibleException e)
         {
-            System.out.println(
-                    "Error: " + e.getMessage()
-            );
+            System.out.println("Error: " + e.getMessage());
         }
     }
 
-
     private void cancelarReserva()
     {
-        int idReserva = entrada.leerEntero(
-                "ID de la reserva a cancelar: "
-        );
+        int idReserva = entrada.leerEntero("ID de la reserva a cancelar: ");
 
         try
         {
@@ -335,18 +211,9 @@ public class MenuReservas
                             idReserva
                     );
 
-            if (cancelada)
-            {
-                System.out.println(
-                        "Reserva cancelada correctamente."
-                );
-            }
-            else
-            {
-                System.out.println(
-                        "La reserva ya estaba cancelada."
-                );
-            }
+            if (cancelada)  System.out.println("Reserva cancelada correctamente.");
+            else    System.out.println("La reserva ya estaba cancelada.");
+
         }
         catch (ReservaNoEncontradaException e)
         {
@@ -361,10 +228,7 @@ public class MenuReservas
     {
         Cliente cliente = seleccionarCliente();
 
-        if (cliente == null)
-        {
-            return;
-        }
+        if (cliente == null) return;
 
         List<Reserva> reservas =
                 controlador.buscarReservasPorCliente(
@@ -374,15 +238,11 @@ public class MenuReservas
         mostrarReservas(reservas);
     }
 
-
     private void buscarPorHotel()
     {
         Hotel hotel = seleccionarHotel();
 
-        if (hotel == null)
-        {
-            return;
-        }
+        if (hotel == null)  return;
 
         List<Reserva> reservas =
                 controlador.buscarReservasPorHotel(
@@ -392,13 +252,9 @@ public class MenuReservas
         mostrarReservas(reservas);
     }
 
-
     private void buscarPorFechaEntrada()
     {
-        LocalDate fecha =
-                entrada.leerFecha(
-                        "Fecha de entrada (AAAA-MM-DD): "
-                );
+        LocalDate fecha = entrada.leerFecha("Fecha de entrada (AAAA-MM-DD): ");
 
         mostrarReservas(
                 controlador.buscarReservasPorFechaEntrada(
@@ -407,13 +263,9 @@ public class MenuReservas
         );
     }
 
-
     private void buscarPorFechaSalida()
     {
-        LocalDate fecha =
-                entrada.leerFecha(
-                        "Fecha de salida (AAAA-MM-DD): "
-                );
+        LocalDate fecha = entrada.leerFecha("Fecha de salida (AAAA-MM-DD): ");
 
         mostrarReservas(
                 controlador.buscarReservasPorFechaSalida(
@@ -422,110 +274,53 @@ public class MenuReservas
         );
     }
 
-
     private void buscarPorEstado()
     {
-        EstadoReserva estado =
-                seleccionarEstado();
+        EstadoReserva estado = seleccionarEstado();
+        if (estado == null) return;
 
-        if (estado == null)
-        {
-            return;
-        }
-
-        mostrarReservas(
-                controlador.buscarReservasPorEstado(
-                        estado
-                )
-        );
+        mostrarReservas(controlador.buscarReservasPorEstado(estado));
     }
-
 
     private Cliente seleccionarCliente()
     {
-        List<Cliente> clientes =
-                controlador.listarClientes();
+        List<Cliente> clientes = controlador.listarClientes();
 
-        if (clientes.isEmpty())
-        {
-            System.out.println(
-                    "No hay clientes registrados."
-            );
-
+        if (clientes.isEmpty()) {
+            System.out.println("No hay clientes registrados.");
             return null;
         }
 
-        System.out.println(
-                "\nClientes disponibles:"
-        );
+        System.out.println("\nClientes disponibles:");
 
-        clientes.forEach(
-                System.out::println
-        );
+        clientes.forEach(System.out::println);
 
-        int idCliente =
-                entrada.leerEntero(
-                        "ID del cliente: "
-                );
+        int idCliente = entrada.leerEntero("ID del cliente: ");
 
-        Cliente cliente =
-                controlador.buscarClientePorId(
-                        idCliente
-                );
-
-        if (cliente == null)
-        {
-            System.out.println(
-                    "Cliente no encontrado."
-            );
-        }
+        Cliente cliente = controlador.buscarClientePorId(idCliente);
+        if (cliente == null)    System.out.println("Cliente no encontrado.");
 
         return cliente;
     }
 
-
     private Hotel seleccionarHotel()
     {
-        List<Hotel> hoteles =
-                controlador.listarHoteles();
+        List<Hotel> hoteles = controlador.listarHoteles();
 
-        if (hoteles.isEmpty())
-        {
-            System.out.println(
-                    "No hay hoteles registrados."
-            );
-
+        if (hoteles.isEmpty()) {
+            System.out.println("No hay hoteles registrados.");
             return null;
         }
 
-        System.out.println(
-                "\nHoteles disponibles:"
-        );
+        System.out.println("\nHoteles disponibles:");
+        hoteles.forEach(System.out::println);
 
-        hoteles.forEach(
-                System.out::println
-        );
-
-        int idHotel =
-                entrada.leerEntero(
-                        "ID del hotel: "
-                );
-
-        Hotel hotel =
-                controlador.buscarHotelPorId(
-                        idHotel
-                );
-
-        if (hotel == null)
-        {
-            System.out.println(
-                    "Hotel no encontrado."
-            );
-        }
+        int idHotel = entrada.leerEntero("ID del hotel: ");
+        Hotel hotel = controlador.buscarHotelPorId(idHotel);
+        if (hotel == null)  System.out.println("Hotel no encontrado.");
 
         return hotel;
     }
-
 
     private List<Habitacion> seleccionarHabitacionesDisponibles(
             Hotel hotel,
@@ -541,61 +336,33 @@ public class MenuReservas
 
         if (disponibles.isEmpty())
         {
-            System.out.println(
-                    "No hay habitaciones disponibles para esas fechas."
-            );
-
+            System.out.println("No hay habitaciones disponibles para esas fechas.");
             return new ArrayList<>();
         }
-
-        return seleccionarHabitaciones(
-                disponibles
-        );
+        return seleccionarHabitaciones(disponibles);
     }
 
-
-    private List<Habitacion> seleccionarHabitaciones(
-            List<Habitacion> habitaciones)
+    private List<Habitacion> seleccionarHabitaciones(List<Habitacion> habitaciones)
     {
-        List<Habitacion> seleccionadas =
-                new ArrayList<>();
+        List<Habitacion> seleccionadas = new ArrayList<>();
 
         if (habitaciones.isEmpty())
         {
-            System.out.println(
-                    "No hay habitaciones disponibles."
-            );
-
+            System.out.println("No hay habitaciones disponibles.");
             return seleccionadas;
         }
 
-        System.out.println(
-                "\nHabitaciones:"
-        );
+        System.out.println("\nHabitaciones:");
+        habitaciones.forEach(System.out::println);
 
-        habitaciones.forEach(
-                System.out::println
-        );
-
-        System.out.println(
-                "Introduce los IDs de las habitaciones."
-        );
-
-        System.out.println(
-                "Introduce 0 cuando hayas terminado."
-        );
+        System.out.println("Introduce los IDs de las habitaciones.");
+        System.out.println("Introduce 0 cuando hayas terminado.");
 
         while (true)
         {
-            int idHabitacion =
-                    entrada.leerEntero(
-                            "ID habitación: "
-                    );
+            int idHabitacion = entrada.leerEntero("ID habitación: ");
 
-            if (idHabitacion == 0)
-            {
-                break;
-            }
+            if (idHabitacion == 0) break;
 
             Habitacion habitacion =
                     habitaciones.stream()
@@ -607,34 +374,21 @@ public class MenuReservas
 
             if (habitacion == null)
             {
-                System.out.println(
-                        "Habitación no válida."
-                );
-
+                System.out.println("Habitación no válida.");
                 continue;
             }
 
             if (seleccionadas.contains(habitacion))
             {
-                System.out.println(
-                        "Esa habitación ya ha sido seleccionada."
-                );
-
+                System.out.println("Esa habitación ya ha sido seleccionada.");
                 continue;
             }
 
-            seleccionadas.add(
-                    habitacion
-            );
-
-            System.out.println(
-                    "Habitación añadida a la reserva."
-            );
+            seleccionadas.add(habitacion);
+            System.out.println("Habitación añadida a la reserva.");
         }
-
         return seleccionadas;
     }
-
 
     private EstadoReserva seleccionarEstado()
     {
@@ -651,32 +405,19 @@ public class MenuReservas
                     0. Cancelar
                     """);
 
-            int opcion =
-                    entrada.leerEntero(
-                            "Selecciona estado: "
-                    );
+            int opcion = entrada.leerEntero("Selecciona estado: ");
 
             EstadoReserva estado =
                     switch (opcion)
                     {
-                        case 1 ->
-                                EstadoReserva.CONFIRMADA;
-
-                        case 2 ->
-                                EstadoReserva.CANCELADA;
-
-                        case 3 ->
-                                EstadoReserva.PENDIENTE;
-
-                        case 0 ->
-                                null;
+                        case 1 -> EstadoReserva.CONFIRMADA;
+                        case 2 -> EstadoReserva.CANCELADA;
+                        case 3 -> EstadoReserva.PENDIENTE;
+                        case 0 -> null;
 
                         default ->
                         {
-                            System.out.println(
-                                    "Estado no válido."
-                            );
-
+                            System.out.println("Estado no válido.");
                             yield null;
                         }
                     };
@@ -689,26 +430,17 @@ public class MenuReservas
     }
 
 
-    private void mostrarReservas(
-            List<Reserva> reservas)
+    private void mostrarReservas(List<Reserva> reservas)
     {
         if (reservas.isEmpty())
         {
-            System.out.println(
-                    "No se encontraron reservas."
-            );
-
+            System.out.println("No se encontraron reservas.");
             return;
         }
-
-        reservas.forEach(
-                this::mostrarReserva
-        );
+        reservas.forEach(this::mostrarReserva);
     }
 
-
-    private void mostrarReserva(
-            Reserva reserva)
+    private void mostrarReserva(Reserva reserva)
     {
         System.out.println("""
                 
@@ -716,25 +448,25 @@ public class MenuReservas
                 """);
 
         System.out.println(reserva);
-
+        Cliente cliente = controlador.buscarClientePorId(reserva.getIdCliente());
         System.out.println(
                 "Cliente: "
-                        + reserva.getCliente().getNombre()
+                        + cliente.getNombre()
                         + " "
-                        + reserva.getCliente().getApellido()
+                        + cliente.getApellido()
         );
-
+        List<Habitacion> habitaciones = controlador.obtenerHabitacionesPorReserva(reserva);
+        Hotel hotel = controlador.buscarHotelPorId(habitaciones.getFirst().getIdHotel());
         System.out.println(
                 "Hotel: "
-                        + reserva.getHotel().getNombre()
+                        + hotel.getNombre()
         );
 
         System.out.println(
                 "Habitaciones:"
         );
 
-        reserva.getHabitaciones()
-                .forEach(habitacion ->
+        habitaciones.forEach(habitacion ->
                         System.out.println(
                                 " - Habitación "
                                         + habitacion.getNumeroHabitacion()

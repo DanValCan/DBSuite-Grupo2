@@ -2,7 +2,7 @@ package dbsuite.modelo;
 
 public abstract class Habitacion
 {
-    private Hotel hotel;
+    private int idHotel;
 
     private int idHabitacion;
     private int numeroHabitacion;
@@ -42,14 +42,14 @@ public abstract class Habitacion
         return valor ? "Sí" : "No";
     }
 
-    public Hotel getHotel()
+    public int getIdHotel()
     {
-        return hotel;
+        return idHotel;
     }
 
-    void setHotel(Hotel hotel)
+    void setIdHotel(int idHotel)
     {
-        this.hotel = hotel;
+        this.idHotel = idHotel;
     }
 
     public int getIdHabitacion()

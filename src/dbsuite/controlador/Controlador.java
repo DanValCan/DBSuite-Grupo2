@@ -81,13 +81,11 @@ public class Controlador
     }
     public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion) {
         return habitacionController.buscarHabitacionPorId(
-                hotel,
                 idHabitacion
         );
     }
     public boolean eliminarHabitacion(Hotel hotel, int idHabitacion) {
         return habitacionController.eliminarHabitacion(
-                hotel,
                 idHabitacion
         );
     }
@@ -125,6 +123,9 @@ public class Controlador
                 tipo
         );
     }
+    public List<Habitacion> obtenerHabitacionesPorReserva(Reserva reserva) {
+        return habitacionController.obtenerHabitacionesPorReserva(reserva);
+    }
 
     //RESERVAS
     public List<Reserva> listarReservas()
@@ -135,10 +136,8 @@ public class Controlador
     {
         return reservaController.buscarReservaPorId(idReserva);
     }
-    public boolean crearReserva(
-            int idReserva,
+    public Reserva crearReserva(
             Cliente cliente,
-            Hotel hotel,
             LocalDate fechaEntrada,
             LocalDate fechaSalida,
             int numeroPersonas,
@@ -147,30 +146,29 @@ public class Controlador
             HabitacionNoDisponibleException
     {
         return reservaController.crearReserva(
-                idReserva,
                 cliente,
-                hotel,
                 fechaEntrada,
                 fechaSalida,
                 numeroPersonas,
                 habitaciones
         );
+
     }
 
     public boolean cancelarReserva(int idReserva) throws ReservaNoEncontradaException {
         return reservaController.cancelarReserva(idReserva);
     }
 
-    public boolean modificarReserva(
+    public Reserva modificarReserva(
             int idReserva,
-            Reserva nuevosDatos)
+            Reserva nuevosDatos, List<Habitacion> habitaciones)
             throws ReservaNoEncontradaException,
             FechaReservaInvalidaException,
             HabitacionNoDisponibleException
     {
         return reservaController.modificarReserva(
                 idReserva,
-                nuevosDatos
+                nuevosDatos, habitaciones
         );
     }
 

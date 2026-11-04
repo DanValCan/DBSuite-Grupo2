@@ -9,9 +9,8 @@ import java.util.Objects;
 
 public class Reserva
 {
-    private Cliente cliente;
-    private Hotel hotel;
-    private List<Habitacion> habitaciones = new ArrayList<>();
+    private int idCliente;
+    private List<Habitacion> habitaciones = new ArrayList<>(); //?
 
     private int idReserva;
     private LocalDate fechaEntrada;
@@ -20,16 +19,15 @@ public class Reserva
     private double importeTotal;
     private EstadoReserva estado;
 
-    public Reserva(Cliente cliente,
-                   Hotel hotel,
+    //sin idHotel se determinara por set en el sql
+    public Reserva(int idCliente,
                    LocalDate fechaEntrada,
                    LocalDate fechaSalida,
                    int numeroPersonas,
                    double importeTotal,
                    EstadoReserva estado) {
 
-        this.cliente = cliente;
-        this.hotel = hotel;
+        this.idCliente = idCliente;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
         this.numeroPersonas = numeroPersonas;
@@ -38,8 +36,7 @@ public class Reserva
     }
     
     public Reserva(int idReserva,
-                   Cliente cliente,
-                   Hotel hotel,
+                   int idCliente,
                    LocalDate fechaEntrada,
                    LocalDate fechaSalida,
                    int numeroPersonas,
@@ -47,8 +44,7 @@ public class Reserva
                    EstadoReserva estado) {
 
         this.idReserva = idReserva;
-        this.cliente = cliente;
-        this.hotel = hotel;
+        this.idCliente = idCliente;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
         this.numeroPersonas = numeroPersonas;
@@ -68,21 +64,14 @@ public class Reserva
         return fecha.format(formato);
     }
 
-    public Cliente getCliente() {
-        return cliente;
+    public int getIdCliente() {
+        return idCliente;
     }
 
-    public void setCliente(Cliente cliente) {
-        this.cliente = cliente;
+    public void setIdCliente(int idCliente) {
+        this.idCliente = idCliente;
     }
 
-    public Hotel getHotel() {
-        return hotel;
-    }
-
-    public void setHotel(Hotel hotel) {
-        this.hotel = hotel;
-    }
 
     public List<Habitacion> getHabitaciones() {
         return Collections.unmodifiableList(habitaciones);
