@@ -6,14 +6,14 @@ public class DobleVistaMar extends Habitacion
     private boolean playaPequena;
 
     public DobleVistaMar(boolean playaGrande, boolean playaPequena, int numeroHabitacion,
-                          int capacidad, double precioPorNoche){
-        super(numeroHabitacion, capacidad, precioPorNoche);
+                          int capacidad, double precioPorNoche, int idHotel){
+        super(numeroHabitacion, capacidad, precioPorNoche, idHotel);
         this.playaGrande = playaGrande;
         this.playaPequena = playaPequena;
     }
     public DobleVistaMar(boolean playaGrande, boolean playaPequena, int idHabitacion, int numeroHabitacion,
-                          int capacidad, double precioPorNoche){
-        super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+                          int capacidad, double precioPorNoche, int idHotel){
+        super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche, idHotel);
         this.playaGrande = playaGrande;
         this.playaPequena = playaPequena;
     }

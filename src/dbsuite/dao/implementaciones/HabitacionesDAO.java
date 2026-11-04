@@ -26,7 +26,7 @@ public class HabitacionesDAO implements IHabitacionesDAO {
         int capacidad = resultado.getInt("capacidad");
         double precioPorNoche = resultado.getDouble("precioPorNoche");
         String tipoHabitacion = resultado.getString("tipoHabitacion");
-
+        int idHotel = resultado.getInt("idHotel");
 
         switch (tipoHabitacion) {
             case "Suite":
@@ -307,7 +307,7 @@ public class HabitacionesDAO implements IHabitacionesDAO {
                     SELECT *
                     FROM habitaciones
                     JOIN detalleReservas ON habitaciones.idHabitacion = detalleReservas.idHabitacion
-                    WHERE habitaciones.idReserva = ?
+                    WHERE detalleReservas.idReserva = ?
                     """;
         List<Habitacion> habitaciones = new ArrayList<>();
         try(Connection conexion = Conexion.conectar();

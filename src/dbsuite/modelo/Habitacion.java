@@ -10,21 +10,23 @@ public abstract class Habitacion
     private double precioPorNoche;
 
     public Habitacion(int numeroHabitacion,
-                      int capacidad, double precioPorNoche)
+                      int capacidad, double precioPorNoche, int idHotel)
     {
         this.numeroHabitacion = numeroHabitacion;
         this.capacidad = capacidad;
         this.precioPorNoche = precioPorNoche;
+        this.idHotel = idHotel;
     }
 
     public Habitacion(int idHabitacion, int numeroHabitacion,
-                      int capacidad, double precioPorNoche)
+                      int capacidad, double precioPorNoche, int idHotel)
     {
 
         this.idHabitacion = idHabitacion;
         this.numeroHabitacion = numeroHabitacion;
         this.capacidad = capacidad;
         this.precioPorNoche = precioPorNoche;
+        this.idHotel = idHotel;
     }
     protected String datosHabitacion()
     {
