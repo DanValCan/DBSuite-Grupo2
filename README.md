@@ -6,6 +6,19 @@ El proyecto implementa una arquitectura **MVC (Modelo-Vista-Controlador)**, con 
 
 ---
 
+## 👥 Autores y Equipo de Desarrollo
+
+Este proyecto ha sido desarrollado de forma colaborativa por el siguiente equipo:
+
+* Carlota Losada 
+* Gerardo de Dios Sánchez
+* Sebastián García Almirón
+* **Javier Amadoz Campos
+* Víctor Blanch Piña
+* Jaime Alemany Codina
+
+---
+
 ## ✨ Funcionalidades
 
 La aplicación permite gestionar los principales elementos de un sistema hotelero:
@@ -52,6 +65,16 @@ Además, se utilizan los siguientes patrones:
 ### Acceso a datos
 
 La comunicación con MySQL se realiza mediante **JDBC**, utilizando conexiones y sentencias preparadas (`PreparedStatement`) para ejecutar las operaciones SQL.
+
+---
+
+## 🙋 Autores
+
+- [Daniel Valin Cano](https://github.com/DanValCan)
+- [Carlota Losada Hernandez](https://github.com/carlotalosada)
+- [Oriol González García](https://github.com/shiny-droid)
+- [Alvaro García Álvarez](https://github.com/agarciaalvarez8-gif)
+- [Manuel Luis Fernández Delgado](https://github.com/macfer79)
 
 ---
 
