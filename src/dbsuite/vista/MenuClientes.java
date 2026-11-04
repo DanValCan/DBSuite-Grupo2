@@ -122,10 +122,6 @@ public class MenuClientes
 
     private void agregarCliente()
     {
-        int id = entrada.leerEntero(
-                "ID: "
-        );
-
         String nombre = entrada.leerTexto(
                 "Nombre: "
         );
@@ -146,12 +142,9 @@ public class MenuClientes
                 "Código postal: "
         );
 
-        TipoDocumento tipoDocumento =
-                leerTipoDocumento();
+        TipoDocumento tipoDocumento = leerTipoDocumento();
 
-        String numeroDocumento = entrada.leerTexto(
-                "Número de documento: "
-        );
+        String numeroDocumento = entrada.leerTexto("Número de documento: ");
 
         Cliente cliente = new Cliente(
                 nombre,
@@ -163,64 +156,34 @@ public class MenuClientes
                 numeroDocumento
         );
 
-        if (controlador.agregarCliente(cliente))
-        {
-            System.out.println(
-                    "Cliente añadido correctamente."
-            );
-        }
-        else
-        {
-            System.out.println(
-                    "Ya existe un cliente con el ID " + id + "."
-            );
-        }
+        if (controlador.agregarCliente(cliente)) System.out.println("Cliente añadido correctamente.");
+        else    System.out.println("Cliente no añadido");
     }
 
     private void modificarCliente()
     {
-        int id = entrada.leerEntero(
-                "ID del cliente a modificar: "
-        );
+        int id = entrada.leerEntero("ID del cliente a modificar: ");
 
-        Cliente clienteExistente =
-                controlador.buscarClientePorId(id);
+        Cliente clienteExistente = controlador.buscarClientePorId(id);
 
-        if (clienteExistente == null)
-        {
-            System.out.println(
-                    "Cliente no encontrado."
-            );
-
+        if (clienteExistente == null) {
+            System.out.println("Cliente no encontrado.");
             return;
         }
 
-        String nombre = entrada.leerTexto(
-                "Nuevo nombre: "
-        );
+        String nombre = entrada.leerTexto("Nuevo nombre: ");
 
-        String apellido = entrada.leerTexto(
-                "Nuevo apellido: "
-        );
+        String apellido = entrada.leerTexto("Nuevo apellido: ");
 
-        String telefono = entrada.leerTexto(
-                "Nuevo teléfono: "
-        );
+        String telefono = entrada.leerTexto("Nuevo teléfono: ");
 
-        String email = entrada.leerTexto(
-                "Nuevo email: "
-        );
+        String email = entrada.leerTexto("Nuevo email: ");
 
-        String codigoPostal = entrada.leerTexto(
-                "Nuevo código postal: "
-        );
+        String codigoPostal = entrada.leerTexto("Nuevo código postal: ");
 
-        TipoDocumento tipoDocumento =
-                leerTipoDocumento();
+        TipoDocumento tipoDocumento = leerTipoDocumento();
 
-        String numeroDocumento = entrada.leerTexto(
-                "Nuevo número de documento: "
-        );
+        String numeroDocumento = entrada.leerTexto("Nuevo número de documento: ");
 
         Cliente nuevosDatos = new Cliente(
                 id,
@@ -233,46 +196,20 @@ public class MenuClientes
                 numeroDocumento
         );
 
-        boolean modificado =
-                controlador.modificarCliente(
-                        nuevosDatos
-                );
+        boolean modificado = controlador.modificarCliente(nuevosDatos);
+        if (modificado) System.out.println("Cliente modificado correctamente.");
+        else System.out.println("No se pudo modificar el cliente.");
 
-        if (modificado)
-        {
-            System.out.println(
-                    "Cliente modificado correctamente."
-            );
-        }
-        else
-        {
-            System.out.println(
-                    "No se pudo modificar el cliente."
-            );
-        }
     }
 
     private void eliminarCliente()
     {
-        int id = entrada.leerEntero(
-                "ID del cliente a eliminar: "
-        );
+        int id = entrada.leerEntero("ID del cliente a eliminar: ");
 
-        boolean eliminado =
-                controlador.eliminarCliente(id);
+        boolean eliminado = controlador.eliminarCliente(id);
+        if (eliminado)  System.out.println("Cliente eliminado correctamente.");
+        else System.out.println("Cliente no encontrado.");
 
-        if (eliminado)
-        {
-            System.out.println(
-                    "Cliente eliminado correctamente."
-            );
-        }
-        else
-        {
-            System.out.println(
-                    "Cliente no encontrado."
-            );
-        }
     }
 
     private TipoDocumento leerTipoDocumento()
