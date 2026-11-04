@@ -107,6 +107,7 @@ public class HotelesDAO implements IHotelesDAO {
                     int id = resultado.getInt("idHotel");
                     String nombre = resultado.getString("nombre");
                     String codigoPostal = resultado.getString("codigoPostal");
+                    ciudad = resultado.getString("ciudad");
 
                     Hotel h = new Hotel(id, nombre, ciudad, codigoPostal);
                     hoteles.add(h);
