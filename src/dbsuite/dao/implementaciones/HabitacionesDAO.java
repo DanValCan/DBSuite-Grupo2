@@ -32,19 +32,19 @@ public class HabitacionesDAO implements IHabitacionesDAO {
             case "Suite":
                 boolean kingBed = resultado.getBoolean("kingBed");
                 boolean twinBed = resultado.getBoolean("twinBed");
-                h = new Suite(kingBed, twinBed, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+                h = new Suite(kingBed, twinBed, idHabitacion, numeroHabitacion, capacidad, precioPorNoche, idHotel);
                 break;
 
             case "DobleTerraza":
                 boolean balcon = resultado.getBoolean("balcon");
                 boolean terraza = resultado.getBoolean("terraza");
-                h = new DobleTerraza(balcon, terraza, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+                h = new DobleTerraza(balcon, terraza, idHabitacion, numeroHabitacion, capacidad, precioPorNoche, idHotel);
                 break;
 
             case "DobleVistaMar":
                 boolean playaGrande = resultado.getBoolean("playaGrande");
                 boolean playaPequena = resultado.getBoolean("playaPequena");
-                h = new DobleVistaMar(playaGrande, playaPequena, idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+                h = new DobleVistaMar(playaGrande, playaPequena, idHabitacion, numeroHabitacion, capacidad, precioPorNoche, idHotel);
                 break;
 
             default:
