@@ -7,8 +7,6 @@ import java.util.Objects;
 
 public class Hotel
 {
-    private final List<Habitacion> habitaciones = new ArrayList<>();
-
     private int idHotel;
     private String nombre;
     private String ciudad;
@@ -32,55 +30,10 @@ public class Hotel
         datos = new Datos();
     }
 
-    public List<Habitacion> getHabitaciones()
-    {
-        return datos.obtenerListaHabitaciones();
-    }
-
-    public void setHabitaciones(List<Habitacion> habitaciones) {
-        //solo modificamos el array de habitaciones porque la asociacion ya está correcta en BD
-        this.habitaciones.clear();
-
-        for (Habitacion habitacion : habitaciones) {
-            agregarHabitacion(habitacion);
-        }
-    }
-
-    public void agregarHabitacion(Habitacion habitacion)
-    {
-        Objects.requireNonNull(habitacion);
-
-        if (habitacion.getHotel() != null
-                && habitacion.getHotel() != this)
-        {
-            throw new IllegalArgumentException(
-                    "La habitación ya pertenece a otro hotel."
-            );
-        }
-
-        if (!habitaciones.contains(habitacion))
-        {
-            habitaciones.add(habitacion);
-            habitacion.setHotel(this);
-        }
-    }
-
-    public boolean eliminarHabitacion(Habitacion habitacion)
-    {
-        if (!habitaciones.remove(habitacion))
-        {
-            return false;
-        }
-
-        habitacion.setHotel(null);
-        return true;
-    }
-
     public int getIdHotel()
     {
         return idHotel;
     }
-
     public void setIdHotel(int idHotel)
     {
         this.idHotel = idHotel;
@@ -90,7 +43,6 @@ public class Hotel
     {
         return nombre;
     }
-
     public void setNombre(String nombre)
     {
         this.nombre = nombre;
@@ -100,7 +52,6 @@ public class Hotel
     {
         return ciudad;
     }
-
     public void setCiudad(String ciudad)
     {
         this.ciudad = ciudad;
@@ -110,7 +61,6 @@ public class Hotel
     {
         return codigoPostal;
     }
-
     public void setCodigoPostal(String codigoPostal)
     {
         this.codigoPostal = codigoPostal;

@@ -16,8 +16,8 @@
 ## Modelo -- getters y setters. OJO CON LOS ID
 - [x] Cliente
 - [x] Habitacion
-- [ ] Hotel -- revisar si necesito el array habitaciones
-- [x] Reserva -- revisar si necesito el array habitaciones -- reservas definidas con CLIENTE no ID CLIENTE OJOOOO
+- [x] Hotel 
+- [x] Reserva 
 metodos para crear sin id hechos
 
 ojo reservas ya no tienen idHotel
