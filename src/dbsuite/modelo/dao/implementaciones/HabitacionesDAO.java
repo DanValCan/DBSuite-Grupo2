@@ -1,6 +1,6 @@
-package dbsuite.dao.implementaciones;
+package dbsuite.modelo.dao.implementaciones;
 
-import dbsuite.dao.interfaces.IHabitacionesDAO;
+import dbsuite.modelo.dao.interfaces.IHabitacionesDAO;
 import dbsuite.database.Conexion;
 import dbsuite.modelo.DobleTerraza;
 import dbsuite.modelo.DobleVistaMar;

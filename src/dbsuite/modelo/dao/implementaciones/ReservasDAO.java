@@ -1,10 +1,10 @@
-package dbsuite.dao.implementaciones;
+package dbsuite.modelo.dao.implementaciones;
 
-import dbsuite.dao.interfaces.IReservasDAO;
 import dbsuite.database.Conexion;
 import dbsuite.modelo.EstadoReserva;
 import dbsuite.modelo.Habitacion;
 import dbsuite.modelo.Reserva;
+import dbsuite.modelo.dao.interfaces.IReservasDAO;
 
 import java.sql.*;
 import java.time.LocalDate;
@@ -13,7 +13,7 @@ import java.util.List;
 
 public class ReservasDAO implements IReservasDAO {
 
-    private Reserva crearReserva(ResultSet resultado) throws SQLException{ //metodo interno
+    private Reserva crearReserva(ResultSet resultado) throws SQLException { //metodo interno
         int idReserva = resultado.getInt("idReserva");
         int idCliente = resultado.getInt("idCliente");
 
@@ -94,7 +94,7 @@ public class ReservasDAO implements IReservasDAO {
 
     @Override
     public boolean habitacionOcupada(int idHabitacion, String fechaEntrada, String fechaSalida, Integer idReservaIgnorar) {
-        String sql= """
+        String sql = """
                 SELECT EXISTS (
                     SELECT 1
                     FROM reservas
@@ -107,7 +107,7 @@ public class ReservasDAO implements IReservasDAO {
                 );
                 """;
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)){
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
             sentencia.setInt(1, idHabitacion);
             sentencia.setString(2, fechaEntrada);
@@ -132,41 +132,40 @@ public class ReservasDAO implements IReservasDAO {
         return false;
     }
 
-
     @Override
-    public List<Reserva> getReservas(){
+    public List<Reserva> getReservas() {
         String sql = "SELECT * FROM reservas";
         List<Reserva> reservas = new ArrayList<>();
 
-        try(Connection conexion = Conexion.conectar();
-        PreparedStatement sentencia = conexion.prepareStatement(sql)){
-        try  (ResultSet resultado = sentencia.executeQuery()){
-            while (resultado.next()) {
-                Reserva reserva = crearReserva(resultado);
-                reservas.add(reserva);
+        try (Connection conexion = Conexion.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
+                    Reserva reserva = crearReserva(resultado);
+                    reservas.add(reserva);
+                }
             }
-        }
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return reservas;
     }
 
     @Override
-    public Reserva buscarReservaPorId(int idReserva){
+    public Reserva buscarReservaPorId(int idReserva) {
         String sql = "SELECT * FROM reservas WHERE idReserva = ?";
         Reserva reserva = null;
-        try(Connection conexion = Conexion.conectar();
-            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+        try (Connection conexion = Conexion.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             sentencia.setInt(1, idReserva);
-            try(ResultSet resultado = sentencia.executeQuery()){
-                if(resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                if (resultado.next()) {
                     reserva = crearReserva(resultado);
                 }
             }
 
-        } catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return reserva;
@@ -174,23 +173,23 @@ public class ReservasDAO implements IReservasDAO {
     }
 
     @Override
-    public List<Reserva> obtenerReservasPorCliente(int idCliente){
+    public List<Reserva> obtenerReservasPorCliente(int idCliente) {
         String sql = "SELECT * FROM reservas WHERE idCliente = ?";
 
         List<Reserva> reservas = new ArrayList<>();
-        try(Connection conexion = Conexion.conectar();
-            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+        try (Connection conexion = Conexion.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             sentencia.setInt(1, idCliente);
 
-            try(ResultSet resultado = sentencia.executeQuery()){
-                while(resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
                     Reserva reserva = crearReserva(resultado);
                     reservas.add(reserva);
                 }
 
             }
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return reservas;
@@ -198,21 +197,21 @@ public class ReservasDAO implements IReservasDAO {
     }
 
     @Override
-    public Reserva modificarReserva(int idReserva, Reserva nuevosDatos, List<Habitacion> habitaciones){
+    public Reserva modificarReserva(int idReserva, Reserva nuevosDatos, List<Habitacion> habitaciones) {
         String sqlReserva = """
-                            UPDATE reservas
-                            SET fechaEntrada = ?,
-                                fechaSalida = ?,
-                                numeroPersonas = ?,
-                                estadoReserva = ?,
-                                importeTotal = ?,
-                                idCliente = ?
-                            WHERE idReserva = ?""";
+                UPDATE reservas
+                SET fechaEntrada = ?,
+                    fechaSalida = ?,
+                    numeroPersonas = ?,
+                    estadoReserva = ?,
+                    importeTotal = ?,
+                    idCliente = ?
+                WHERE idReserva = ?""";
 
         String sqlDetalleReserva = "DELETE FROM detalleReservas WHERE idReserva = ?";
         String sqlUpdateDetalleReserva = "INSERT INTO detalleReservas VALUES (?, ?)";
 
-        try(Connection conexion = Conexion.conectar()){
+        try (Connection conexion = Conexion.conectar()) {
             conexion.setAutoCommit(false);
 
             try {
@@ -244,7 +243,7 @@ public class ReservasDAO implements IReservasDAO {
                 conexion.commit();
                 return nuevosDatos;
 
-            } catch (SQLException e){
+            } catch (SQLException e) {
                 conexion.rollback();
                 throw e;
             }
@@ -255,69 +254,69 @@ public class ReservasDAO implements IReservasDAO {
     }
 
     @Override
-    public List<Reserva> buscarReservasPorHotel(int idHotel){
+    public List<Reserva> buscarReservasPorHotel(int idHotel) {
         String sql = """
-                    SELECT DISTINCT reservas.*
-                    FROM reservas
-                    JOIN detallereservas ON reservas.idReserva = detallereservas.idReserva
-                    JOIN habitaciones ON detallereservas.idHabitacion = habitaciones.idHabitacion
-                    WHERE habitaciones.idHotel = ?;
-                    """;
+                SELECT DISTINCT reservas.*
+                FROM reservas
+                JOIN detallereservas ON reservas.idReserva = detallereservas.idReserva
+                JOIN habitaciones ON detallereservas.idHabitacion = habitaciones.idHabitacion
+                WHERE habitaciones.idHotel = ?;
+                """;
         List<Reserva> reservas = new ArrayList<>();
 
-        try(Connection conexion = Conexion.conectar();
-        PreparedStatement sentencia = conexion.prepareStatement(sql)){
+        try (Connection conexion = Conexion.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             sentencia.setInt(1, idHotel);
 
-            try(ResultSet resultado = sentencia.executeQuery()){
-                while(resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
                     Reserva reserva = crearReserva(resultado);
                     reservas.add(reserva);
                 }
             }
-        }catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return reservas;
     }
 
     @Override
-    public List<Reserva> buscarReservasPorFechaEntrada(LocalDate fechaEntrada){
+    public List<Reserva> buscarReservasPorFechaEntrada(LocalDate fechaEntrada) {
         String sql = "SELECT * FROM reservas WHERE fechaEntrada = ?";
         List<Reserva> reservas = new ArrayList<>();
 
-        try(Connection conexion = Conexion.conectar();
-            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+        try (Connection conexion = Conexion.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             sentencia.setObject(1, fechaEntrada);
 
-            try(ResultSet resultado = sentencia.executeQuery()){
-                while(resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
                     Reserva reserva = crearReserva(resultado);
                     reservas.add(reserva);
                 }
             }
-        }catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return reservas;
     }
 
     @Override
-    public List<Reserva> buscarReservasPorFechaSalida(LocalDate fechaSalida){
+    public List<Reserva> buscarReservasPorFechaSalida(LocalDate fechaSalida) {
         String sql = "SELECT * FROM reservas WHERE fechaSalida = ?";
         List<Reserva> reservas = new ArrayList<>();
 
-        try(Connection conexion = Conexion.conectar();
-            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+        try (Connection conexion = Conexion.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             sentencia.setObject(1, fechaSalida);
 
-            try(ResultSet resultado = sentencia.executeQuery()){
-                while(resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
                     Reserva reserva = crearReserva(resultado);
                     reservas.add(reserva);
                 }
             }
-        }catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return reservas;
@@ -345,19 +344,18 @@ public class ReservasDAO implements IReservasDAO {
     }
 
     @Override
-    public boolean cambiarEstadoReserva(int idReserva, EstadoReserva estado){
+    public boolean cambiarEstadoReserva(int idReserva, EstadoReserva estado) {
         String sql = """
-                    UPDATE reservas
-                    SET estadoReserva = ?
-                    WHERE idReserva = ?;
-        """;
-        try(Connection conexion = Conexion.conectar();
-            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+                            UPDATE reservas
+                            SET estadoReserva = ?
+                            WHERE idReserva = ?;
+                """;
+        try (Connection conexion = Conexion.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             sentencia.setString(1, estado.name());
             sentencia.setInt(2, idReserva);
-            sentencia.executeUpdate();
-            return true;
-        }catch (SQLException e){
+            return sentencia.executeUpdate() > 0;
+        } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }

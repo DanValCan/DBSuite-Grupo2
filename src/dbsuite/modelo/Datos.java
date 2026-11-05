@@ -1,10 +1,10 @@
 package dbsuite.modelo;
 
-import dbsuite.dao.DAOFactory;
-import dbsuite.dao.interfaces.IClientesDAO;
-import dbsuite.dao.interfaces.IHabitacionesDAO;
-import dbsuite.dao.interfaces.IHotelesDAO;
-import dbsuite.dao.interfaces.IReservasDAO;
+import dbsuite.modelo.dao.DAOFactory;
+import dbsuite.modelo.dao.interfaces.IClientesDAO;
+import dbsuite.modelo.dao.interfaces.IHabitacionesDAO;
+import dbsuite.modelo.dao.interfaces.IHotelesDAO;
+import dbsuite.modelo.dao.interfaces.IReservasDAO;
 
 import java.time.LocalDate;
 import java.util.List;

@@ -1,13 +1,10 @@
-package dbsuite.dao.implementaciones;
+package dbsuite.modelo.dao.implementaciones;
 
-import dbsuite.dao.interfaces.IHotelesDAO;
+import dbsuite.modelo.dao.interfaces.IHotelesDAO;
 import dbsuite.database.Conexion;
 import dbsuite.modelo.Hotel;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,17 +16,27 @@ public class HotelesDAO implements IHotelesDAO {
         String sql = "INSERT INTO hoteles(nombre, ciudad, codigoPostal) VALUES (?, ?, ?)";
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
+             PreparedStatement sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             sentencia.setString(1, hotel.getNombre());
             sentencia.setString(2, hotel.getCiudad());
             sentencia.setString(3, hotel.getCodigoPostal());
 
-            return sentencia.executeUpdate() > 0; //ejecuta la update y devuelve un booleano si se ha podido actualizar el cliente
+            int filas = sentencia.executeUpdate();
 
-        }
-        catch (SQLException e){
-            e.printStackTrace(); //TODO
+            if (filas > 0) {
+                try (ResultSet resultado = sentencia.getGeneratedKeys()) {
+                    if (resultado.next()) {
+                        hotel.setIdHotel(resultado.getInt(1));
+                    }
+                }
+                return true;
+            }
+
+            return false;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
             return false;
         }
     }
@@ -132,6 +139,7 @@ public class HotelesDAO implements IHotelesDAO {
             sentencia.setString(1, hotel.getNombre());
             sentencia.setString(2, hotel.getCiudad());
             sentencia.setString(3, hotel.getCodigoPostal());
+            sentencia.setInt(4, hotel.getIdHotel());
 
             return sentencia.executeUpdate() > 0;
 

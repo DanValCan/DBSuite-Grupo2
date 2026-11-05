@@ -1,4 +1,4 @@
-package dbsuite.dao.interfaces;
+package dbsuite.modelo.dao.interfaces;
 
 import dbsuite.modelo.Hotel;
 

@@ -1,14 +1,11 @@
-package dbsuite.dao.implementaciones;
+package dbsuite.modelo.dao.implementaciones;
 
-import dbsuite.dao.interfaces.IClientesDAO;
 import dbsuite.database.Conexion;
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.TipoDocumento;
+import dbsuite.modelo.dao.interfaces.IClientesDAO;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,11 +23,11 @@ public class ClientesDAO implements IClientesDAO {
     */
 
     @Override
-    public boolean agregarCliente(Cliente c){
+    public boolean agregarCliente(Cliente c) {
         String sql = "INSERT INTO clientes(nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numeroDocumento) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = Conexion.conectar();
-            PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
+             PreparedStatement sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             sentencia.setString(1, c.getNombre());
             sentencia.setString(2, c.getApellido());
@@ -40,27 +37,36 @@ public class ClientesDAO implements IClientesDAO {
             sentencia.setString(6, c.getTipoDocumento().name());
             sentencia.setString(7, c.getNumeroDocumento());
 
-            return sentencia.executeUpdate() > 0; //ejecuta la update y devuelve un booleano si se ha podido actualizar el cliente
+            int filas = sentencia.executeUpdate();
 
-        }
-        catch (SQLException e){
-            e.printStackTrace(); //TODO
+            if (filas > 0) {
+                try (ResultSet resultado = sentencia.getGeneratedKeys()) {
+                    if (resultado.next()) {
+                        c.setIdCliente(resultado.getInt(1));
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
             return false;
         }
-
     }
 
     @Override
-    public Cliente buscarPorId(int idCliente){
+    public Cliente buscarPorId(int idCliente) {
         String sql = "SELECT * FROM clientes WHERE idCliente = ?";
 
         try (Connection conexion = Conexion.conectar();
-            PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
             sentencia.setInt(1, idCliente);//dos condiciones en el try
 
-            try (ResultSet resultado =  sentencia.executeQuery()){ //este try se usa para CERRAR el proceso de resultset al obtener resultados
-                if (resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) { //este try se usa para CERRAR el proceso de resultset al obtener resultados
+                if (resultado.next()) {
                     String nombre = resultado.getString("nombre");
                     String apellido = resultado.getString("apellido");
                     String telefono = resultado.getString("telefono");
@@ -74,14 +80,14 @@ public class ClientesDAO implements IClientesDAO {
                 }
                 return null;
             }
-        } catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return null;
         }
     }
 
     @Override
-    public List<Cliente> buscarClientePorNombreApellido(String texto){
+    public List<Cliente> buscarClientePorNombreApellido(String texto) {
         String sql = "SELECT * FROM clientes WHERE LOWER(apellido) LIKE ? OR LOWER(nombre) LIKE ?";
         List<Cliente> clientes = new ArrayList<>();
         texto = texto.toLowerCase();
@@ -92,8 +98,8 @@ public class ClientesDAO implements IClientesDAO {
             sentencia.setString(1, texto + "%");
             sentencia.setString(2, texto + "%");
 
-            try (ResultSet resultado =  sentencia.executeQuery()){
-                while (resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
                     int idCliente = resultado.getInt("idCliente");
                     String nombre = resultado.getString("nombre");
                     String apellido = resultado.getString("apellido");
@@ -108,7 +114,7 @@ public class ClientesDAO implements IClientesDAO {
                 }
             }
 
-        } catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return clientes; //devuelve lista vacia si da error
 
@@ -117,15 +123,15 @@ public class ClientesDAO implements IClientesDAO {
     }
 
     @Override
-    public List<Cliente> listarClientes(){
+    public List<Cliente> listarClientes() {
         String sql = "SELECT * FROM clientes";
         List<Cliente> clientes = new ArrayList<>();
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
-            try (ResultSet resultado =  sentencia.executeQuery()){
-                while (resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
                     int idCliente = resultado.getInt("idCliente");
                     String nombre = resultado.getString("nombre");
                     String apellido = resultado.getString("apellido");
@@ -140,7 +146,7 @@ public class ClientesDAO implements IClientesDAO {
                 }
             }
 
-        } catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return clientes;
         }
@@ -148,11 +154,11 @@ public class ClientesDAO implements IClientesDAO {
     }
 
     @Override
-    public boolean actualizarCliente(Cliente c){
+    public boolean actualizarCliente(Cliente c) {
         String sql = "UPDATE clientes SET nombre = ?, apellido = ?, telefono = ?, email = ?, codigoPostal = ?, tipoDocumento = ?, numeroDocumento = ? WHERE idCliente = ?";
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
 
             sentencia.setString(1, c.getNombre());
             sentencia.setString(2, c.getApellido());
@@ -164,8 +170,7 @@ public class ClientesDAO implements IClientesDAO {
             sentencia.setInt(8, c.getIdCliente());
 
             return sentencia.executeUpdate() > 0;
-        }
-        catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return false;
         }
@@ -173,18 +178,20 @@ public class ClientesDAO implements IClientesDAO {
     }
 
     @Override
-    public boolean eliminarCliente(int idCliente){
+    public boolean eliminarCliente(int idCliente) {
         String sql = "DELETE FROM clientes WHERE idCliente = ?";
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
 
-            sentencia.setInt(1,idCliente);
+            sentencia.setInt(1, idCliente);
             return sentencia.executeUpdate() > 0;
-        }
-        catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return false;
+            //AA
+
+
         }
 
     }
