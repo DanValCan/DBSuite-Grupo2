@@ -14,67 +14,29 @@ public class HabitacionController
     {
         this.datos = datos;
     }
-
     public List<Habitacion> listarHabitaciones(Hotel hotel)
     {
-        return hotel.getHabitaciones();
+        return datos.obtenerHabitacionesHotel(hotel);
+    }
+    public boolean agregarHabitacion(Hotel hotel, Habitacion habitacion) {
+        return datos.agregarHabitacion(habitacion, hotel.getIdHotel());
+    }
+    public Habitacion buscarHabitacionPorId(int idHabitacion) {
+        return datos.obtenerHabitacionPorId(idHabitacion);
     }
 
-    public void agregarHabitacion(Hotel hotel, Habitacion habitacion)
+    public boolean eliminarHabitacion(int idHabitacion)
     {
-        hotel.agregarHabitacion(habitacion);
+        return datos.eliminarHabitacion(idHabitacion);
     }
 
-    public Habitacion buscarHabitacionPorId(Hotel hotel, int idHabitacion)
-    {
-        for (Habitacion habitacion : hotel.getHabitaciones())
-        {
-            if (habitacion.getIdHabitacion() == idHabitacion)
-            {
-                return habitacion;
-            }
-        }
-
-        return null;
+    public List<Habitacion> filtrarHabitacionesPorCapacidad(Hotel hotel, int numeroPersonas) {
+        return datos.obtenerHabitacionesCapacidad(hotel, numeroPersonas);
+    }
+    public List<Habitacion> obtenerHabitacionesPorReserva(Reserva reserva){
+        return datos.obtenerHabitacionesPorReserva(reserva);
     }
 
-    public boolean eliminarHabitacion(Hotel hotel, int idHabitacion)
-    {
-        Habitacion habitacion =
-                buscarHabitacionPorId(hotel, idHabitacion);
-
-        if (habitacion == null)
-        {
-            return false;
-        }
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getHabitaciones().contains(habitacion))
-            {
-                return false;
-            }
-        }
-
-        return hotel.eliminarHabitacion(habitacion);
-    }
-
-    public List<Habitacion> filtrarHabitacionesPorCapacidad(
-            Hotel hotel,
-            int numeroPersonas)
-    {
-        List<Habitacion> encontradas = new ArrayList<>();
-
-        for (Habitacion habitacion : hotel.getHabitaciones())
-        {
-            if (habitacion.getCapacidad() >= numeroPersonas)
-            {
-                encontradas.add(habitacion);
-            }
-        }
-
-        return encontradas;
-    }
 
     /**
      * Comprueba la disponibilidad usando intervalos de estancia semiabiertos:
@@ -98,34 +60,15 @@ public class HabitacionController
      * Comprueba la disponibilidad excluyendo, si se indica, la reserva que se
      * está modificando.
      */
-    public boolean estaHabitacionDisponible(
+    public boolean estaHabitacionDisponible( //TODO cuando haga reservas
             Habitacion habitacion,
             LocalDate fechaEntrada,
             LocalDate fechaSalida,
-            Integer idReservaIgnorar)
-    {
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (idReservaIgnorar != null
-                    && reserva.getIdReserva() == idReservaIgnorar)
-            {
-                continue;
-            }
+            Integer idReservaIgnorar) {
 
-            if (reserva.getHabitaciones().contains(habitacion))
-            {
-                if (reserva.getEstado() != EstadoReserva.CANCELADA)
-                {
-                    if (fechaEntrada.isBefore(reserva.getFechaSalida())
-                            && fechaSalida.isAfter(reserva.getFechaEntrada()))
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
+        String fEntrada = fechaEntrada.toString();
+        String fSalida = fechaSalida.toString();
+        return datos.estaHabitacionDisponible(habitacion, fEntrada, fSalida, idReservaIgnorar);
     }
 
     public List<Habitacion> buscarHabitacionesDisponibles(
@@ -133,20 +76,10 @@ public class HabitacionController
             LocalDate fechaEntrada,
             LocalDate fechaSalida)
     {
-        List<Habitacion> disponibles = new ArrayList<>();
+        String fEntrada = fechaEntrada.toString();
+        String fSalida = fechaSalida.toString();
 
-        for (Habitacion habitacion : hotel.getHabitaciones())
-        {
-            if (estaHabitacionDisponible(
-                    habitacion,
-                    fechaEntrada,
-                    fechaSalida))
-            {
-                disponibles.add(habitacion);
-            }
-        }
-
-        return disponibles;
+        return datos.buscarHabitacionesDisponibles(hotel, fEntrada, fSalida);
     }
 
     public int contarHabitacionesDisponibles(
@@ -161,21 +94,9 @@ public class HabitacionController
         ).size();
     }
 
-    public List<Habitacion> filtrarHabitacionesPorTipo(
-            Hotel hotel,
-            Class<? extends Habitacion> tipo)
-    {
-        List<Habitacion> encontradas = new ArrayList<>();
-
-        for (Habitacion habitacion : hotel.getHabitaciones())
-        {
-            if (tipo.isInstance(habitacion))
-            {
-                encontradas.add(habitacion);
-            }
-        }
-
-        return encontradas;
+    public List<Habitacion> filtrarHabitacionesPorTipo(Hotel hotel, Class<? extends Habitacion> tipo) {
+        String tipoHabitacion = tipo.getSimpleName();
+        return datos.filtrarHabitacionesPorTipo(hotel.getIdHotel(), tipoHabitacion);
     }
 
     public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(
@@ -184,23 +105,10 @@ public class HabitacionController
             LocalDate fechaSalida,
             Class<? extends Habitacion> tipo)
     {
-        List<Habitacion> encontradas = new ArrayList<>();
-
-        List<Habitacion> disponibles =
-                buscarHabitacionesDisponibles(
-                        hotel,
-                        fechaEntrada,
-                        fechaSalida
-                );
-
-        for (Habitacion habitacion : disponibles)
-        {
-            if (tipo.isInstance(habitacion))
-            {
-                encontradas.add(habitacion);
-            }
-        }
-
-        return encontradas;
+        
+        String fEntrada = fechaEntrada.toString();
+        String fSalida = fechaSalida.toString();
+        String sTipo = tipo.getSimpleName();
+        return datos.buscarHabitacionesDisponiblesPorTipo(hotel, sTipo, fEntrada, fSalida);
     }
 }

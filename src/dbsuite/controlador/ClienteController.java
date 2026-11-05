@@ -2,9 +2,7 @@ package dbsuite.controlador;
 
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.Datos;
-import dbsuite.modelo.Reserva;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ClienteController
@@ -27,66 +25,21 @@ public class ClienteController
 
     public Cliente buscarClientePorId(int idCliente)
     {
-        for(Cliente cliente : datos.getClientes())
-        {
-            if(cliente.getIdCliente() == idCliente)
-            {
-                return cliente;
-            }
-        }
-        return null;
+        return datos.obtenerClientePorId(idCliente);
     }
 
     public boolean eliminarCliente(int idCliente)
     {
-        Cliente cliente = buscarClientePorId(idCliente);
-
-        if (cliente == null)
-        {
-            return false;
-        }
-
-        for (Reserva reserva : datos.getReservas())
-        {
-            if (reserva.getCliente() == cliente)
-            {
-                return false;
-            }
-        }
-
-        return datos.eliminarCliente(cliente);
+        return datos.eliminarCliente(idCliente);
     }
 
-    public boolean modificarCliente(int idCliente, Cliente nuevosDatos)
+    public boolean modificarCliente(Cliente nuevosDatos)
     {
-        Cliente cliente = buscarClientePorId(idCliente);
-
-        if(cliente != null)
-        {
-            cliente.setNombre(nuevosDatos.getNombre());
-            cliente.setApellido(nuevosDatos.getApellido());
-            cliente.setTelefono(nuevosDatos.getTelefono());
-            cliente.setEmail(nuevosDatos.getEmail());
-            cliente.setCodigoPostal(nuevosDatos.getCodigoPostal());
-            cliente.setTipoDocumento(nuevosDatos.getTipoDocumento());
-            cliente.setNumeroDocumento(nuevosDatos.getNumeroDocumento());
-
-            return true;
-        }
-        return false;
+       return datos.actualizarCliente(nuevosDatos);
     }
-
-    public List<Cliente> buscarClientePorNombreApellido(String texto)
+public List<Cliente> buscarClientePorNombreApellido(String texto)
     {
-        List<Cliente> encontrados = new ArrayList<>();
-
-        for(Cliente cliente : datos.getClientes())
-        {
-            if(cliente.getNombre().equalsIgnoreCase(texto) || cliente.getApellido().equalsIgnoreCase(texto))
-            {
-                encontrados.add(cliente);
-            }
-        }
-        return encontrados;
+        return datos.obtenerClientePorNombreApellido(texto);
     }
+
 }

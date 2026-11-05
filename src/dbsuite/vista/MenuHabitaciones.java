@@ -128,22 +128,13 @@ public class MenuHabitaciones
 
     private void buscarHabitacionPorId()
     {
-        Hotel hotel = seleccionarHotel();
-
-        if (hotel == null)
-        {
-            return;
-        }
-
+        //dado que las habitaciones tienen ID Unico no necesitamos saber el hotel
         int idHabitacion = entrada.leerEntero(
                 "ID de la habitación: "
         );
-
+        
         Habitacion habitacion =
-                controlador.buscarHabitacionPorId(
-                        hotel,
-                        idHabitacion
-                );
+                controlador.buscarHabitacionPorId(idHabitacion);
 
         if (habitacion == null)
         {
@@ -159,20 +150,13 @@ public class MenuHabitaciones
 
     private void eliminarHabitacion()
     {
-        Hotel hotel = seleccionarHotel();
-
-        if (hotel == null)
-        {
-            return;
-        }
-
+      
         int idHabitacion = entrada.leerEntero(
                 "ID de la habitación a eliminar: "
         );
 
         boolean eliminada =
                 controlador.eliminarHabitacion(
-                        hotel,
                         idHabitacion
                 );
 
@@ -401,21 +385,6 @@ public class MenuHabitaciones
             return;
         }
 
-        int idHabitacion = entrada.leerEntero(
-                "ID de la habitación: "
-        );
-
-        if (controlador.buscarHabitacionPorId(
-                hotel,
-                idHabitacion) != null)
-        {
-            System.out.println(
-                    "Ya existe una habitación con ese ID en el hotel."
-            );
-
-            return;
-        }
-
         int numeroHabitacion = entrada.leerEntero(
                 "Número de habitación: "
         );
@@ -481,10 +450,10 @@ public class MenuHabitaciones
                 yield new DobleVistaMar(
                         playaGrande,
                         playaPequena,
-                        idHabitacion,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        hotel.getIdHotel()
                 );
             }
 
@@ -499,10 +468,10 @@ public class MenuHabitaciones
                 yield new DobleTerraza(
                         balcon,
                         terraza,
-                        idHabitacion,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        hotel.getIdHotel()
                 );
             }
 
@@ -517,10 +486,10 @@ public class MenuHabitaciones
                 yield new Suite(
                         kingBed,
                         twinBed,
-                        idHabitacion,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        hotel.getIdHotel()
                 );
             }
 
@@ -539,14 +508,17 @@ public class MenuHabitaciones
             return;
         }
 
-        controlador.agregarHabitacion(
+        if (controlador.agregarHabitacion(
                 hotel,
                 habitacion
-        );
+        )) {
 
-        System.out.println(
-                "Habitación añadida correctamente."
-        );
+            System.out.println(
+                    "Habitación añadida correctamente."
+            );
+        }else{
+            System.out.println("Error al agregar la habitacion");
+        }
 
     }
     private boolean leerSiNo(String mensaje)

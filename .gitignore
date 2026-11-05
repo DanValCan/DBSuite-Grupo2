@@ -31,3 +31,5 @@ bin/
 ### Nuestro Ignores ###
 Diagramas/
 /.idea/
+/todo.md
+src/dbsuite/utilidad/Conexion.java

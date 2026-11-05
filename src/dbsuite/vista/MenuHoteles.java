@@ -119,18 +119,6 @@ public class MenuHoteles
 
     private void agregarHotel()
     {
-        int idHotel = entrada.leerEntero(
-                "ID del hotel: "
-        );
-
-        if (controlador.buscarHotelPorId(idHotel) != null)
-        {
-            System.out.println(
-                    "Ya existe un hotel con ese ID."
-            );
-
-            return;
-        }
 
         String nombre = entrada.leerTexto(
                 "Nombre del hotel: "
@@ -145,7 +133,6 @@ public class MenuHoteles
         );
 
         Hotel hotel = new Hotel(
-                idHotel,
                 nombre,
                 ciudad,
                 codigoPostal

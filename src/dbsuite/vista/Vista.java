@@ -4,8 +4,7 @@ import dbsuite.controlador.Controlador;
 
 import java.util.Scanner;
 
-public class Vista
-{
+public class Vista {
     private final Scanner scanner;
     private final Controlador controlador;
 
@@ -14,8 +13,7 @@ public class Vista
     private final MenuHabitaciones menuHabitaciones;
     private final MenuReservas menuReservas;
 
-    public Vista(Controlador controlador)
-    {
+    public Vista(Controlador controlador) {
         this.controlador = controlador;
         this.scanner = new Scanner(System.in);
 
@@ -25,28 +23,23 @@ public class Vista
         this.menuReservas = new MenuReservas(controlador, scanner);
     }
 
-    public void iniciar()
-    {
+    public void iniciar() {
         int opcion;
 
-        do
-        {
+        do {
             mostrarMenuPrincipal();
 
             opcion = leerEntero("Seleccione una opción: ");
 
-            switch (opcion)
-            {
+            switch (opcion) {
                 case 1 -> menuClientes.mostrar();
                 case 2 -> menuHoteles.mostrar();
                 case 3 -> menuHabitaciones.mostrar();
                 case 4 -> menuReservas.mostrar();
 
-                case 0 ->
-                        System.out.println("Cerrando DBSuite...");
+                case 0 -> System.out.println("Cerrando DBSuite...");
 
-                default ->
-                        System.out.println("Opción no válida.");
+                default -> System.out.println("Opción no válida.");
             }
 
         } while (opcion != 0);
@@ -54,8 +47,7 @@ public class Vista
         scanner.close();
     }
 
-    private void mostrarMenuPrincipal()
-    {
+    private void mostrarMenuPrincipal() {
         System.out.println("""
                 
                 ╭──────────────────────────╮
@@ -73,25 +65,21 @@ public class Vista
                 """);
     }
 
-    private int leerEntero(String mensaje)
-    {
-        while (true)
-        {
+    private int leerEntero(String mensaje) {
+        while (true) {
             System.out.print(mensaje);
+
 
             String entrada = scanner.nextLine();
 
-            try
-            {
+            try {
                 return Integer.parseInt(entrada);
-            }
-            catch (NumberFormatException e)
-            {
+            } catch (NumberFormatException e) {
                 System.out.println("""
-                                ╭───────────────────────────────────╮
-                                │ Debes introducir un número válido │
-                                ╰───────────────────────────────────╯
-                                """);
+                        ╭───────────────────────────────────╮
+                        │ Debes introducir un número válido │
+                        ╰───────────────────────────────────╯
+                        """);
             }
         }
     }
