@@ -1,7 +1,5 @@
 package dbsuite.modelo.dao;
 
-import dbsuite.modelo.dao.implementaciones.*;
-import dbsuite.modelo.dao.interfaces.*;
 import dbsuite.modelo.dao.implementaciones.ClientesDAO;
 import dbsuite.modelo.dao.implementaciones.HabitacionesDAO;
 import dbsuite.modelo.dao.implementaciones.HotelesDAO;

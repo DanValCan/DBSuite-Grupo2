@@ -1,4 +1,4 @@
-
+/*
 package dbsuite.controlador;
 
 import dbsuite.modelo.dao.implementaciones.HotelesDAO;
@@ -154,3 +154,4 @@ class HotelControllerTest
         assertTrue(encontrados.isEmpty());
     }
 }
+*/

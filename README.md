@@ -1,21 +1,11 @@
 # DBSuite - Sistema de Gestión Hotelera
 
-DBSuite es una aplicación de consola desarrollada en Java para la gestión integral de reservas, clientes, habitaciones y servicios de una cadena hotelera.
+DBSuite es una aplicación de consola desarrollada en Java para la gestión integral de reservas, clientes, habitaciones y
+servicios de una cadena hotelera.
 
-El proyecto implementa una arquitectura **MVC (Modelo-Vista-Controlador)**, con persistencia de datos en **MySQL** mediante JDBC y patrones de diseño como **DAO (Data Access Object)** y **Factory**, favoreciendo la separación de responsabilidades, la modularidad y el mantenimiento del código.
-
----
-
-## 👥 Autores y Equipo de Desarrollo
-
-Este proyecto ha sido desarrollado de forma colaborativa por el siguiente equipo:
-
-* Carlota Losada 
-* Gerardo de Dios Sánchez
-* Sebastián García Almirón
-* **Javier Amadoz Campos
-* Víctor Blanch Piña
-* Jaime Alemany Codina
+El proyecto implementa una arquitectura **MVC (Modelo-Vista-Controlador)**, con persistencia de datos en **MySQL**
+mediante JDBC y patrones de diseño como **DAO (Data Access Object)** y **Factory**, favoreciendo la separación de
+responsabilidades, la modularidad y el mantenimiento del código.
 
 ---
 
@@ -47,24 +37,32 @@ La aplicación permite gestionar los principales elementos de un sistema hoteler
 
 ## 🏗️ Arquitectura y patrones de diseño
 
-El proyecto sigue una arquitectura **MVC (Modelo-Vista-Controlador)**, que permite separar las responsabilidades de la aplicación y organizar el código en diferentes capas.
+El proyecto sigue una arquitectura **MVC (Modelo-Vista-Controlador)**, que permite separar las responsabilidades de la
+aplicación y organizar el código en diferentes capas.
 
 ### Arquitectura MVC
 
-- **Modelo (Model):** contiene las entidades y clases que representan los elementos del dominio, como clientes, habitaciones y reservas.
-- **Vista (View):** proporciona la interfaz de usuario mediante consola, mostrando información y recogiendo las entradas del usuario.
-- **Controlador (Controller):** gestiona las operaciones de la aplicación, recibe las acciones de la vista y coordina las operaciones sobre el modelo.
+- **Modelo (Model):** contiene las entidades y clases que representan los elementos del dominio, como clientes,
+  habitaciones y reservas.
+- **Vista (View):** proporciona la interfaz de usuario mediante consola, mostrando información y recogiendo las entradas
+  del usuario.
+- **Controlador (Controller):** gestiona las operaciones de la aplicación, recibe las acciones de la vista y coordina
+  las operaciones sobre el modelo.
 
 ### Patrones de diseño
 
 Además, se utilizan los siguientes patrones:
 
-- **DAO (Data Access Object):** encapsula las operaciones de acceso a la base de datos, separando la lógica de persistencia del resto de la aplicación. Se utilizan interfaces e implementaciones concretas para definir las operaciones de cada entidad.
-- **Factory:** centraliza la creación de los objetos DAO y proporciona las implementaciones correspondientes, reduciendo el acoplamiento entre los controladores y las clases de acceso a datos.
+- **DAO (Data Access Object):** encapsula las operaciones de acceso a la base de datos, separando la lógica de
+  persistencia del resto de la aplicación. Se utilizan interfaces e implementaciones concretas para definir las
+  operaciones de cada entidad.
+- **Factory:** centraliza la creación de los objetos DAO y proporciona las implementaciones correspondientes, reduciendo
+  el acoplamiento entre los controladores y las clases de acceso a datos.
 
 ### Acceso a datos
 
-La comunicación con MySQL se realiza mediante **JDBC**, utilizando conexiones y sentencias preparadas (`PreparedStatement`) para ejecutar las operaciones SQL.
+La comunicación con MySQL se realiza mediante **JDBC**, utilizando conexiones y sentencias preparadas
+(`PreparedStatement`) para ejecutar las operaciones SQL.
 
 ---
 
