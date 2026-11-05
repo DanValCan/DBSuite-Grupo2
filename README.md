@@ -9,6 +9,10 @@ responsabilidades, la modularidad y el mantenimiento del código.
 
 ---
 
+Prerequisito: configurar ConexionEjemplo, y cambiar el nombre a Conexion.
+
+---
+
 ## ✨ Funcionalidades
 
 La aplicación permite gestionar los principales elementos de un sistema hotelero:
