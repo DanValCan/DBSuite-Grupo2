@@ -83,11 +83,11 @@ DBSuite/
 ├── src/
 │   └── dbsuite/
 │       ├── controlador/          # Lógica de control y gestión de eventos
-│       ├── dao/                  # Capa de acceso a datos (Patrón DAO)
-│       │   ├── implementaciones/ # Implementaciones JDBC de los DAOs
-│       │   └── interfaces/       # Interfaces de los DAOs
 │       ├── database/             # Conexión y gestión de MySQL
 │       ├── modelo/               # Entidades y clases de dominio
+              ├── dao/                  # Capa de acceso a datos (Patrón DAO)
+              │       │   ├── implementaciones/ # Implementaciones JDBC de los DAOs
+              │       │   └── interfaces/       # Interfaces de los DAOs
 │       └── vista/                # Interfaz de usuario por consola
 ├── test/
 │   └── dbsuite/

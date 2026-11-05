@@ -1,8 +1,8 @@
 package dbsuite.modelo.dao.implementaciones;
 
-import dbsuite.modelo.dao.interfaces.IHotelesDAO;
-import dbsuite.database.Conexion;
 import dbsuite.modelo.Hotel;
+import dbsuite.modelo.dao.interfaces.IHotelesDAO;
+import dbsuite.utilidad.Conexion;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -43,15 +43,15 @@ public class HotelesDAO implements IHotelesDAO {
 
     //READ
     @Override
-    public List<Hotel> listarHoteles(){
+    public List<Hotel> listarHoteles() {
         String sql = "SELECT * FROM hoteles";
         List<Hotel> hoteles = new ArrayList<>();
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
 
-            try (ResultSet resultado = sentencia.executeQuery()){
-                while (resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
                     int id = resultado.getInt("idHotel");
                     String nombre = resultado.getString("nombre");
                     String ciudad = resultado.getString("ciudad");
@@ -62,8 +62,7 @@ public class HotelesDAO implements IHotelesDAO {
                 }
 
             }
-        }
-        catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return hoteles;
         }
@@ -75,11 +74,11 @@ public class HotelesDAO implements IHotelesDAO {
         String sql = "SELECT * FROM hoteles WHERE idHotel = ?";
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
 
             sentencia.setInt(1, id);
 
-            try(ResultSet resultado = sentencia.executeQuery()) {
+            try (ResultSet resultado = sentencia.executeQuery()) {
                 if (resultado.next()) {
                     String nombre = resultado.getString("nombre");
                     String ciudad = resultado.getString("ciudad");
@@ -91,8 +90,7 @@ public class HotelesDAO implements IHotelesDAO {
                 }
                 return null;
             }
-        }
-        catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return null;
         }
@@ -105,12 +103,12 @@ public class HotelesDAO implements IHotelesDAO {
         ciudad = ciudad.toLowerCase();
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
 
             sentencia.setString(1, "%" + ciudad + "%");
 
-            try (ResultSet resultado = sentencia.executeQuery()){
-                while (resultado.next()){
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
                     int id = resultado.getInt("idHotel");
                     String nombre = resultado.getString("nombre");
                     String codigoPostal = resultado.getString("codigoPostal");
@@ -121,8 +119,7 @@ public class HotelesDAO implements IHotelesDAO {
                 }
 
             }
-        }
-        catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return hoteles;
         }
@@ -153,12 +150,11 @@ public class HotelesDAO implements IHotelesDAO {
     public boolean eliminarHotel(int idHotel) {
         String sql = "DELETE FROM hoteles WHERE idHotel = ?";
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)){ //dos condiciones en el try
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
 
-            sentencia.setInt(1,idHotel);
+            sentencia.setInt(1, idHotel);
             return sentencia.executeUpdate() > 0;
-        }
-        catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return false;
         }

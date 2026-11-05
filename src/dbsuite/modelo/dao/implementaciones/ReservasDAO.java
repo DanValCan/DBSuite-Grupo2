@@ -1,10 +1,10 @@
 package dbsuite.modelo.dao.implementaciones;
 
-import dbsuite.database.Conexion;
 import dbsuite.modelo.EstadoReserva;
 import dbsuite.modelo.Habitacion;
 import dbsuite.modelo.Reserva;
 import dbsuite.modelo.dao.interfaces.IReservasDAO;
+import dbsuite.utilidad.Conexion;
 
 import java.sql.*;
 import java.time.LocalDate;

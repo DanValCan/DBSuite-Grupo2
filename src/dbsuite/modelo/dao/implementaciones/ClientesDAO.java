@@ -1,9 +1,9 @@
 package dbsuite.modelo.dao.implementaciones;
 
-import dbsuite.database.Conexion;
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.TipoDocumento;
 import dbsuite.modelo.dao.interfaces.IClientesDAO;
+import dbsuite.utilidad.Conexion;
 
 import java.sql.*;
 import java.util.ArrayList;

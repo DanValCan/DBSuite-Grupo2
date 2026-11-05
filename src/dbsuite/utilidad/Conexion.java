@@ -1,4 +1,4 @@
-package dbsuite.database;
+package dbsuite.utilidad;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -11,7 +11,7 @@ public class Conexion {
     private static final String USER = "root";
     private static final String PASSWORD = "admin";
 
-    public static Connection conectar() throws SQLException{
+    public static Connection conectar() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
 
     }
