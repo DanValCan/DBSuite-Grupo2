@@ -1,9 +1,11 @@
-/*
 package dbsuite.controlador;
 
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.TipoDocumento;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.UUID;
@@ -11,14 +13,13 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests de ClienteController")
-class ClienteControllerTest
-{
+class ClienteControllerTest {
     private Controlador controlador;
     private String marca;
+    private int idClienteCreado = -1;
 
     @BeforeEach
-    void setUp()
-    {
+    void setUp() {
         controlador = new Controlador();
 
         // Identificador único para evitar coincidencias con otros registros
@@ -26,20 +27,13 @@ class ClienteControllerTest
     }
 
     @AfterEach
-    void tearDown()
-    {
-        // Eliminar los clientes creados durante el test
-        List<Cliente> clientes =
-                controlador.buscarClientePorNombreApellido(marca);
-
-        for (Cliente cliente : clientes)
-        {
-            controlador.eliminarCliente(cliente.getIdCliente());
+    void tearDown() {
+        if (idClienteCreado > 0) {
+            controlador.eliminarCliente(idClienteCreado);
         }
     }
 
-    private Cliente crearCliente()
-    {
+    private Cliente crearCliente() {
         return new Cliente(
                 marca,
                 "Prueba",
@@ -51,8 +45,7 @@ class ClienteControllerTest
         );
     }
 
-    private Cliente registrarCliente()
-    {
+    private Cliente registrarCliente() {
         Cliente cliente = crearCliente();
 
         assertTrue(controlador.agregarCliente(cliente));
@@ -62,13 +55,15 @@ class ClienteControllerTest
 
         assertFalse(encontrados.isEmpty());
 
-        return encontrados.get(0);
-    }
+        Cliente registrado = encontrados.get(0);
+        idClienteCreado = registrado.getIdCliente();
 
+        return registrado;
+    }
+    
     @Test
     @DisplayName("Añadir cliente correctamente")
-    void agregarCliente()
-    {
+    void agregarCliente() {
         Cliente cliente = crearCliente();
 
         boolean resultado = controlador.agregarCliente(cliente);
@@ -79,13 +74,15 @@ class ClienteControllerTest
                 controlador.buscarClientePorNombreApellido(marca);
 
         assertFalse(encontrados.isEmpty());
+
+        idClienteCreado = encontrados.get(0).getIdCliente();
+
         assertEquals(marca, encontrados.get(0).getNombre());
     }
 
     @Test
     @DisplayName("Listar clientes correctamente")
-    void listarClientes()
-    {
+    void listarClientes() {
         Cliente registrado = registrarCliente();
 
         List<Cliente> clientes = controlador.listarClientes();
@@ -101,8 +98,7 @@ class ClienteControllerTest
 
     @Test
     @DisplayName("Buscar cliente existente por ID")
-    void buscarClienteExistente()
-    {
+    void buscarClienteExistente() {
         Cliente registrado = registrarCliente();
 
         Cliente encontrado =
@@ -115,8 +111,7 @@ class ClienteControllerTest
 
     @Test
     @DisplayName("Buscar cliente inexistente por ID")
-    void buscarClienteInexistente()
-    {
+    void buscarClienteInexistente() {
         Cliente encontrado = controlador.buscarClientePorId(-1);
 
         assertNull(encontrado);
@@ -124,8 +119,7 @@ class ClienteControllerTest
 
     @Test
     @DisplayName("Buscar cliente por nombre")
-    void buscarClientePorNombre()
-    {
+    void buscarClientePorNombre() {
         registrarCliente();
 
         List<Cliente> encontrados =
@@ -137,8 +131,7 @@ class ClienteControllerTest
 
     @Test
     @DisplayName("Modificar cliente correctamente")
-    void modificarCliente()
-    {
+    void modificarCliente() {
         Cliente registrado = registrarCliente();
 
         Cliente nuevosDatos = new Cliente(
@@ -169,8 +162,7 @@ class ClienteControllerTest
 
     @Test
     @DisplayName("Eliminar cliente correctamente")
-    void eliminarCliente()
-    {
+    void eliminarCliente() {
         Cliente registrado = registrarCliente();
 
         boolean resultado =
@@ -186,11 +178,9 @@ class ClienteControllerTest
 
     @Test
     @DisplayName("Eliminar cliente inexistente")
-    void eliminarClienteInexistente()
-    {
+    void eliminarClienteInexistente() {
         boolean resultado = controlador.eliminarCliente(-1);
 
         assertFalse(resultado);
     }
 }
-*/

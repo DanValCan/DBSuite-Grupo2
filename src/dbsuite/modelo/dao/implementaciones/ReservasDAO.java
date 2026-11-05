@@ -209,7 +209,7 @@ public class ReservasDAO implements IReservasDAO {
                 WHERE idReserva = ?""";
 
         String sqlDetalleReserva = "DELETE FROM detalleReservas WHERE idReserva = ?";
-        String sqlUpdateDetalleReserva = "INSERT INTO detalleReservas VALUES (?, ?)";
+        String sqlUpdateDetalleReserva = "INSERT INTO detalleReservas (idReserva, idHabitacion) VALUES (?, ?)";
 
         try (Connection conexion = Conexion.conectar()) {
             conexion.setAutoCommit(false);
@@ -360,6 +360,43 @@ public class ReservasDAO implements IReservasDAO {
             return false;
         }
 
+    }
+
+    @Override
+    public boolean eliminarReserva(int idReserva) {
+
+        String sqlDetalle = "DELETE FROM detalleReservas WHERE idReserva = ?";
+        String sqlReserva = "DELETE FROM reservas WHERE idReserva = ?";
+
+        try (Connection conexion = Conexion.conectar()) {
+
+            conexion.setAutoCommit(false);
+
+            try (PreparedStatement sentenciaDetalle =
+                         conexion.prepareStatement(sqlDetalle);
+                 PreparedStatement sentenciaReserva =
+                         conexion.prepareStatement(sqlReserva)) {
+
+                // Primero eliminamos las habitaciones asociadas.
+                sentenciaDetalle.setInt(1, idReserva);
+                sentenciaDetalle.executeUpdate();
+
+                // Después eliminamos la reserva.
+                sentenciaReserva.setInt(1, idReserva);
+                int filasEliminadas = sentenciaReserva.executeUpdate();
+
+                conexion.commit();
+
+                return filasEliminadas > 0;
+
+            } catch (SQLException e) {
+                conexion.rollback();
+                return false;
+            }
+
+        } catch (SQLException e) {
+            return false;
+        }
     }
 
 }

@@ -196,6 +196,7 @@ public class ReservaController {
                 habitaciones
         );
         nuevosDatos.setImporteTotal(nuevoImporte);
+
         return datos.modificarReserva(idReserva, nuevosDatos, habitaciones);
     }
 
@@ -253,5 +254,9 @@ public class ReservaController {
         }
 
         return false;
+    }
+
+    public boolean eliminarReserva(int idReserva) {
+        return datos.eliminarReserva(idReserva);
     }
 }

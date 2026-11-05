@@ -1,11 +1,11 @@
-/*
-package dbsuite;
+package dbsuite.controlador;
 
-import dbsuite.controlador.Controlador;
-import dbsuite.modelo.dao.implementaciones.HotelesDAO;
 import dbsuite.modelo.*;
-
-import org.junit.jupiter.api.*;
+import dbsuite.modelo.dao.implementaciones.HotelesDAO;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
@@ -143,4 +143,4 @@ class HabitacionControllerTest {
     }
 
 }
-*/
+

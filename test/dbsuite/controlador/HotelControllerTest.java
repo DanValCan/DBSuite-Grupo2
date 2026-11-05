@@ -1,9 +1,11 @@
-/*
 package dbsuite.controlador;
 
-import dbsuite.modelo.dao.implementaciones.HotelesDAO;
 import dbsuite.modelo.Hotel;
-import org.junit.jupiter.api.*;
+import dbsuite.modelo.dao.implementaciones.HotelesDAO;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.UUID;
@@ -11,14 +13,12 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests de HotelController")
-class HotelControllerTest
-{
+class HotelControllerTest {
     private Controlador controlador;
     private String marca;
 
     @BeforeEach
-    void setUp()
-    {
+    void setUp() {
         controlador = new Controlador();
 
         marca = "JUnit" + UUID.randomUUID()
@@ -26,22 +26,19 @@ class HotelControllerTest
     }
 
     @AfterEach
-    void tearDown()
-    {
+    void tearDown() {
         // Limpiar los hoteles creados durante el test
         List<Hotel> hoteles =
                 controlador.buscarHotelesPorCiudad(marca);
 
         HotelesDAO dao = new HotelesDAO();
 
-        for (Hotel hotel : hoteles)
-        {
+        for (Hotel hotel : hoteles) {
             dao.eliminarHotel(hotel.getIdHotel());
         }
     }
 
-    private Hotel crearHotel()
-    {
+    private Hotel crearHotel() {
         return new Hotel(
                 "Hotel " + marca,
                 marca,
@@ -49,8 +46,7 @@ class HotelControllerTest
         );
     }
 
-    private Hotel registrarHotel()
-    {
+    private Hotel registrarHotel() {
         Hotel hotel = crearHotel();
 
         controlador.agregarHotel(hotel);
@@ -65,8 +61,7 @@ class HotelControllerTest
 
     @Test
     @DisplayName("Añadir hotel correctamente")
-    void agregarHotel()
-    {
+    void agregarHotel() {
         Hotel hotel = crearHotel();
 
         controlador.agregarHotel(hotel);
@@ -85,8 +80,7 @@ class HotelControllerTest
 
     @Test
     @DisplayName("Listar hoteles correctamente")
-    void listarHoteles()
-    {
+    void listarHoteles() {
         Hotel registrado = registrarHotel();
 
         List<Hotel> hoteles = controlador.listarHoteles();
@@ -102,8 +96,7 @@ class HotelControllerTest
 
     @Test
     @DisplayName("Buscar hotel existente por ID")
-    void buscarHotelExistente()
-    {
+    void buscarHotelExistente() {
         Hotel registrado = registrarHotel();
 
         Hotel encontrado =
@@ -117,8 +110,7 @@ class HotelControllerTest
 
     @Test
     @DisplayName("Buscar hotel inexistente por ID")
-    void buscarHotelInexistente()
-    {
+    void buscarHotelInexistente() {
         Hotel encontrado = controlador.buscarHotelPorId(-1);
 
         assertNull(encontrado);
@@ -126,8 +118,7 @@ class HotelControllerTest
 
     @Test
     @DisplayName("Buscar hoteles por ciudad")
-    void buscarHotelesPorCiudad()
-    {
+    void buscarHotelesPorCiudad() {
         registrarHotel();
 
         List<Hotel> encontrados =
@@ -144,8 +135,7 @@ class HotelControllerTest
 
     @Test
     @DisplayName("Buscar hoteles por ciudad inexistente")
-    void buscarHotelesPorCiudadInexistente()
-    {
+    void buscarHotelesPorCiudadInexistente() {
         List<Hotel> encontrados =
                 controlador.buscarHotelesPorCiudad(
                         "CiudadInexistente" + marca
@@ -154,4 +144,3 @@ class HotelControllerTest
         assertTrue(encontrados.isEmpty());
     }
 }
-*/
