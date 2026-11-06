@@ -35,9 +35,9 @@ public class DobleTerraza extends Habitacion
     @Override
     public String toString()
     {
-        return "DobleTerraza{" +
-                "balcon=" + balcon +
-                ", terraza=" + terraza +
-                "} " + super.toString();
+        return "Doble terraza | "
+                + datosHabitacion()
+                + " | Balcón: " + siNo(balcon)
+                + " | Terraza: " + siNo(terraza);
     }
 }

@@ -1,6 +1,7 @@
 package dbsuite.vista;
 
 import java.time.LocalDate;
+<<<<<<< HEAD
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -32,11 +33,42 @@ public final class Entrada {
             try {
                 return Integer.parseInt(SCANNER.nextLine().trim());
             } catch (NumberFormatException e) {
+=======
+import java.time.format.DateTimeParseException;
+import java.util.Scanner;
+
+public class Entrada
+{
+    private final Scanner scanner;
+
+    public Entrada(Scanner scanner)
+    {
+        this.scanner = scanner;
+    }
+
+    public String leerTexto(String mensaje)
+    {
+        System.out.print(mensaje);
+        return scanner.nextLine().trim();
+    }
+
+    public int leerEntero(String mensaje)
+    {
+        while (true)
+        {
+            try
+            {
+                return Integer.parseInt(leerTexto(mensaje));
+            }
+            catch (NumberFormatException e)
+            {
+>>>>>>> e7d57bdf0004de695bf5f8b28c4ec6956399fd03
                 System.out.println("Introduce un número entero válido.");
             }
         }
     }
 
+<<<<<<< HEAD
     public static int leerEnteroEnRango(String mensaje, int minimo, int maximo) {
         while (true) {
             int numero = leerEntero(mensaje);
@@ -62,10 +94,26 @@ public final class Entrada {
                 System.out.println("El número debe ser mayor que 0.");
             } catch (NumberFormatException e) {
                 System.out.println("Introduce un número válido (por ejemplo 99.50).");
+=======
+    public double leerDouble(String mensaje)
+    {
+        while (true)
+        {
+            try
+            {
+                return Double.parseDouble(
+                        leerTexto(mensaje).replace(',', '.')
+                );
+            }
+            catch (NumberFormatException e)
+            {
+                System.out.println("Introduce un número válido.");
+>>>>>>> e7d57bdf0004de695bf5f8b28c4ec6956399fd03
             }
         }
     }
 
+<<<<<<< HEAD
     public static LocalDate leerFecha(String mensaje) {
         while (true) {
             System.out.print(mensaje);
@@ -111,6 +159,22 @@ public final class Entrada {
                 return numeros;
             }
             System.out.println("Escribe números separados por comas (por ejemplo 1,2,3).");
+=======
+    public LocalDate leerFecha(String mensaje)
+    {
+        while (true)
+        {
+            try
+            {
+                return LocalDate.parse(leerTexto(mensaje));
+            }
+            catch (DateTimeParseException e)
+            {
+                System.out.println(
+                        "Formato incorrecto. Usa AAAA-MM-DD."
+                );
+            }
+>>>>>>> e7d57bdf0004de695bf5f8b28c4ec6956399fd03
         }
     }
 }

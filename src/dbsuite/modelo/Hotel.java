@@ -1,16 +1,14 @@
 package dbsuite.modelo;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class Hotel
 {
+    private final List<Habitacion> habitaciones = new ArrayList<>();
 
-    // Relaciones
-    private List<Habitacion> habitaciones = new ArrayList<>();
-    private List<Reserva> reservas = new ArrayList<>();
-
-    // Atributos
     private int idHotel;
     private String nombre;
     private String ciudad;
@@ -26,22 +24,55 @@ public class Hotel
 
     public List<Habitacion> getHabitaciones()
     {
-        return habitaciones;
+        return Collections.unmodifiableList(habitaciones);
     }
 
     public void setHabitaciones(List<Habitacion> habitaciones)
     {
-        this.habitaciones = habitaciones;
+        List<Habitacion> nuevasHabitaciones =
+                new ArrayList<>(Objects.requireNonNull(habitaciones));
+
+        for (Habitacion habitacion : this.habitaciones)
+        {
+            habitacion.setHotel(null);
+        }
+
+        this.habitaciones.clear();
+
+        for (Habitacion habitacion : nuevasHabitaciones)
+        {
+            agregarHabitacion(habitacion);
+        }
     }
 
-    public List<Reserva> getReservas()
+    public void agregarHabitacion(Habitacion habitacion)
     {
-        return reservas;
+        Objects.requireNonNull(habitacion);
+
+        if (habitacion.getHotel() != null
+                && habitacion.getHotel() != this)
+        {
+            throw new IllegalArgumentException(
+                    "La habitación ya pertenece a otro hotel."
+            );
+        }
+
+        if (!habitaciones.contains(habitacion))
+        {
+            habitaciones.add(habitacion);
+            habitacion.setHotel(this);
+        }
     }
 
-    public void setReservas(List<Reserva> reservas)
+    public boolean eliminarHabitacion(Habitacion habitacion)
     {
-        this.reservas = reservas;
+        if (!habitaciones.remove(habitacion))
+        {
+            return false;
+        }
+
+        habitacion.setHotel(null);
+        return true;
     }
 
     public int getIdHotel()
@@ -87,6 +118,7 @@ public class Hotel
     @Override
     public String toString()
     {
+<<<<<<< HEAD
         return "Hotel{" +
                 "habitaciones=" + habitaciones +
                 ", reservas=" + reservas +
@@ -95,5 +127,14 @@ public class Hotel
                 ", ciudad='" + ciudad + '\'' +
                 ", codigoPostal='" + codigoPostal + '\'' +
                 '}';
+=======
+        return "Hotel | ID: %d | %s | Ciudad: %s | CP: %s"
+                .formatted(
+                        idHotel,
+                        nombre,
+                        ciudad,
+                        codigoPostal
+                );
+>>>>>>> e7d57bdf0004de695bf5f8b28c4ec6956399fd03
     }
 }

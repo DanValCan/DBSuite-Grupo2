@@ -31,3 +31,6 @@ bin/
 ### Nuestro Ignores ###
 Diagramas/
 /.idea/
+
+### Datos de conexion locales ###
+config.properties

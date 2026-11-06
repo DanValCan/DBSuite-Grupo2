@@ -35,9 +35,9 @@ public class Suite extends Habitacion
     @Override
     public String toString()
     {
-        return "Suite{" +
-                "kingBed=" + kingBed +
-                ", twinBed=" + twinBed +
-                "} " + super.toString();
+        return "Suite | "
+                + datosHabitacion()
+                + " | Cama King: " + siNo(kingBed)
+                + " | Camas Twin: " + siNo(twinBed);
     }
 }

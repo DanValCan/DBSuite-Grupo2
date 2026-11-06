@@ -35,9 +35,9 @@ public class DobleVistaMar extends Habitacion
     @Override
     public String toString()
     {
-        return "DobleVistaMar{" +
-                "playaGrande=" + playaGrande +
-                ", playaPequena=" + playaPequena +
-                "} " + super.toString();
+        return "Doble vista mar | "
+                + datosHabitacion()
+                + " | Playa grande: " + siNo(playaGrande)
+                + " | Playa pequeña: " + siNo(playaPequena);
     }
 }

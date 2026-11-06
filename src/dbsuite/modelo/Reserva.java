@@ -3,17 +3,16 @@ package dbsuite.modelo;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class Reserva
 {
-
-    // Relaciones
     private Cliente cliente;
     private Hotel hotel;
     private List<Habitacion> habitaciones = new ArrayList<>();
 
-    // Atributos
     private int idReserva;
     private LocalDate fechaEntrada;
     private LocalDate fechaSalida;
@@ -22,6 +21,8 @@ public class Reserva
     private EstadoReserva estado;
 
     public Reserva(int idReserva,
+                   Cliente cliente,
+                   Hotel hotel,
                    LocalDate fechaEntrada,
                    LocalDate fechaSalida,
                    int numeroPersonas,
@@ -29,19 +30,13 @@ public class Reserva
                    EstadoReserva estado) {
 
         this.idReserva = idReserva;
+        this.cliente = cliente;
+        this.hotel = hotel;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
         this.numeroPersonas = numeroPersonas;
         this.importeTotal = importeTotal;
         this.estado = estado;
-    }
-
-    public void addHabitacion(Habitacion habitacion) {
-        habitaciones.add(habitacion);
-    }
-
-    public void removeHabitacion(Habitacion habitacion) {
-        habitaciones.remove(habitacion);
     }
 
     private String formatearFechaEspana(LocalDate fecha) {
@@ -73,11 +68,20 @@ public class Reserva
     }
 
     public List<Habitacion> getHabitaciones() {
-        return habitaciones;
+        return Collections.unmodifiableList(habitaciones);
     }
 
     public void setHabitaciones(List<Habitacion> habitaciones) {
-        this.habitaciones = habitaciones;
+        List<Habitacion> nuevasHabitaciones =
+                new ArrayList<>(Objects.requireNonNull(habitaciones));
+
+        if (nuevasHabitaciones.contains(null)) {
+            throw new IllegalArgumentException(
+                    "La reserva no puede contener habitaciones nulas."
+            );
+        }
+
+        this.habitaciones = nuevasHabitaciones;
     }
 
     public int getIdReserva() {
@@ -129,6 +133,7 @@ public class Reserva
     }
 
     @Override
+<<<<<<< HEAD
     public String toString() {
         return "Reserva{" +
                 "idReserva=" + idReserva +
@@ -138,5 +143,18 @@ public class Reserva
                 ", importeTotal=" + importeTotal +
                 ", estado=" + estado +
                 '}';
+=======
+    public String toString()
+    {
+        return "Reserva | ID: %d | %s → %s | Personas: %d | Total: %.2f € | Estado: %s"
+                .formatted(
+                        idReserva,
+                        formatearFechaEspana(fechaEntrada),
+                        formatearFechaEspana(fechaSalida),
+                        numeroPersonas,
+                        importeTotal,
+                        estado
+                );
+>>>>>>> e7d57bdf0004de695bf5f8b28c4ec6956399fd03
     }
 }
