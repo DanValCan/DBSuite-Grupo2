@@ -1,38 +1,30 @@
 package dbsuite.controlador;
 
+import dbsuite.modelo.Datos;
 import dbsuite.modelo.Hotel;
-import dbsuite.modelo.dao.DAOException;
-import dbsuite.modelo.dao.HotelDAO;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class HotelController
 {
-    // El mas simple de los cuatro ya que todos sus metodos son una linea que delega en el DAO
-    private final HotelDAO hotelDAO;
-
-    public HotelController(HotelDAO hotelDAO)
+    private Datos datos;
+    public HotelController(Datos datos)
     {
-        this.hotelDAO = hotelDAO;
+        this.datos = datos;
     }
-
-    public List<Hotel> listarHoteles() throws DAOException
+    public List<Hotel> listarHoteles()
     {
-        return hotelDAO.listar();
+        return datos.getHoteles();
     }
-
-    public List<Hotel> buscarHotelesPorCiudad(String ciudad) throws DAOException
-    {
-        return hotelDAO.buscarPorCiudad(ciudad);
+    public List<Hotel> buscarHotelesPorCiudad(String ciudad) {
+        return datos.getHotelesPorCiudad(ciudad);
     }
-
-    public void agregarHotel(Hotel hotel) throws DAOException
+    public void agregarHotel(Hotel hotel)
     {
-        hotelDAO.insertar(hotel);
+        datos.agregarHotel(hotel);
     }
-
-    public Hotel buscarHotelPorId(int idHotel) throws DAOException
-    {
-        return hotelDAO.buscarPorId(idHotel);
+    public Hotel buscarHotelPorId(int idHotel) {
+        return datos.buscarHotelPorId(idHotel);
     }
 }

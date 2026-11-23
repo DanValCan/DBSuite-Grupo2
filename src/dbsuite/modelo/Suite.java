@@ -5,9 +5,16 @@ public class Suite extends Habitacion
     private boolean kingBed;
     private boolean twinBed;
 
+    public Suite(boolean kingBed, boolean twinBed, int numeroHabitacion,
+                 int capacidad, double precioPorNoche, int idHotel){
+        super(numeroHabitacion, capacidad, precioPorNoche, idHotel);
+        this.kingBed = kingBed;
+        this.twinBed = twinBed;
+    }
+
     public Suite(boolean kingBed, boolean twinBed, int idHabitacion, int numeroHabitacion,
-                 int capacidad, double precioPorNoche){
-        super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche);
+                 int capacidad, double precioPorNoche, int idHotel){
+        super(idHabitacion, numeroHabitacion, capacidad, precioPorNoche, idHotel);
         this.kingBed = kingBed;
         this.twinBed = twinBed;
     }

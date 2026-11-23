@@ -31,6 +31,5 @@ bin/
 ### Nuestro Ignores ###
 Diagramas/
 /.idea/
-
-### Datos de conexion locales ###
-config.properties
+/todo.md
+src/dbsuite/utilidad/Conexion.java

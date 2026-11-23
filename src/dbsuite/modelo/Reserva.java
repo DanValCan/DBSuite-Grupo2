@@ -2,16 +2,10 @@ package dbsuite.modelo;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
 
 public class Reserva
 {
-    private Cliente cliente;
-    private Hotel hotel;
-    private List<Habitacion> habitaciones = new ArrayList<>();
+    private int idCliente;
 
     private int idReserva;
     private LocalDate fechaEntrada;
@@ -20,9 +14,24 @@ public class Reserva
     private double importeTotal;
     private EstadoReserva estado;
 
+    //sin idHotel se determinara por set en el sql
+    public Reserva(int idCliente,
+                   LocalDate fechaEntrada,
+                   LocalDate fechaSalida,
+                   int numeroPersonas,
+                   double importeTotal,
+                   EstadoReserva estado) {
+
+        this.idCliente = idCliente;
+        this.fechaEntrada = fechaEntrada;
+        this.fechaSalida = fechaSalida;
+        this.numeroPersonas = numeroPersonas;
+        this.importeTotal = importeTotal;
+        this.estado = estado;
+    }
+    
     public Reserva(int idReserva,
-                   Cliente cliente,
-                   Hotel hotel,
+                   int idCliente,
                    LocalDate fechaEntrada,
                    LocalDate fechaSalida,
                    int numeroPersonas,
@@ -30,8 +39,7 @@ public class Reserva
                    EstadoReserva estado) {
 
         this.idReserva = idReserva;
-        this.cliente = cliente;
-        this.hotel = hotel;
+        this.idCliente = idCliente;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
         this.numeroPersonas = numeroPersonas;
@@ -41,53 +49,23 @@ public class Reserva
 
     private String formatearFechaEspana(LocalDate fecha) {
 
-        if (fecha == null) {
-            return "";
-        }
+        if (fecha == null) return "";
 
-        DateTimeFormatter formato =
-                DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         return fecha.format(formato);
     }
 
-    public Cliente getCliente() {
-        return cliente;
+    public int getIdCliente() {
+        return idCliente;
     }
-
-    public void setCliente(Cliente cliente) {
-        this.cliente = cliente;
-    }
-
-    public Hotel getHotel() {
-        return hotel;
-    }
-
-    public void setHotel(Hotel hotel) {
-        this.hotel = hotel;
-    }
-
-    public List<Habitacion> getHabitaciones() {
-        return Collections.unmodifiableList(habitaciones);
-    }
-
-    public void setHabitaciones(List<Habitacion> habitaciones) {
-        List<Habitacion> nuevasHabitaciones =
-                new ArrayList<>(Objects.requireNonNull(habitaciones));
-
-        if (nuevasHabitaciones.contains(null)) {
-            throw new IllegalArgumentException(
-                    "La reserva no puede contener habitaciones nulas."
-            );
-        }
-
-        this.habitaciones = nuevasHabitaciones;
+    public void setIdCliente(int idCliente) {
+        this.idCliente = idCliente;
     }
 
     public int getIdReserva() {
         return idReserva;
     }
-
     public void setIdReserva(int idReserva) {
         this.idReserva = idReserva;
     }
@@ -95,7 +73,6 @@ public class Reserva
     public LocalDate getFechaEntrada() {
         return fechaEntrada;
     }
-
     public void setFechaEntrada(LocalDate fechaEntrada) {
         this.fechaEntrada = fechaEntrada;
     }
@@ -103,7 +80,6 @@ public class Reserva
     public LocalDate getFechaSalida() {
         return fechaSalida;
     }
-
     public void setFechaSalida(LocalDate fechaSalida) {
         this.fechaSalida = fechaSalida;
     }
@@ -111,7 +87,6 @@ public class Reserva
     public int getNumeroPersonas() {
         return numeroPersonas;
     }
-
     public void setNumeroPersonas(int numeroPersonas) {
         this.numeroPersonas = numeroPersonas;
     }
@@ -119,7 +94,6 @@ public class Reserva
     public double getImporteTotal() {
         return importeTotal;
     }
-
     public void setImporteTotal(double importeTotal) {
         this.importeTotal = importeTotal;
     }
@@ -127,23 +101,11 @@ public class Reserva
     public EstadoReserva getEstado() {
         return estado;
     }
-
     public void setEstado(EstadoReserva estado) {
         this.estado = estado;
     }
 
     @Override
-<<<<<<< HEAD
-    public String toString() {
-        return "Reserva{" +
-                "idReserva=" + idReserva +
-                ", fechaEntrada=" + formatearFechaEspana(fechaEntrada) +
-                ", fechaSalida=" + formatearFechaEspana(fechaSalida) +
-                ", numeroPersonas=" + numeroPersonas +
-                ", importeTotal=" + importeTotal +
-                ", estado=" + estado +
-                '}';
-=======
     public String toString()
     {
         return "Reserva | ID: %d | %s → %s | Personas: %d | Total: %.2f € | Estado: %s"
@@ -155,6 +117,5 @@ public class Reserva
                         importeTotal,
                         estado
                 );
->>>>>>> e7d57bdf0004de695bf5f8b28c4ec6956399fd03
     }
 }

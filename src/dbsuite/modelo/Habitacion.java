@@ -2,30 +2,42 @@ package dbsuite.modelo;
 
 public abstract class Habitacion
 {
-    private Hotel hotel;
+    private int idHotel;
 
     private int idHabitacion;
     private int numeroHabitacion;
     private int capacidad;
     private double precioPorNoche;
 
+    public Habitacion(int numeroHabitacion,
+                      int capacidad, double precioPorNoche, int idHotel)
+    {
+        this.numeroHabitacion = numeroHabitacion;
+        this.capacidad = capacidad;
+        this.precioPorNoche = precioPorNoche;
+        this.idHotel = idHotel;
+    }
+
     public Habitacion(int idHabitacion, int numeroHabitacion,
-                      int capacidad, double precioPorNoche)
+                      int capacidad, double precioPorNoche, int idHotel)
     {
 
         this.idHabitacion = idHabitacion;
         this.numeroHabitacion = numeroHabitacion;
         this.capacidad = capacidad;
         this.precioPorNoche = precioPorNoche;
+        this.idHotel = idHotel;
     }
     protected String datosHabitacion()
     {
-        return "ID: %d | Nº: %d | Capacidad: %d | %.2f €/noche"
+        return "ID: %d | Nº: %d | Capacidad: %d | %.2f €/noche | idHotel: %d"
                 .formatted(
                         idHabitacion,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        idHotel
+
                 );
     }
 
@@ -34,14 +46,14 @@ public abstract class Habitacion
         return valor ? "Sí" : "No";
     }
 
-    public Hotel getHotel()
+    public int getIdHotel()
     {
-        return hotel;
+        return idHotel;
     }
 
-    void setHotel(Hotel hotel)
+    void setIdHotel(int idHotel)
     {
-        this.hotel = hotel;
+        this.idHotel = idHotel;
     }
 
     public int getIdHabitacion()

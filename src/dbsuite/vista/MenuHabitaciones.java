@@ -2,7 +2,6 @@ package dbsuite.vista;
 
 import dbsuite.controlador.Controlador;
 import dbsuite.modelo.*;
-import dbsuite.modelo.dao.DAOException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -10,7 +9,6 @@ import java.util.Scanner;
 
 public class MenuHabitaciones
 {
-
     private final Controlador controlador;
     private final Entrada entrada;
 
@@ -50,43 +48,27 @@ public class MenuHabitaciones
                     "Selecciona una opción: "
             );
 
-            try
+            switch (opcion)
             {
-                ejecutarOpcion(opcion);
-            }
-            catch (DAOException e)
-            {
-                System.out.println(
-                        "Error de base de datos: " + e.getMessage()
-                );
+                case 1 -> listarHabitaciones();
+                case 2 -> buscarHabitacionPorId();
+                case 3 -> agregarHabitacion();
+                case 4 -> eliminarHabitacion();
+                case 5 -> filtrarPorCapacidad();
+                case 6 -> buscarDisponibles();
+                case 7 -> contarDisponibles();
+                case 8 -> filtrarPorTipo();
+                case 9 -> buscarDisponiblesPorTipo();
+                case 0 -> { }
+
+                default ->
+                        System.out.println("Opción no válida.");
             }
 
         } while (opcion != 0);
     }
 
-    // Sacamos el switch aqui para tener un solo try catch en el bucle de arriba ya que si no habria
-    // que repetirlo en cada opcion
-    private void ejecutarOpcion(int opcion) throws DAOException
-    {
-        switch (opcion)
-        {
-            case 1 -> listarHabitaciones();
-            case 2 -> buscarHabitacionPorId();
-            case 3 -> agregarHabitacion();
-            case 4 -> eliminarHabitacion();
-            case 5 -> filtrarPorCapacidad();
-            case 6 -> buscarDisponibles();
-            case 7 -> contarDisponibles();
-            case 8 -> filtrarPorTipo();
-            case 9 -> buscarDisponiblesPorTipo();
-            case 0 -> { }
-
-            default ->
-                    System.out.println("Opción no válida.");
-        }
-    }
-
-    private Hotel seleccionarHotel() throws DAOException
+    private Hotel seleccionarHotel()
     {
         List<Hotel> hoteles = controlador.listarHoteles();
 
@@ -120,7 +102,7 @@ public class MenuHabitaciones
         return hotel;
     }
 
-    private void listarHabitaciones() throws DAOException
+    private void listarHabitaciones()
     {
         Hotel hotel = seleccionarHotel();
 
@@ -144,24 +126,15 @@ public class MenuHabitaciones
         habitaciones.forEach(System.out::println);
     }
 
-    private void buscarHabitacionPorId() throws DAOException
+    private void buscarHabitacionPorId()
     {
-        Hotel hotel = seleccionarHotel();
-
-        if (hotel == null)
-        {
-            return;
-        }
-
+        //dado que las habitaciones tienen ID Unico no necesitamos saber el hotel
         int idHabitacion = entrada.leerEntero(
                 "ID de la habitación: "
         );
-
+        
         Habitacion habitacion =
-                controlador.buscarHabitacionPorId(
-                        hotel,
-                        idHabitacion
-                );
+                controlador.buscarHabitacionPorId(idHabitacion);
 
         if (habitacion == null)
         {
@@ -175,22 +148,15 @@ public class MenuHabitaciones
         System.out.println(habitacion);
     }
 
-    private void eliminarHabitacion() throws DAOException
+    private void eliminarHabitacion()
     {
-        Hotel hotel = seleccionarHotel();
-
-        if (hotel == null)
-        {
-            return;
-        }
-
+      
         int idHabitacion = entrada.leerEntero(
                 "ID de la habitación a eliminar: "
         );
 
         boolean eliminada =
                 controlador.eliminarHabitacion(
-                        hotel,
                         idHabitacion
                 );
 
@@ -208,7 +174,7 @@ public class MenuHabitaciones
         }
     }
 
-    private void filtrarPorCapacidad() throws DAOException
+    private void filtrarPorCapacidad()
     {
         Hotel hotel = seleccionarHotel();
 
@@ -239,7 +205,7 @@ public class MenuHabitaciones
         mostrarHabitaciones(habitaciones);
     }
 
-    private void buscarDisponibles() throws DAOException
+    private void buscarDisponibles()
     {
         Hotel hotel = seleccionarHotel();
 
@@ -268,7 +234,7 @@ public class MenuHabitaciones
         mostrarHabitaciones(habitaciones);
     }
 
-    private void contarDisponibles() throws DAOException
+    private void contarDisponibles()
     {
         Hotel hotel = seleccionarHotel();
 
@@ -299,7 +265,7 @@ public class MenuHabitaciones
         );
     }
 
-    private void filtrarPorTipo() throws DAOException
+    private void filtrarPorTipo()
     {
         Hotel hotel = seleccionarHotel();
 
@@ -325,7 +291,7 @@ public class MenuHabitaciones
         mostrarHabitaciones(habitaciones);
     }
 
-    private void buscarDisponiblesPorTipo() throws DAOException
+    private void buscarDisponiblesPorTipo()
     {
         Hotel hotel = seleccionarHotel();
 
@@ -410,27 +376,12 @@ public class MenuHabitaciones
         habitaciones.forEach(System.out::println);
     }
 
-    private void agregarHabitacion() throws DAOException
+    private void agregarHabitacion()
     {
         Hotel hotel = seleccionarHotel();
 
         if (hotel == null)
         {
-            return;
-        }
-
-        int idHabitacion = entrada.leerEntero(
-                "ID de la habitación: "
-        );
-
-        if (controlador.buscarHabitacionPorId(
-                hotel,
-                idHabitacion) != null)
-        {
-            System.out.println(
-                    "Ya existe una habitación con ese ID en el hotel."
-            );
-
             return;
         }
 
@@ -499,10 +450,10 @@ public class MenuHabitaciones
                 yield new DobleVistaMar(
                         playaGrande,
                         playaPequena,
-                        idHabitacion,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        hotel.getIdHotel()
                 );
             }
 
@@ -517,10 +468,10 @@ public class MenuHabitaciones
                 yield new DobleTerraza(
                         balcon,
                         terraza,
-                        idHabitacion,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        hotel.getIdHotel()
                 );
             }
 
@@ -535,10 +486,10 @@ public class MenuHabitaciones
                 yield new Suite(
                         kingBed,
                         twinBed,
-                        idHabitacion,
                         numeroHabitacion,
                         capacidad,
-                        precioPorNoche
+                        precioPorNoche,
+                        hotel.getIdHotel()
                 );
             }
 
@@ -557,14 +508,17 @@ public class MenuHabitaciones
             return;
         }
 
-        controlador.agregarHabitacion(
+        if (controlador.agregarHabitacion(
                 hotel,
                 habitacion
-        );
+        )) {
 
-        System.out.println(
-                "Habitación añadida correctamente."
-        );
+            System.out.println(
+                    "Habitación añadida correctamente."
+            );
+        }else{
+            System.out.println("Error al agregar la habitacion");
+        }
 
     }
     private boolean leerSiNo(String mensaje)

@@ -2,71 +2,185 @@ package dbsuite.controlador;
 
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.TipoDocumento;
-import dbsuite.modelo.dao.DAOException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.List;
+import java.util.UUID;
 
-class ClienteControllerTest
-{
-    @Test
-    void asignaUnIdAlAgregarUnCliente() throws DAOException
-    {
-        ClienteController controller = crearController();
-        Cliente cliente = crearCliente("Ada", "11111111A");
+import static org.junit.jupiter.api.Assertions.*;
 
-        assertTrue(controller.agregarCliente(cliente));
-        assertEquals(1, cliente.getIdCliente());
-        assertEquals(1, controller.listarClientes().size());
-        assertSame(cliente, controller.buscarClientePorId(1));
+@DisplayName("Tests de ClienteController")
+class ClienteControllerTest {
+    private Controlador controlador;
+    private String marca;
+    private int idClienteCreado = -1;
+
+    @BeforeEach
+    void setUp() {
+        controlador = new Controlador();
+
+        // Identificador único para evitar coincidencias con otros registros
+        marca = "JUnit" + UUID.randomUUID().toString().substring(0, 8);
     }
 
-    @Test
-    void rechazaUnClienteConDocumentoDuplicado() throws DAOException
-    {
-        ClienteController controller = crearController();
-
-        controller.agregarCliente(crearCliente("Ada", "11111111A"));
-
-        assertThrows(
-                DAOException.class,
-                () -> controller.agregarCliente(crearCliente("Grace", "11111111A"))
-        );
-        assertEquals(1, controller.listarClientes().size());
+    @AfterEach
+    void tearDown() {
+        if (idClienteCreado > 0) {
+            controlador.eliminarCliente(idClienteCreado);
+        }
     }
 
-    @Test
-    void aceptaClientesConDocumentosDistintos() throws DAOException
-    {
-        ClienteController controller = crearController();
-
-        assertTrue(controller.agregarCliente(crearCliente("Ada", "11111111A")));
-        assertTrue(controller.agregarCliente(crearCliente("Grace", "22222222B")));
-        assertEquals(2, controller.listarClientes().size());
-    }
-
-    private ClienteController crearController()
-    {
-        return new ClienteController(
-                new ClienteDAOEnMemoria(),
-                new ReservaDAOEnMemoria()
-        );
-    }
-
-    private Cliente crearCliente(String nombre, String documento)
-    {
+    private Cliente crearCliente() {
         return new Cliente(
-                0,
-                nombre,
-                "Lovelace",
-                "123456789",
-                nombre.toLowerCase() + "@test.com",
-                "07001",
+                marca,
+                "Prueba",
+                "600123456",
+                "test" + marca + "@test.com",
+                "28001",
                 TipoDocumento.DNI,
-                documento
+                marca.substring(4, 12) + "A"
         );
+    }
+
+    private Cliente registrarCliente() {
+        Cliente cliente = crearCliente();
+
+        assertTrue(controlador.agregarCliente(cliente));
+
+        List<Cliente> encontrados =
+                controlador.buscarClientePorNombreApellido(marca);
+
+        assertFalse(encontrados.isEmpty());
+
+        Cliente registrado = encontrados.get(0);
+        idClienteCreado = registrado.getIdCliente();
+
+        return registrado;
+    }
+    
+    @Test
+    @DisplayName("Añadir cliente correctamente")
+    void agregarCliente() {
+        Cliente cliente = crearCliente();
+
+        boolean resultado = controlador.agregarCliente(cliente);
+
+        assertTrue(resultado);
+
+        List<Cliente> encontrados =
+                controlador.buscarClientePorNombreApellido(marca);
+
+        assertFalse(encontrados.isEmpty());
+
+        idClienteCreado = encontrados.get(0).getIdCliente();
+
+        assertEquals(marca, encontrados.get(0).getNombre());
+    }
+
+    @Test
+    @DisplayName("Listar clientes correctamente")
+    void listarClientes() {
+        Cliente registrado = registrarCliente();
+
+        List<Cliente> clientes = controlador.listarClientes();
+
+        assertNotNull(clientes);
+
+        assertTrue(
+                clientes.stream().anyMatch(
+                        c -> c.getIdCliente() == registrado.getIdCliente()
+                )
+        );
+    }
+
+    @Test
+    @DisplayName("Buscar cliente existente por ID")
+    void buscarClienteExistente() {
+        Cliente registrado = registrarCliente();
+
+        Cliente encontrado =
+                controlador.buscarClientePorId(registrado.getIdCliente());
+
+        assertNotNull(encontrado);
+        assertEquals(registrado.getIdCliente(), encontrado.getIdCliente());
+        assertEquals(marca, encontrado.getNombre());
+    }
+
+    @Test
+    @DisplayName("Buscar cliente inexistente por ID")
+    void buscarClienteInexistente() {
+        Cliente encontrado = controlador.buscarClientePorId(-1);
+
+        assertNull(encontrado);
+    }
+
+    @Test
+    @DisplayName("Buscar cliente por nombre")
+    void buscarClientePorNombre() {
+        registrarCliente();
+
+        List<Cliente> encontrados =
+                controlador.buscarClientePorNombreApellido(marca);
+
+        assertFalse(encontrados.isEmpty());
+        assertEquals(marca, encontrados.get(0).getNombre());
+    }
+
+    @Test
+    @DisplayName("Modificar cliente correctamente")
+    void modificarCliente() {
+        Cliente registrado = registrarCliente();
+
+        Cliente nuevosDatos = new Cliente(
+                registrado.getIdCliente(),
+                "NombreModificado",
+                "ApellidoModificado",
+                "611111111",
+                "modificado" + marca + "@test.com",
+                "08001",
+                TipoDocumento.NIE,
+                "X" + marca.substring(4, 12)
+        );
+
+        boolean resultado = controlador.modificarCliente(nuevosDatos);
+
+        assertTrue(resultado);
+
+        Cliente actualizado =
+                controlador.buscarClientePorId(registrado.getIdCliente());
+
+        assertNotNull(actualizado);
+        assertEquals("NombreModificado", actualizado.getNombre());
+        assertEquals("ApellidoModificado", actualizado.getApellido());
+        assertEquals("611111111", actualizado.getTelefono());
+        assertEquals("modificado" + marca + "@test.com", actualizado.getEmail());
+        assertEquals(TipoDocumento.NIE, actualizado.getTipoDocumento());
+    }
+
+    @Test
+    @DisplayName("Eliminar cliente correctamente")
+    void eliminarCliente() {
+        Cliente registrado = registrarCliente();
+
+        boolean resultado =
+                controlador.eliminarCliente(registrado.getIdCliente());
+
+        assertTrue(resultado);
+
+        Cliente eliminado =
+                controlador.buscarClientePorId(registrado.getIdCliente());
+
+        assertNull(eliminado);
+    }
+
+    @Test
+    @DisplayName("Eliminar cliente inexistente")
+    void eliminarClienteInexistente() {
+        boolean resultado = controlador.eliminarCliente(-1);
+
+        assertFalse(resultado);
     }
 }

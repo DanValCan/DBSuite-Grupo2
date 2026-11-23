@@ -3,7 +3,6 @@ package dbsuite.vista;
 import dbsuite.controlador.Controlador;
 import dbsuite.modelo.Cliente;
 import dbsuite.modelo.TipoDocumento;
-import dbsuite.modelo.dao.DAOException;
 
 import java.util.List;
 import java.util.Scanner;
@@ -26,7 +25,7 @@ public class MenuClientes
         do
         {
             System.out.println("""
-
+                    
                     ╭───────────────────────────────╮
                     │      GESTIÓN DE CLIENTES      │
                     ╰───────────────────────────────╯
@@ -47,39 +46,23 @@ public class MenuClientes
                     "Selecciona una opción: "
             );
 
-            try
+            switch (opcion)
             {
-                ejecutarOpcion(opcion);
-            }
-            catch (DAOException e)
-            {
-                System.out.println(
-                        "Error de base de datos: " + e.getMessage()
-                );
+                case 1 -> listarClientes();
+                case 2 -> buscarClientePorId();
+                case 3 -> buscarClientePorNombreApellido();
+                case 4 -> agregarCliente();
+                case 5 -> modificarCliente();
+                case 6 -> eliminarCliente();
+                case 0 -> { }
+                default ->
+                        System.out.println("Opción no válida.");
             }
 
         } while (opcion != 0);
     }
 
-    // Sacamos el switch aqui para tener un solo try catch en el bucle de arriba ya que si no habria
-    // que repetirlo en cada opcion
-    private void ejecutarOpcion(int opcion) throws DAOException
-    {
-        switch (opcion)
-        {
-            case 1 -> listarClientes();
-            case 2 -> buscarClientePorId();
-            case 3 -> buscarClientePorNombreApellido();
-            case 4 -> agregarCliente();
-            case 5 -> modificarCliente();
-            case 6 -> eliminarCliente();
-            case 0 -> { }
-            default ->
-                    System.out.println("Opción no válida.");
-        }
-    }
-
-    private void listarClientes() throws DAOException
+    private void listarClientes()
     {
         List<Cliente> clientes =
                 controlador.listarClientes();
@@ -96,7 +79,7 @@ public class MenuClientes
         clientes.forEach(System.out::println);
     }
 
-    private void buscarClientePorId() throws DAOException
+    private void buscarClientePorId()
     {
         int id = entrada.leerEntero(
                 "ID del cliente: "
@@ -117,16 +100,13 @@ public class MenuClientes
         System.out.println(cliente);
     }
 
-    private void buscarClientePorNombreApellido() throws DAOException
+    private void buscarClientePorNombreApellido()
     {
         String texto = entrada.leerTexto(
                 "Nombre o apellido: "
         );
 
-        List<Cliente> clientes =
-                controlador.buscarClientePorNombreApellido(
-                        texto
-                );
+        List<Cliente> clientes = controlador.buscarClientePorNombreApellido(texto);
 
         if (clientes.isEmpty())
         {
@@ -140,7 +120,7 @@ public class MenuClientes
         clientes.forEach(System.out::println);
     }
 
-    private void agregarCliente() throws DAOException
+    private void agregarCliente()
     {
         String nombre = entrada.leerTexto(
                 "Nombre: "
@@ -162,15 +142,11 @@ public class MenuClientes
                 "Código postal: "
         );
 
-        TipoDocumento tipoDocumento =
-                leerTipoDocumento();
+        TipoDocumento tipoDocumento = leerTipoDocumento();
 
-        String numeroDocumento = entrada.leerTexto(
-                "Número de documento: "
-        );
+        String numeroDocumento = entrada.leerTexto("Número de documento: ");
 
         Cliente cliente = new Cliente(
-                0,
                 nombre,
                 apellido,
                 telefono,
@@ -180,65 +156,34 @@ public class MenuClientes
                 numeroDocumento
         );
 
-        if (controlador.agregarCliente(cliente))
-        {
-            System.out.println(
-                    "Cliente añadido correctamente con el ID "
-                            + cliente.getIdCliente() + "."
-            );
-        }
-        else
-        {
-            System.out.println(
-                    "No se pudo añadir el cliente."
-            );
-        }
+        if (controlador.agregarCliente(cliente)) System.out.println("Cliente añadido correctamente.");
+        else    System.out.println("Cliente no añadido");
     }
 
-    private void modificarCliente() throws DAOException
+    private void modificarCliente()
     {
-        int id = entrada.leerEntero(
-                "ID del cliente a modificar: "
-        );
+        int id = entrada.leerEntero("ID del cliente a modificar: ");
 
-        Cliente clienteExistente =
-                controlador.buscarClientePorId(id);
+        Cliente clienteExistente = controlador.buscarClientePorId(id);
 
-        if (clienteExistente == null)
-        {
-            System.out.println(
-                    "Cliente no encontrado."
-            );
-
+        if (clienteExistente == null) {
+            System.out.println("Cliente no encontrado.");
             return;
         }
 
-        String nombre = entrada.leerTexto(
-                "Nuevo nombre: "
-        );
+        String nombre = entrada.leerTexto("Nuevo nombre: ");
 
-        String apellido = entrada.leerTexto(
-                "Nuevo apellido: "
-        );
+        String apellido = entrada.leerTexto("Nuevo apellido: ");
 
-        String telefono = entrada.leerTexto(
-                "Nuevo teléfono: "
-        );
+        String telefono = entrada.leerTexto("Nuevo teléfono: ");
 
-        String email = entrada.leerTexto(
-                "Nuevo email: "
-        );
+        String email = entrada.leerTexto("Nuevo email: ");
 
-        String codigoPostal = entrada.leerTexto(
-                "Nuevo código postal: "
-        );
+        String codigoPostal = entrada.leerTexto("Nuevo código postal: ");
 
-        TipoDocumento tipoDocumento =
-                leerTipoDocumento();
+        TipoDocumento tipoDocumento = leerTipoDocumento();
 
-        String numeroDocumento = entrada.leerTexto(
-                "Nuevo número de documento: "
-        );
+        String numeroDocumento = entrada.leerTexto("Nuevo número de documento: ");
 
         Cliente nuevosDatos = new Cliente(
                 id,
@@ -251,47 +196,20 @@ public class MenuClientes
                 numeroDocumento
         );
 
-        boolean modificado =
-                controlador.modificarCliente(
-                        id,
-                        nuevosDatos
-                );
+        boolean modificado = controlador.modificarCliente(nuevosDatos);
+        if (modificado) System.out.println("Cliente modificado correctamente.");
+        else System.out.println("No se pudo modificar el cliente.");
 
-        if (modificado)
-        {
-            System.out.println(
-                    "Cliente modificado correctamente."
-            );
-        }
-        else
-        {
-            System.out.println(
-                    "No se pudo modificar el cliente."
-            );
-        }
     }
 
-    private void eliminarCliente() throws DAOException
+    private void eliminarCliente()
     {
-        int id = entrada.leerEntero(
-                "ID del cliente a eliminar: "
-        );
+        int id = entrada.leerEntero("ID del cliente a eliminar: ");
 
-        boolean eliminado =
-                controlador.eliminarCliente(id);
+        boolean eliminado = controlador.eliminarCliente(id);
+        if (eliminado)  System.out.println("Cliente eliminado correctamente.");
+        else System.out.println("Cliente no encontrado.");
 
-        if (eliminado)
-        {
-            System.out.println(
-                    "Cliente eliminado correctamente."
-            );
-        }
-        else
-        {
-            System.out.println(
-                    "No se pudo eliminar: el cliente no existe o tiene reservas."
-            );
-        }
     }
 
     private TipoDocumento leerTipoDocumento()
@@ -299,7 +217,7 @@ public class MenuClientes
         while (true)
         {
             System.out.println("""
-
+                    
                     Tipo de documento:
                     1. DNI
                     2. NIE

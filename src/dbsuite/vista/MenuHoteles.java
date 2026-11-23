@@ -2,14 +2,12 @@ package dbsuite.vista;
 
 import dbsuite.controlador.Controlador;
 import dbsuite.modelo.Hotel;
-import dbsuite.modelo.dao.DAOException;
 
 import java.util.List;
 import java.util.Scanner;
 
 public class MenuHoteles
 {
-
     private final Controlador controlador;
     private final Entrada entrada;
 
@@ -45,38 +43,22 @@ public class MenuHoteles
                     "Selecciona una opción: "
             );
 
-            try
+            switch (opcion)
             {
-                ejecutarOpcion(opcion);
-            }
-            catch (DAOException e)
-            {
-                System.out.println(
-                        "Error de base de datos: " + e.getMessage()
-                );
+                case 1 -> listarHoteles();
+                case 2 -> buscarHotelPorId();
+                case 3 -> buscarHotelesPorCiudad();
+                case 4 -> agregarHotel();
+                case 0 -> { }
+
+                default ->
+                        System.out.println("Opción no válida.");
             }
 
         } while (opcion != 0);
     }
 
-    // Sacamos el switch aqui para tener un solo try catch en el bucle de arriba ya que si no habria
-    // que repetirlo en cada opcion
-    private void ejecutarOpcion(int opcion) throws DAOException
-    {
-        switch (opcion)
-        {
-            case 1 -> listarHoteles();
-            case 2 -> buscarHotelPorId();
-            case 3 -> buscarHotelesPorCiudad();
-            case 4 -> agregarHotel();
-            case 0 -> { }
-
-            default ->
-                    System.out.println("Opción no válida.");
-        }
-    }
-
-    private void listarHoteles() throws DAOException
+    private void listarHoteles()
     {
         List<Hotel> hoteles =
                 controlador.listarHoteles();
@@ -93,7 +75,7 @@ public class MenuHoteles
         hoteles.forEach(System.out::println);
     }
 
-    private void buscarHotelPorId() throws DAOException
+    private void buscarHotelPorId()
     {
         int idHotel = entrada.leerEntero(
                 "ID del hotel: "
@@ -114,7 +96,7 @@ public class MenuHoteles
         System.out.println(hotel);
     }
 
-    private void buscarHotelesPorCiudad() throws DAOException
+    private void buscarHotelesPorCiudad()
     {
         String ciudad = entrada.leerTexto(
                 "Ciudad: "
@@ -135,20 +117,8 @@ public class MenuHoteles
         hoteles.forEach(System.out::println);
     }
 
-    private void agregarHotel() throws DAOException
+    private void agregarHotel()
     {
-        int idHotel = entrada.leerEntero(
-                "ID del hotel: "
-        );
-
-        if (controlador.buscarHotelPorId(idHotel) != null)
-        {
-            System.out.println(
-                    "Ya existe un hotel con ese ID."
-            );
-
-            return;
-        }
 
         String nombre = entrada.leerTexto(
                 "Nombre del hotel: "
@@ -163,7 +133,6 @@ public class MenuHoteles
         );
 
         Hotel hotel = new Hotel(
-                idHotel,
                 nombre,
                 ciudad,
                 codigoPostal
