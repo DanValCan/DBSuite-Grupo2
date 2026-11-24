@@ -299,16 +299,13 @@ public class ReservasDAO implements IReservasDAO {
 
     @Override
     public boolean cambiarEstadoReserva(int idReserva, EstadoReserva estado) {
-        String sql = """
-                            UPDATE reservas
-                            SET estadoReserva = ?
-                            WHERE idReserva = ?;
-                """;
+        String sql = "{CALL sp_cambiarEstadoReserva(?, ?)}";
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+             CallableStatement sentencia = conexion.prepareCall(sql)) {
             sentencia.setString(1, estado.name());
             sentencia.setInt(2, idReserva);
-            return sentencia.executeUpdate() > 0;
+            sentencia.execute();
+            return true;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
