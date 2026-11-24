@@ -13,27 +13,22 @@ public class HotelesDAO implements IHotelesDAO {
     //CREATE
     @Override
     public boolean agregarHotel(Hotel hotel) {
-        String sql = "INSERT INTO hoteles(nombre, ciudad, codigoPostal) VALUES (?, ?, ?)";
+        String sql = "{CALL sp_agregarHotel(?, ?, ?, ?)}";
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+             CallableStatement sentencia = conexion.prepareCall(sql)) {
 
             sentencia.setString(1, hotel.getNombre());
             sentencia.setString(2, hotel.getCiudad());
             sentencia.setString(3, hotel.getCodigoPostal());
+            sentencia.registerOutParameter(4, Types.INTEGER);
 
-            int filas = sentencia.executeUpdate();
+            sentencia.execute();
 
-            if (filas > 0) {
-                try (ResultSet resultado = sentencia.getGeneratedKeys()) {
-                    if (resultado.next()) {
-                        hotel.setIdHotel(resultado.getInt(1));
-                    }
-                }
-                return true;
-            }
+            int idHotel = sentencia.getInt(4);
+            hotel.setIdHotel(idHotel);
 
-            return false;
+            return true;
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -128,17 +123,18 @@ public class HotelesDAO implements IHotelesDAO {
 
     @Override
     public boolean actualizarHotel(Hotel hotel) {
-        String sql = "UPDATE hoteles SET nombre = ?, ciudad = ?, codigoPostal = ? WHERE idHotel = ?";
+        String sql = "{CALL sp_actualizarHotel(?, ?, ?, ?)}";
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
+             CallableStatement sentencia = conexion.prepareCall(sql)) { //dos condiciones en el try
 
             sentencia.setString(1, hotel.getNombre());
             sentencia.setString(2, hotel.getCiudad());
             sentencia.setString(3, hotel.getCodigoPostal());
             sentencia.setInt(4, hotel.getIdHotel());
 
-            return sentencia.executeUpdate() > 0;
+            sentencia.execute();
+            return true;
 
         } catch (SQLException e) {
             e.printStackTrace(); //TODO
@@ -148,12 +144,14 @@ public class HotelesDAO implements IHotelesDAO {
 
     @Override
     public boolean eliminarHotel(int idHotel) {
-        String sql = "DELETE FROM hoteles WHERE idHotel = ?";
+        String sql = "{CALL sp_eliminarHotel(?)}";
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
+             CallableStatement sentencia = conexion.prepareCall(sql)) { //dos condiciones en el try
 
             sentencia.setInt(1, idHotel);
-            return sentencia.executeUpdate() > 0;
+            sentencia.execute();
+            return true;
+
         } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return false;

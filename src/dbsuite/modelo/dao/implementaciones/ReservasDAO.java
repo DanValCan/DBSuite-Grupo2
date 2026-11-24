@@ -10,6 +10,7 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.StringJoiner;
 
 public class ReservasDAO implements IReservasDAO {
 
@@ -32,59 +33,36 @@ public class ReservasDAO implements IReservasDAO {
             Reserva reserva,
             List<Habitacion> habitaciones) {
 
-        String sqlReserva = "INSERT INTO reservas "
-                + "(fechaEntrada, fechaSalida, numeroPersonas, estadoReserva, importeTotal, idCliente) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
-
-        String sqlDetalle = "INSERT INTO detalleReservas "
-                + "(idReserva, idHabitacion) VALUES (?, ?)";
+        String sql = "{CALL sp_agregarReserva(?,?,?,?,?,?,?,?)}";
 
         try (Connection conexion = Conexion.conectar()) {
-            conexion.setAutoCommit(false);
+            CallableStatement sentencia = conexion.prepareCall(sql);
 
-            try {
-                // INSERT RESERVA
-                try (PreparedStatement sentencia = conexion.prepareStatement(
-                        sqlReserva, Statement.RETURN_GENERATED_KEYS)) {
+            sentencia.setDate(1, java.sql.Date.valueOf(reserva.getFechaEntrada()));
+            sentencia.setDate(2, java.sql.Date.valueOf(reserva.getFechaSalida()));
+            sentencia.setInt(3, reserva.getNumeroPersonas());
+            sentencia.setString(4, reserva.getEstado().name());
+            sentencia.setDouble(5, reserva.getImporteTotal());
+            sentencia.setInt(6, reserva.getIdCliente());
 
-                    sentencia.setObject(1, reserva.getFechaEntrada());
-                    sentencia.setObject(2, reserva.getFechaSalida());
-                    sentencia.setInt(3, reserva.getNumeroPersonas());
-                    sentencia.setString(4, reserva.getEstado().name());
-                    sentencia.setDouble(5, reserva.getImporteTotal());
-                    sentencia.setInt(6, reserva.getIdCliente());
+            // IDs de habitaciones en formato JSON
+            StringJoiner idsHabitaciones = new StringJoiner(",", "[", "]");
 
-                    int filas = sentencia.executeUpdate();
-                    if (filas == 0) {
-                        throw new SQLException("No se ha podido crear la reserva.");
-                    }
-                    try (ResultSet rs = sentencia.getGeneratedKeys()) {
-                        if (rs.next()) {
-                            reserva.setIdReserva(rs.getInt(1));
-                        } else {
-                            throw new SQLException("No se ha generado el ID.");
-                        }
-                    }
-                }
-
-                // INSERT DETALLE RESERVAS
-                try (PreparedStatement sentencia = conexion.prepareStatement(sqlDetalle)) {
-                    for (Habitacion habitacion : habitaciones) {
-                        sentencia.setInt(1, reserva.getIdReserva());
-                        sentencia.setInt(2, habitacion.getIdHabitacion());
-                        sentencia.addBatch();
-                    }
-                    sentencia.executeBatch();
-                }
-
-                // CONFIRMAR TRANSACCIÓN
-                conexion.commit();
-                return reserva;
-
-            } catch (SQLException e) {
-                conexion.rollback();
-                throw e;
+            for (Habitacion habitacion : habitaciones) {
+                idsHabitaciones.add(String.valueOf(habitacion.getIdHabitacion()));
             }
+
+            sentencia.setString(7, idsHabitaciones.toString());
+
+            //Salida
+            sentencia.registerOutParameter(8, Types.INTEGER);
+
+            sentencia.execute();
+
+            int idReserva = sentencia.getInt(8);
+            reserva.setIdReserva(idReserva);
+
+            return reserva;
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -198,55 +176,31 @@ public class ReservasDAO implements IReservasDAO {
 
     @Override
     public Reserva modificarReserva(int idReserva, Reserva nuevosDatos, List<Habitacion> habitaciones) {
-        String sqlReserva = """
-                UPDATE reservas
-                SET fechaEntrada = ?,
-                    fechaSalida = ?,
-                    numeroPersonas = ?,
-                    estadoReserva = ?,
-                    importeTotal = ?,
-                    idCliente = ?
-                WHERE idReserva = ?""";
 
-        String sqlDetalleReserva = "DELETE FROM detalleReservas WHERE idReserva = ?";
-        String sqlUpdateDetalleReserva = "INSERT INTO detalleReservas (idReserva, idHabitacion) VALUES (?, ?)";
+        String sql = "{CALL sp_modificarReserva(?, ?, ?, ?, ?, ?, ?, ?)}";
 
-        try (Connection conexion = Conexion.conectar()) {
-            conexion.setAutoCommit(false);
+        try (Connection conexion = Conexion.conectar();
+             CallableStatement sentencia = conexion.prepareCall(sql)) {
 
-            try {
-                try (PreparedStatement sentencia = conexion.prepareStatement(sqlReserva)) {
-                    sentencia.setObject(1, nuevosDatos.getFechaEntrada());
-                    sentencia.setObject(2, nuevosDatos.getFechaSalida());
-                    sentencia.setInt(3, nuevosDatos.getNumeroPersonas());
-                    sentencia.setString(4, nuevosDatos.getEstado().name());
-                    sentencia.setDouble(5, nuevosDatos.getImporteTotal());
-                    sentencia.setInt(6, nuevosDatos.getIdCliente());
-                    sentencia.setInt(7, idReserva);
-                    int filas = sentencia.executeUpdate();
-                    if (filas == 0) {
-                        throw new SQLException("No se ha podido modificar la reserva");
-                    }
-                }
-                try (PreparedStatement sentencia = conexion.prepareStatement(sqlDetalleReserva)) {
-                    sentencia.setInt(1, idReserva);
-                    sentencia.executeUpdate();
-                }
-                try (PreparedStatement sentencia = conexion.prepareStatement(sqlUpdateDetalleReserva)) {
-                    for (Habitacion habitacion : habitaciones) {
-                        sentencia.setInt(1, idReserva);
-                        sentencia.setInt(2, habitacion.getIdHabitacion());
-                        sentencia.addBatch();
-                    }
-                    sentencia.executeBatch();
-                }
-                conexion.commit();
-                return nuevosDatos;
+            sentencia.setDate(1, java.sql.Date.valueOf(nuevosDatos.getFechaEntrada()));
+            sentencia.setDate(2, java.sql.Date.valueOf(nuevosDatos.getFechaSalida()));
+            sentencia.setInt(3, nuevosDatos.getNumeroPersonas());
+            sentencia.setString(4, nuevosDatos.getEstado().name());
+            sentencia.setDouble(5, nuevosDatos.getImporteTotal());
+            sentencia.setInt(6, nuevosDatos.getIdCliente());
+            sentencia.setInt(7, idReserva);
+            // IDs de habitaciones en formato JSON
+            StringJoiner idsHabitaciones = new StringJoiner(",", "[", "]");
 
-            } catch (SQLException e) {
-                conexion.rollback();
-                throw e;
+            for (Habitacion habitacion : habitaciones) {
+                idsHabitaciones.add(String.valueOf(habitacion.getIdHabitacion()));
             }
+
+            sentencia.setString(8, idsHabitaciones.toString());
+            sentencia.execute();
+
+            return nuevosDatos;
+
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
@@ -345,16 +299,13 @@ public class ReservasDAO implements IReservasDAO {
 
     @Override
     public boolean cambiarEstadoReserva(int idReserva, EstadoReserva estado) {
-        String sql = """
-                            UPDATE reservas
-                            SET estadoReserva = ?
-                            WHERE idReserva = ?;
-                """;
+        String sql = "{CALL sp_cambiarEstadoReserva(?, ?)}";
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+             CallableStatement sentencia = conexion.prepareCall(sql)) {
             sentencia.setString(1, estado.name());
             sentencia.setInt(2, idReserva);
-            return sentencia.executeUpdate() > 0;
+            sentencia.execute();
+            return true;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
@@ -365,34 +316,14 @@ public class ReservasDAO implements IReservasDAO {
     @Override
     public boolean eliminarReserva(int idReserva) {
 
-        String sqlDetalle = "DELETE FROM detalleReservas WHERE idReserva = ?";
-        String sqlReserva = "DELETE FROM reservas WHERE idReserva = ?";
+        String sql = "{CALL sp_eliminarReserva(?)}";
 
-        try (Connection conexion = Conexion.conectar()) {
+        try (Connection conexion = Conexion.conectar();
+             CallableStatement sentencia = conexion.prepareCall(sql)) {
+            sentencia.setInt(1, idReserva);
+            sentencia.execute();
 
-            conexion.setAutoCommit(false);
-
-            try (PreparedStatement sentenciaDetalle =
-                         conexion.prepareStatement(sqlDetalle);
-                 PreparedStatement sentenciaReserva =
-                         conexion.prepareStatement(sqlReserva)) {
-
-                // Primero eliminamos las habitaciones asociadas.
-                sentenciaDetalle.setInt(1, idReserva);
-                sentenciaDetalle.executeUpdate();
-
-                // Después eliminamos la reserva.
-                sentenciaReserva.setInt(1, idReserva);
-                int filasEliminadas = sentenciaReserva.executeUpdate();
-
-                conexion.commit();
-
-                return filasEliminadas > 0;
-
-            } catch (SQLException e) {
-                conexion.rollback();
-                return false;
-            }
+            return true;
 
         } catch (SQLException e) {
             return false;

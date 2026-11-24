@@ -28,7 +28,9 @@ class ClienteControllerTest {
 
     @AfterEach
     void tearDown() {
-        if (idClienteCreado > 0) {
+        if (idClienteCreado > 0 &&
+                controlador.buscarClientePorId(idClienteCreado) != null) {
+
             controlador.eliminarCliente(idClienteCreado);
         }
     }
@@ -60,7 +62,7 @@ class ClienteControllerTest {
 
         return registrado;
     }
-    
+
     @Test
     @DisplayName("Añadir cliente correctamente")
     void agregarCliente() {
