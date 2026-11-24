@@ -7,10 +7,7 @@ import dbsuite.modelo.Suite;
 import dbsuite.modelo.dao.interfaces.IHabitacionesDAO;
 import dbsuite.utilidad.Conexion;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,10 +52,10 @@ public class HabitacionesDAO implements IHabitacionesDAO {
 
     @Override
     public boolean agregarHabitacion(Habitacion habitacion, int idHotel) {
-        String sql = "INSERT INTO habitaciones (numeroHabitacion, capacidad, precioPorNoche, idHotel, tipoHabitacion, kingBed, twinBed, balcon, terraza, playaGrande, playaPequena) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "{CALL sp_agregarHabitacion (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)}";
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+             CallableStatement sentencia = conexion.prepareCall(sql)) {
             sentencia.setInt(1, habitacion.getNumeroHabitacion());
             sentencia.setInt(2, habitacion.getCapacidad());
             sentencia.setDouble(3, habitacion.getPrecioPorNoche());
@@ -90,7 +87,8 @@ public class HabitacionesDAO implements IHabitacionesDAO {
                 sentencia.setBoolean(10, ((DobleVistaMar) habitacion).isPlayaGrande());
                 sentencia.setBoolean(11, ((DobleVistaMar) habitacion).isPlayaPequena());
             }
-            return sentencia.executeUpdate() > 0;
+            sentencia.execute();
+            return true;
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -215,13 +213,14 @@ public class HabitacionesDAO implements IHabitacionesDAO {
 
     @Override
     public boolean eliminarHabitacion(int idHabitacion) {
-        String sql = "DELETE FROM habitaciones WHERE idHabitacion = ?";
+        String sql = "{CALL sp_eliminarHabitacion(?)}";
 
         try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+             CallableStatement sentencia = conexion.prepareCall(sql)) {
 
             sentencia.setInt(1, idHabitacion);
-            return sentencia.executeUpdate() > 0;
+            sentencia.execute();
+            return true;
 
         } catch (SQLException e) {
             e.printStackTrace();
