@@ -1,13 +1,15 @@
 package dbsuite.modelo.dao.implementaciones;
 
 import dbsuite.modelo.Cliente;
-import dbsuite.modelo.TipoDocumento;
 import dbsuite.modelo.dao.interfaces.IClientesDAO;
-import dbsuite.utilidad.Conexion;
+import dbsuite.utilidad.JPAUtil;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.TypedQuery;
 
 import java.sql.*;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 public class ClientesDAO implements IClientesDAO {
 
@@ -24,7 +26,30 @@ public class ClientesDAO implements IClientesDAO {
 
     @Override
     public boolean agregarCliente(Cliente c) {
-        String sql = "{CALL sp_agregarCliente(?, ?, ?, ?, ?, ?, ?, ?)}";
+
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+            if (c.getIdCliente() == 0) {
+                em.persist(c);
+            } else {
+                Cliente gestionado = em.merge(c);
+                c.setIdCliente(gestionado.getIdCliente());
+            }
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        } finally {
+            em.close();
+        }
+        /*String sql = "{CALL sp_agregarCliente(?, ?, ?, ?, ?, ?, ?, ?)}";
 
         try (Connection conexion = Conexion.conectar();
              CallableStatement sentencia = conexion.prepareCall(sql)) {
@@ -49,12 +74,21 @@ public class ClientesDAO implements IClientesDAO {
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
-        }
+        }*/
     }
 
     @Override
     public Cliente buscarPorId(int idCliente) {
-        String sql = "SELECT * FROM clientes WHERE idCliente = ?";
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            return em.find(Cliente.class, idCliente);
+        } catch (Exception e) {
+            e.printStackTrace(); //TODO
+            return null;
+        } finally {
+            em.close();
+        }
+        /*String sql = "SELECT * FROM clientes WHERE idCliente = ?";
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
@@ -79,12 +113,28 @@ public class ClientesDAO implements IClientesDAO {
         } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return null;
-        }
+        }*/
     }
 
     @Override
     public List<Cliente> buscarClientePorNombreApellido(String texto) {
-        String sql = "SELECT * FROM clientes WHERE LOWER(apellido) LIKE ? OR LOWER(nombre) LIKE ?";
+
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            String patron = texto.trim().toLowerCase() + "%";
+            TypedQuery<Cliente> query = em.createQuery(
+                    "SELECT c FROM Cliente c WHERE LOWER(c.nombre) LIKE :patron OR LOWER(c.apellido) LIKE :patron",
+                    Cliente.class
+            );
+            query.setParameter("patron", patron);
+            return query.getResultList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        } finally {
+            em.close();
+        }
+        /*String sql = "SELECT * FROM clientes WHERE LOWER(apellido) LIKE ? OR LOWER(nombre) LIKE ?";
         List<Cliente> clientes = new ArrayList<>();
         texto = texto.toLowerCase();
 
@@ -115,12 +165,25 @@ public class ClientesDAO implements IClientesDAO {
             return clientes; //devuelve lista vacia si da error
 
         }
-        return clientes;
+        return clientes;*/
     }
 
     @Override
     public List<Cliente> listarClientes() {
-        String sql = "SELECT * FROM clientes";
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            TypedQuery<Cliente> query = em.createQuery(
+                    "SELECT c FROM Cliente c ORDER BY c.idCliente",
+                    Cliente.class
+            );
+            return query.getResultList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        } finally {
+            em.close();
+        }
+        /*String sql = "SELECT * FROM clientes";
         List<Cliente> clientes = new ArrayList<>();
 
         try (Connection conexion = Conexion.conectar();
@@ -146,12 +209,29 @@ public class ClientesDAO implements IClientesDAO {
             e.printStackTrace(); //TODO
             return clientes;
         }
-        return clientes;
+        return clientes;*/
     }
 
     @Override
     public boolean actualizarCliente(Cliente c) {
-        String sql = "{CALL sp_actualizarCliente(?, ?, ?, ?, ?, ?, ?, ?)}";
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+            em.merge(c);
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        } finally {
+            em.close();
+        }
+        /*String sql = "{CALL sp_actualizarCliente(?, ?, ?, ?, ?, ?, ?, ?)}";
 
         try (Connection conexion = Conexion.conectar();
              CallableStatement sentencia = conexion.prepareCall(sql)) { //dos condiciones en el try
@@ -171,13 +251,34 @@ public class ClientesDAO implements IClientesDAO {
         } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return false;
-        }
-
+        }*/
     }
 
     @Override
     public boolean eliminarCliente(int idCliente) {
-        String sql = "{CALL sp_eliminarCliente(?)}";
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+            Cliente cliente = em.find(Cliente.class, idCliente);
+            if (cliente == null) {
+                tx.rollback();
+                return false;
+            }
+            em.remove(cliente);
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        } finally {
+            em.close();
+        }
+        /*String sql = "{CALL sp_eliminarCliente(?)}";
 
         try (Connection conexion = Conexion.conectar();
              CallableStatement sentencia = conexion.prepareCall(sql)) { //dos condiciones en el try
@@ -189,8 +290,6 @@ public class ClientesDAO implements IClientesDAO {
         } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return false;
-        }
-
+        }*/
     }
-
 }

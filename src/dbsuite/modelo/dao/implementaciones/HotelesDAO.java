@@ -2,10 +2,13 @@ package dbsuite.modelo.dao.implementaciones;
 
 import dbsuite.modelo.Hotel;
 import dbsuite.modelo.dao.interfaces.IHotelesDAO;
-import dbsuite.utilidad.Conexion;
+import dbsuite.utilidad.JPAUtil;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.TypedQuery;
 
 import java.sql.*;
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class HotelesDAO implements IHotelesDAO {
@@ -13,7 +16,29 @@ public class HotelesDAO implements IHotelesDAO {
     //CREATE
     @Override
     public boolean agregarHotel(Hotel hotel) {
-        String sql = "{CALL sp_agregarHotel(?, ?, ?, ?)}";
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+            if (hotel.getIdHotel() == 0) {
+                em.persist(hotel);
+            } else {
+                Hotel gestionado = em.merge(hotel);
+                hotel.setIdHotel(gestionado.getIdHotel());
+            }
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        } finally {
+            em.close();
+        }
+        /*String sql = "{CALL sp_agregarHotel(?, ?, ?, ?)}";
 
         try (Connection conexion = Conexion.conectar();
              CallableStatement sentencia = conexion.prepareCall(sql)) {
@@ -33,13 +58,26 @@ public class HotelesDAO implements IHotelesDAO {
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
-        }
+        }*/
     }
 
     //READ
     @Override
     public List<Hotel> listarHoteles() {
-        String sql = "SELECT * FROM hoteles";
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            TypedQuery<Hotel> query = em.createQuery(
+                    "SELECT h FROM Hotel h ORDER BY h.idHotel",
+                    Hotel.class
+            );
+            return query.getResultList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        } finally {
+            em.close();
+        }
+        /*String sql = "SELECT * FROM hoteles";
         List<Hotel> hoteles = new ArrayList<>();
 
         try (Connection conexion = Conexion.conectar();
@@ -61,12 +99,21 @@ public class HotelesDAO implements IHotelesDAO {
             e.printStackTrace(); //TODO
             return hoteles;
         }
-        return hoteles;
+        return hoteles;*/
     }
 
     @Override
     public Hotel buscarHotelPorId(int id) {
-        String sql = "SELECT * FROM hoteles WHERE idHotel = ?";
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            return em.find(Hotel.class, id);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            em.close();
+        }
+        /*String sql = "SELECT * FROM hoteles WHERE idHotel = ?";
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
@@ -88,12 +135,27 @@ public class HotelesDAO implements IHotelesDAO {
         } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return null;
-        }
+        }*/
     }
 
     @Override
     public List<Hotel> getHotelesPorCiudad(String ciudad) {
-        String sql = "SELECT * FROM hoteles WHERE LOWER(ciudad) LIKE ?";
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            String patron = "%" + ciudad.trim().toLowerCase() + "%";
+            TypedQuery<Hotel> query = em.createQuery(
+                    "SELECT h FROM Hotel h WHERE LOWER(h.ciudad) LIKE :patron ORDER BY h.nombre",
+                    Hotel.class
+            );
+            query.setParameter("patron", patron);
+            return query.getResultList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        } finally {
+            em.close();
+        }
+        /*String sql = "SELECT * FROM hoteles WHERE LOWER(ciudad) LIKE ?";
         List<Hotel> hoteles = new ArrayList<>();
         ciudad = ciudad.toLowerCase();
 
@@ -118,12 +180,29 @@ public class HotelesDAO implements IHotelesDAO {
             e.printStackTrace(); //TODO
             return hoteles;
         }
-        return hoteles;
+        return hoteles;*/
     }
 
     @Override
     public boolean actualizarHotel(Hotel hotel) {
-        String sql = "{CALL sp_actualizarHotel(?, ?, ?, ?)}";
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+            em.merge(hotel);
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        } finally {
+            em.close();
+        }
+        /*String sql = "{CALL sp_actualizarHotel(?, ?, ?, ?)}";
 
         try (Connection conexion = Conexion.conectar();
              CallableStatement sentencia = conexion.prepareCall(sql)) { //dos condiciones en el try
@@ -139,12 +218,34 @@ public class HotelesDAO implements IHotelesDAO {
         } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return false;
-        }
+        }*/
     }
 
     @Override
     public boolean eliminarHotel(int idHotel) {
-        String sql = "{CALL sp_eliminarHotel(?)}";
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+            Hotel hotel = em.find(Hotel.class, idHotel);
+            if (hotel == null) {
+                tx.rollback();
+                return false;
+            }
+            em.remove(hotel);
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        } finally {
+            em.close();
+        }
+        /*String sql = "{CALL sp_eliminarHotel(?)}";
         try (Connection conexion = Conexion.conectar();
              CallableStatement sentencia = conexion.prepareCall(sql)) { //dos condiciones en el try
 
@@ -155,8 +256,7 @@ public class HotelesDAO implements IHotelesDAO {
         } catch (SQLException e) {
             e.printStackTrace(); //TODO
             return false;
-        }
-
+        }*/
     }
 
 }
