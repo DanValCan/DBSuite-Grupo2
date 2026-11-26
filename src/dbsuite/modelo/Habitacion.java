@@ -17,7 +17,6 @@ import jakarta.persistence.Table;
 @DiscriminatorColumn(name = "tipoHabitacion", discriminatorType = DiscriminatorType.STRING)
 public abstract class Habitacion
 {
-    @Id
     @Column(name = "idHotel", nullable = false)
     private int idHotel;
     @Id

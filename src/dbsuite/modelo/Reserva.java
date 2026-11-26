@@ -31,7 +31,7 @@ public class Reserva
     @Column(name = "importeTotal")
     private double importeTotal;
     @Enumerated(EnumType.STRING)
-    @Column(name = "estadoReserva", nullable = false, length = 30)
+    @Column(name = "estado", nullable = false, length = 30)
     private EstadoReserva estado;
 
     public Reserva(){}
