@@ -1,17 +1,27 @@
 package dbsuite.modelo;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "hoteles")
 public class Hotel
 {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idHotel", nullable = false)
     private int idHotel;
+    @Column(name = "nombre", nullable = false, length = 50)
     private String nombre;
+    @Column(name = "ciudad", nullable = false, length = 50)
     private String ciudad;
+    @Column(name = "codigoPostal", nullable = false, length = 20)
     private String codigoPostal;
+    @Transient
     Datos datos;
+
+    public Hotel(){
+        datos = new Datos();
+    }
 
     public Hotel(String nombre, String ciudad, String codigoPostal)
     {
