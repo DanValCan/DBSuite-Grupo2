@@ -4,6 +4,9 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 public class JPAUtil {
 
     private static final String PERSISTENCE_UNIT_NAME = "DBSuitePU";
@@ -13,6 +16,9 @@ public class JPAUtil {
     }
 
     private static EntityManagerFactory buildEntityManagerFactory() {
+
+        Logger.getLogger("org.hibernate").setLevel(Level.WARNING);
+
         try {
             return Persistence.createEntityManagerFactory(PERSISTENCE_UNIT_NAME);
         } catch (Throwable ex) {
