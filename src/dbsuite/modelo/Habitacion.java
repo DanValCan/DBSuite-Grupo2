@@ -1,13 +1,36 @@
 package dbsuite.modelo;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "habitaciones")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "tipoHabitacion", discriminatorType = DiscriminatorType.STRING)
 public abstract class Habitacion
 {
+    @Column(name = "idHotel", nullable = false)
     private int idHotel;
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idHabitacion", nullable = false)
     private int idHabitacion;
+    @Column(name = "numeroHabitacion", nullable = false)
     private int numeroHabitacion;
+    @Column(name = "capacidad", nullable = false)
     private int capacidad;
+    @Column(name = "precioPorNoche", nullable = false)
     private double precioPorNoche;
+
+    public Habitacion(){}
 
     public Habitacion(int numeroHabitacion,
                       int capacidad, double precioPorNoche, int idHotel)

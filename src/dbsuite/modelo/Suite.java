@@ -1,9 +1,21 @@
 package dbsuite.modelo;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("Suite")
 public class Suite extends Habitacion
 {
+    @Column(name = "kingBed")
     private boolean kingBed;
+    @Column(name = "twinBed")
     private boolean twinBed;
+
+    public Suite(){
+        super();
+    }
 
     public Suite(boolean kingBed, boolean twinBed, int numeroHabitacion,
                  int capacidad, double precioPorNoche, int idHotel){

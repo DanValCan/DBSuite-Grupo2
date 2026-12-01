@@ -1,9 +1,21 @@
 package dbsuite.modelo;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("DobleVistaMar")
 public class DobleVistaMar extends Habitacion
 {
+    @Column(name = "playaGrande")
     private boolean playaGrande;
+    @Column(name = "playaPequena")
     private boolean playaPequena;
+
+    public DobleVistaMar(){
+        super();
+    }
 
     public DobleVistaMar(boolean playaGrande, boolean playaPequena, int numeroHabitacion,
                           int capacidad, double precioPorNoche, int idHotel){

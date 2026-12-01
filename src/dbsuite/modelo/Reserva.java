@@ -1,18 +1,40 @@
 package dbsuite.modelo;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+@Entity
+@Table(name = "reservas")
 public class Reserva
 {
+    @Column(name = "idCliente", nullable = false)
     private int idCliente;
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idReserva", nullable = false)
     private int idReserva;
+    @Column(name = "fechaEntrada", nullable = false)
     private LocalDate fechaEntrada;
+    @Column(name = "fechaSalida", nullable = false)
     private LocalDate fechaSalida;
+    @Column(name = "numeroPersonas")
     private int numeroPersonas;
+    @Column(name = "importeTotal")
     private double importeTotal;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "estado", nullable = false, length = 30)
     private EstadoReserva estado;
+
+    public Reserva(){}
 
     //sin idHotel se determinara por set en el sql
     public Reserva(int idCliente,

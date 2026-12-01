@@ -28,21 +28,21 @@ public class MenuReservas
             System.out.println("""
                     
                     ╭──────────────────────────────────╮
-                    │      GESTIÓN DE RESERVAS        │
+                    │      GESTIÓN DE RESERVAS         │
                     ╰──────────────────────────────────╯
                     ╭──────────────────────────────────╮
-                    │ 1. Listar reservas               │
-                    │ 2. Buscar reserva por ID         │
-                    │ 3. Crear reserva                 │
-                    │ 4. Modificar reserva             │
-                    │ 5. Cancelar reserva              │
-                    │ 6. Buscar por cliente            │
-                    │ 7. Buscar por hotel              │
-                    │ 8. Buscar por fecha de entrada   │
-                    │ 9. Buscar por fecha de salida    │
+                    │ 1.  Listar reservas              │
+                    │ 2.  Buscar reserva por ID        │
+                    │ 3.  Crear reserva                │
+                    │ 4.  Modificar reserva            │
+                    │ 5.  Cancelar reserva             │
+                    │ 6.  Buscar por cliente           │
+                    │ 7.  Buscar por hotel             │
+                    │ 8.  Buscar por fecha de entrada  │
+                    │ 9.  Buscar por fecha de salida   │
                     │ 10. Buscar por estado            │
                     │                                  │
-                    │ 0. Volver                        │
+                    │ 0.  Volver                       │
                     ╰──────────────────────────────────╯
                     """);
 
@@ -144,6 +144,12 @@ public class MenuReservas
         if (reservaActual == null)
         {
             System.out.println("Reserva no encontrada.");
+            return;
+        }
+
+        if (reservaActual.getEstado() == EstadoReserva.CANCELADA)
+        {
+            System.out.println("No se puede modificar una reserva CANCELADA.");
             return;
         }
 
