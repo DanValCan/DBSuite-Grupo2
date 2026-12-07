@@ -61,7 +61,29 @@ public class PrincipalController {
 
     @FXML
     private void mostrarHoteles() {
-        mostrarSeccion("Hoteles");
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/hoteles.fxml")
+            );
+
+            Parent vistaHoteles = loader.load();
+
+            HotelesFXController hotelesController = loader.getController();
+            hotelesController.setControlador(controlador);
+
+            tituloSeccion.setText("Hoteles");
+            contenidoPrincipal.getChildren().setAll(vistaHoteles);
+
+        } catch (IOException e) {
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error");
+            alerta.setHeaderText("No se pudo cargar la pantalla de hoteles");
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+
+        }
     }
 
     @FXML

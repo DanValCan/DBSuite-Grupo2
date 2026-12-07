@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="dbsuite.vista.grafica.controladores.FormularioHotelController"
+      spacing="20"
+      prefWidth="450"
+      stylesheets="@../css/estilos.css"
+      style="-fx-background-color: #f3f5f9;">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text="Añadir hotel"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <Label text="Introduce los datos del nuevo hotel."/>
+
+    <Separator/>
+
+    <VBox spacing="15">
+
+        <VBox spacing="8">
+
+            <Label text="Nombre *"/>
+
+            <TextField fx:id="campoNombre"
+                       promptText="Nombre del hotel"/>
+
+        </VBox>
+
+        <VBox spacing="8">
+
+            <Label text="Ciudad *"/>
+
+            <TextField fx:id="campoCiudad"
+                       promptText="Ciudad del hotel"/>
+
+        </VBox>
+
+        <VBox spacing="8">
+
+            <Label text="Código postal *"/>
+
+            <TextField fx:id="campoCodigoPostal"
+                       promptText="Código postal"/>
+
+        </VBox>
+
+    </VBox>
+
+    <Label text="* Campos obligatorios"
+           style="-fx-text-fill: #64748b;"/>
+
+    <Separator/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+
+        <Button fx:id="botonCancelar"
+                text="Cancelar"
+                cancelButton="true"
+                prefWidth="110"/>
+
+        <Button fx:id="botonGuardar"
+                text="Guardar hotel"
+                defaultButton="true"
+                prefWidth="150"
+                style="-fx-background-color: #1e293b;
+                       -fx-text-fill: white;"/>
+
+    </HBox>
+
+</VBox>

@@ -66,9 +66,9 @@ public class Controlador
     {
         return hotelController.buscarHotelesPorCiudad(ciudad);
     }
-    public void agregarHotel(Hotel hotel)
+    public boolean agregarHotel(Hotel hotel)
     {
-        hotelController.agregarHotel(hotel);
+        return hotelController.agregarHotel(hotel);
     }
 
     //HABITACIONES
@@ -152,7 +152,6 @@ public class Controlador
                 numeroPersonas,
                 habitaciones
         );
-
     }
 
     public boolean cancelarReserva(int idReserva) throws ReservaNoEncontradaException {

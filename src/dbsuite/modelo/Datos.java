@@ -54,8 +54,8 @@ public class Datos {
         return hotelesDAO.listarHoteles();
     }
 
-    public void agregarHotel(Hotel hotel) {
-        hotelesDAO.agregarHotel(hotel);
+    public boolean agregarHotel(Hotel hotel) {
+        return hotelesDAO.agregarHotel(hotel);
     }
 
     public List<Hotel> getHotelesPorCiudad(String ciudad) {
