@@ -30,7 +30,9 @@ bin/
 .DS_Store
 ### Nuestro Ignores ###
 Diagramas/
-/.idea/
+/.idea/*
+!/.idea/libraries/
+!/.idea/libraries/*.xml
 /todo.md
 src/dbsuite/utilidad/Conexion.java
 /lib/
