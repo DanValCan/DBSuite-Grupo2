@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="dbsuite.vista.grafica.controladores.FormularioHabitacionController"
+      spacing="20"
+      prefWidth="600"
+      stylesheets="@../css/estilos.css"
+      style="-fx-background-color: #f3f5f9;">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <!-- Encabezado del formulario -->
+    <VBox spacing="5">
+
+        <Label text="Añadir habitación"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <Label text="Introduce los datos de la nueva habitación."
+               styleClass="subtitulo-seccion"/>
+
+    </VBox>
+
+    <Separator/>
+
+    <!-- Selección del hotel -->
+    <VBox spacing="8">
+
+        <Label text="Hotel *"/>
+
+        <ComboBox fx:id="comboHotel"
+                  promptText="Seleccionar hotel"
+                  maxWidth="Infinity"/>
+
+    </VBox>
+
+    <!-- Datos generales de la habitación -->
+    <GridPane hgap="20" vgap="15">
+
+        <columnConstraints>
+
+            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+
+            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+
+        </columnConstraints>
+
+        <!-- Número de habitación -->
+        <VBox spacing="8"
+              GridPane.columnIndex="0"
+              GridPane.rowIndex="0">
+
+            <Label text="Número de habitación *"/>
+
+            <TextField fx:id="campoNumero"
+                       promptText="Ej. 104"/>
+
+        </VBox>
+
+        <!-- Capacidad -->
+        <VBox spacing="8"
+              GridPane.columnIndex="1"
+              GridPane.rowIndex="0">
+
+            <Label text="Capacidad *"/>
+
+            <TextField fx:id="campoCapacidad"
+                       promptText="Ej. 2"/>
+
+        </VBox>
+
+        <!-- Precio por noche -->
+        <VBox spacing="8"
+              GridPane.columnIndex="0"
+              GridPane.rowIndex="1">
+
+            <Label text="Precio por noche (€) *"/>
+
+            <TextField fx:id="campoPrecio"
+                       promptText="Ej. 150,00"/>
+
+        </VBox>
+
+        <!-- Tipo de habitación -->
+        <VBox spacing="8"
+              GridPane.columnIndex="1"
+              GridPane.rowIndex="1">
+
+            <Label text="Tipo de habitación *"/>
+
+            <ComboBox fx:id="comboTipoHabitacion"
+                      promptText="Seleccionar tipo"
+                      maxWidth="Infinity"/>
+
+        </VBox>
+
+    </GridPane>
+
+    <Separator/>
+
+    <!-- Características específicas -->
+    <VBox spacing="12">
+
+        <Label text="Características específicas"
+               style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+        <Label fx:id="labelCaracteristicas"
+               text="Selecciona un tipo de habitación."
+               styleClass="subtitulo-seccion"/>
+
+        <VBox fx:id="contenedorCaracteristicas"
+              spacing="12"
+              minHeight="65"
+              prefHeight="65"
+              visible="false"
+              managed="true">
+
+            <CheckBox fx:id="checkCaracteristica1"/>
+
+            <CheckBox fx:id="checkCaracteristica2"/>
+
+        </VBox>
+
+    </VBox>
+
+    <Label text="* Campos obligatorios"
+           style="-fx-text-fill: #64748b;"/>
+
+    <Separator/>
+
+    <!-- Botones del formulario -->
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+
+        <Button fx:id="botonCancelar"
+                text="Cancelar"
+                styleClass="boton-secundario"
+                cancelButton="true"
+                prefWidth="110"/>
+
+        <Button fx:id="botonGuardar"
+                text="Guardar habitación"
+                defaultButton="true"
+                prefWidth="170"
+                style="-fx-background-color: #1e293b; -fx-text-fill: white;"/>
+
+    </HBox>
+
+</VBox>

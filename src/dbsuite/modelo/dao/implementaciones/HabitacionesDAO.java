@@ -329,6 +329,16 @@ public class HabitacionesDAO implements IHabitacionesDAO {
                 tx.rollback();
                 return false;
             }
+            // Impide eliminar habitaciones con reservas asociadas
+            Number reservasAsociadas = (Number) em.createNativeQuery(
+                    "SELECT COUNT(*) FROM detalleReservas WHERE idHabitacion = :idHabitacion"
+            ).setParameter("idHabitacion", idHabitacion).getSingleResult();
+
+            if (reservasAsociadas.longValue() > 0) {
+                tx.rollback();
+                return false;
+            }
+
             em.remove(habitacion);
             tx.commit();
             return true;
@@ -427,9 +437,9 @@ public class HabitacionesDAO implements IHabitacionesDAO {
 
     public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(int idHotel, String tipo, String fEntrada, String fSalida) {
         String discriminador = switch (tipo) {
-            case "Suite", "SUITE" -> "SUITE";
-            case "DobleTerraza", "DOBLE_TERRAZA" -> "DOBLE_TERRAZA";
-            case "DobleVistaMar", "DOBLE_VISTA_MAR" -> "DOBLE_VISTA_MAR";
+            case "Suite", "SUITE" -> "Suite";
+            case "DobleTerraza", "DOBLE_TERRAZA" -> "DobleTerraza";
+            case "DobleVistaMar", "DOBLE_VISTA_MAR" -> "DobleVistaMar";
             default -> tipo;
         };
 
@@ -585,7 +595,7 @@ public class HabitacionesDAO implements IHabitacionesDAO {
             sentencia.setInt(1, idReserva);
             try (ResultSet resultado = sentencia.executeQuery()) {
                 if (resultado.next()) {
-                    capacidadTotal = resultado.getInt(1);//si la consulta no diese resultados obtendriamos un 0 igualmente
+                capacidadTotal = resultado.getInt(1);//si la consulta no diese resultados obtendriamos un 0 igualmente
                 }
             }
 

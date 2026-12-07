@@ -28,7 +28,9 @@ public class PrincipalController {
 
     @FXML
     private void mostrarInicio() {
+
         tituloSeccion.setText("Inicio");
+
         contenidoPrincipal.getChildren().setAll(contenidoInicio);
     }
 
@@ -36,26 +38,31 @@ public class PrincipalController {
     private void mostrarClientes() {
 
         try {
+
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/fxml/clientes.fxml")
-            );
+                    getClass().getResource("/fxml/clientes.fxml"));
 
             Parent vistaClientes = loader.load();
 
-            ClientesFXController clientesController = loader.getController();
+            ClientesFXController clientesController =
+                    loader.getController();
+
             clientesController.setControlador(controlador);
 
             tituloSeccion.setText("Clientes");
+
             contenidoPrincipal.getChildren().setAll(vistaClientes);
 
         } catch (IOException e) {
 
             Alert alerta = new Alert(Alert.AlertType.ERROR);
-            alerta.setTitle("Error");
-            alerta.setHeaderText("No se pudo cargar la pantalla de clientes");
-            alerta.setContentText(e.getMessage());
-            alerta.showAndWait();
 
+            alerta.setTitle("Error");
+            alerta.setHeaderText(
+                    "No se pudo cargar la pantalla de clientes");
+            alerta.setContentText(e.getMessage());
+
+            alerta.showAndWait();
         }
     }
 
@@ -63,43 +70,79 @@ public class PrincipalController {
     private void mostrarHoteles() {
 
         try {
+
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/fxml/hoteles.fxml")
-            );
+                    getClass().getResource("/fxml/hoteles.fxml"));
 
             Parent vistaHoteles = loader.load();
 
-            HotelesFXController hotelesController = loader.getController();
+            HotelesFXController hotelesController =
+                    loader.getController();
+
             hotelesController.setControlador(controlador);
 
             tituloSeccion.setText("Hoteles");
+
             contenidoPrincipal.getChildren().setAll(vistaHoteles);
 
         } catch (IOException e) {
 
             Alert alerta = new Alert(Alert.AlertType.ERROR);
-            alerta.setTitle("Error");
-            alerta.setHeaderText("No se pudo cargar la pantalla de hoteles");
-            alerta.setContentText(e.getMessage());
-            alerta.showAndWait();
 
+            alerta.setTitle("Error");
+            alerta.setHeaderText(
+                    "No se pudo cargar la pantalla de hoteles");
+            alerta.setContentText(e.getMessage());
+
+            alerta.showAndWait();
         }
     }
 
     @FXML
     private void mostrarHabitaciones() {
-        mostrarSeccion("Habitaciones");
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/habitaciones.fxml"));
+
+            Parent vistaHabitaciones = loader.load();
+
+            HabitacionesFXController habitacionesController =
+                    loader.getController();
+
+            habitacionesController.setControlador(controlador);
+
+            tituloSeccion.setText("Habitaciones");
+
+            contenidoPrincipal.getChildren().setAll(vistaHabitaciones);
+
+        } catch (IOException e) {
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+
+            alerta.setTitle("Error");
+            alerta.setHeaderText(
+                    "No se pudo cargar la pantalla de habitaciones");
+            alerta.setContentText(e.getMessage());
+
+            alerta.showAndWait();
+        }
     }
 
     @FXML
     private void mostrarReservas() {
+
         mostrarSeccion("Reservas");
     }
 
     private void mostrarSeccion(String titulo) {
+
         tituloSeccion.setText(titulo);
 
-        Label mensaje = new Label("Gestión de " + titulo.toLowerCase());
+        Label mensaje = new Label(
+                "Gestión de " + titulo.toLowerCase());
+
         mensaje.getStyleClass().add("titulo-bienvenida");
 
         contenidoPrincipal.getChildren().setAll(mensaje);
@@ -107,6 +150,7 @@ public class PrincipalController {
 
     @FXML
     private void salir() {
+
         Platform.exit();
     }
 }
