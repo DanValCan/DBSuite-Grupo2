@@ -26,6 +26,7 @@ public class PrincipalController {
     @FXML
     private VBox contenidoInicio;
 
+    // Mostrar la pantalla de inicio
     @FXML
     private void mostrarInicio() {
 
@@ -34,15 +35,17 @@ public class PrincipalController {
         contenidoPrincipal.getChildren().setAll(contenidoInicio);
     }
 
+    // Mostrar la pantalla de clientes
     @FXML
     private void mostrarClientes() {
 
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/fxml/clientes.fxml"));
+                    getClass().getResource("/fxml/clientes.fxml")
+            );
 
-            Parent vistaClientes = loader.load();
+            Parent vista = loader.load();
 
             ClientesFXController clientesController =
                     loader.getController();
@@ -51,30 +54,34 @@ public class PrincipalController {
 
             tituloSeccion.setText("Clientes");
 
-            contenidoPrincipal.getChildren().setAll(vistaClientes);
+            contenidoPrincipal.getChildren().setAll(vista);
 
         } catch (IOException e) {
+
+            e.printStackTrace();
 
             Alert alerta = new Alert(Alert.AlertType.ERROR);
 
             alerta.setTitle("Error");
             alerta.setHeaderText(
-                    "No se pudo cargar la pantalla de clientes");
+                    "No se pudo cargar la pantalla de clientes"
+            );
             alerta.setContentText(e.getMessage());
-
             alerta.showAndWait();
         }
     }
 
+    // Mostrar la pantalla de hoteles
     @FXML
     private void mostrarHoteles() {
 
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/fxml/hoteles.fxml"));
+                    getClass().getResource("/fxml/hoteles.fxml")
+            );
 
-            Parent vistaHoteles = loader.load();
+            Parent vista = loader.load();
 
             HotelesFXController hotelesController =
                     loader.getController();
@@ -83,30 +90,34 @@ public class PrincipalController {
 
             tituloSeccion.setText("Hoteles");
 
-            contenidoPrincipal.getChildren().setAll(vistaHoteles);
+            contenidoPrincipal.getChildren().setAll(vista);
 
         } catch (IOException e) {
+
+            e.printStackTrace();
 
             Alert alerta = new Alert(Alert.AlertType.ERROR);
 
             alerta.setTitle("Error");
             alerta.setHeaderText(
-                    "No se pudo cargar la pantalla de hoteles");
+                    "No se pudo cargar la pantalla de hoteles"
+            );
             alerta.setContentText(e.getMessage());
-
             alerta.showAndWait();
         }
     }
 
+    // Mostrar la pantalla de habitaciones
     @FXML
     private void mostrarHabitaciones() {
 
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/fxml/habitaciones.fxml"));
+                    getClass().getResource("/fxml/habitaciones.fxml")
+            );
 
-            Parent vistaHabitaciones = loader.load();
+            Parent vista = loader.load();
 
             HabitacionesFXController habitacionesController =
                     loader.getController();
@@ -115,39 +126,60 @@ public class PrincipalController {
 
             tituloSeccion.setText("Habitaciones");
 
-            contenidoPrincipal.getChildren().setAll(vistaHabitaciones);
+            contenidoPrincipal.getChildren().setAll(vista);
 
         } catch (IOException e) {
+
+            e.printStackTrace();
 
             Alert alerta = new Alert(Alert.AlertType.ERROR);
 
             alerta.setTitle("Error");
             alerta.setHeaderText(
-                    "No se pudo cargar la pantalla de habitaciones");
+                    "No se pudo cargar la pantalla de habitaciones"
+            );
             alerta.setContentText(e.getMessage());
-
             alerta.showAndWait();
         }
     }
 
+    // Mostrar la pantalla de reservas
     @FXML
     private void mostrarReservas() {
 
-        mostrarSeccion("Reservas");
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/reservas.fxml")
+            );
+
+            Parent vista = loader.load();
+
+            ReservasFXController reservasController =
+                    loader.getController();
+
+            reservasController.setControlador(controlador);
+
+            tituloSeccion.setText("Reservas");
+
+            contenidoPrincipal.getChildren().setAll(vista);
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+
+            alerta.setTitle("Error");
+            alerta.setHeaderText(
+                    "No se pudo cargar la pantalla de reservas"
+            );
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+        }
     }
 
-    private void mostrarSeccion(String titulo) {
-
-        tituloSeccion.setText(titulo);
-
-        Label mensaje = new Label(
-                "Gestión de " + titulo.toLowerCase());
-
-        mensaje.getStyleClass().add("titulo-bienvenida");
-
-        contenidoPrincipal.getChildren().setAll(mensaje);
-    }
-
+    // Cerrar la aplicación
     @FXML
     private void salir() {
 
