@@ -1,12 +1,21 @@
 package dbsuite.vista.grafica.controladores;
 
+import dbsuite.controlador.Controlador;
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
+import java.io.IOException;
+
 public class PrincipalController {
+
+    private final Controlador controlador = new Controlador();
 
     @FXML
     private Label tituloSeccion;
@@ -25,7 +34,29 @@ public class PrincipalController {
 
     @FXML
     private void mostrarClientes() {
-        mostrarSeccion("Clientes");
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/clientes.fxml")
+            );
+
+            Parent vistaClientes = loader.load();
+
+            ClientesFXController clientesController = loader.getController();
+            clientesController.setControlador(controlador);
+
+            tituloSeccion.setText("Clientes");
+            contenidoPrincipal.getChildren().setAll(vistaClientes);
+
+        } catch (IOException e) {
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error");
+            alerta.setHeaderText("No se pudo cargar la pantalla de clientes");
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+
+        }
     }
 
     @FXML

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="dbsuite.vista.grafica.controladores.ClientesFXController"
+      spacing="20">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <Label text="Gestión de clientes"
+           styleClass="titulo-seccion"/>
+
+    <Label text="Consulta y administra los clientes registrados."
+           styleClass="subtitulo-seccion"/>
+
+    <!-- Barra de búsqueda -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <ComboBox fx:id="comboTipoBusqueda"
+                  prefWidth="180"/>
+
+        <TextField fx:id="campoBusqueda"
+                   promptText="Introducir búsqueda..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="botonBuscar"
+                text="Buscar"
+                styleClass="boton-principal"/>
+
+        <Button fx:id="botonMostrarTodos"
+                text="Mostrar todos"
+                styleClass="boton-secundario"/>
+
+    </HBox>
+
+    <!-- Tabla de clientes -->
+    <TableView fx:id="tablaClientes"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="columnaId"
+                         text="ID" prefWidth="50"/>
+
+            <TableColumn fx:id="columnaNombre"
+                         text="Nombre" prefWidth="100"/>
+
+            <TableColumn fx:id="columnaApellido"
+                         text="Apellido" prefWidth="110"/>
+
+            <TableColumn fx:id="columnaTelefono"
+                         text="Teléfono" prefWidth="110"/>
+
+            <TableColumn fx:id="columnaEmail"
+                         text="Email" prefWidth="180"/>
+
+            <TableColumn fx:id="columnaCodigoPostal"
+                         text="CP" prefWidth="65"/>
+
+            <TableColumn fx:id="columnaTipoDocumento"
+                         text="Tipo documento" prefWidth="120"/>
+
+            <TableColumn fx:id="columnaNumeroDocumento"
+                         text="N.º documento" prefWidth="120"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="No hay clientes para mostrar."/>
+        </placeholder>
+
+    </TableView>
+
+    <!-- Botones de gestión -->
+    <HBox spacing="10">
+
+        <Button fx:id="botonAgregar"
+                text="+ Añadir cliente"
+                styleClass="boton-principal"/>
+
+        <Button fx:id="botonModificar"
+                text="Modificar"
+                styleClass="boton-secundario"/>
+
+        <Button fx:id="botonEliminar"
+                text="Eliminar"
+                styleClass="boton-peligro"/>
+
+    </HBox>
+
+</VBox>
