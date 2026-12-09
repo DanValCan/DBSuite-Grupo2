@@ -82,19 +82,78 @@ La comunicación con MySQL se realiza mediante **JDBC**, utilizando conexiones y
 
 ## 📁 Estructura del proyecto
 
-DBSuite/
-├── src/
-│   └── dbsuite/
-│       ├── controlador/          # Lógica de control y gestión de eventos
-│       ├── database/             # Conexión y gestión de MySQL
-│       ├── modelo/               # Entidades y clases de dominio
-│       │   ├── dao/                  # Capa de acceso a datos (Patrón DAO)
-│       │       ├── implementaciones/ # Implementaciones JDBC de los DAOs
-│       │       └── interfaces/       # Interfaces de los DAOs
-│       └── vista/                # Interfaz de usuario por consola
-├── test/
-│   └── dbsuite/
-│       ├── controlador/          # Pruebas de los controladores
-│       └── dao/                  # Pruebas de integración de los DAOs
-├── .gitignore                    # Archivos y directorios excluidos de Git
-└── README.md                     # Documentación principal del proyecto
+C:.
+|   .gitignore
+|   producto1FP447_DBSuite.iml
+|   README.md
+|   
++---.idea
+|   .... 
+|            
++---out
+|   .... 
+|                           
++---resources
+|   \---META-INF
+|           persistence.xml
+|           
++---src
+|   \---dbsuite
+|       +---controlador
+|       |       ClienteController.java
+|       |       Controlador.java
+|       |       HabitacionController.java
+|       |       HotelController.java
+|       |       ReservaController.java
+|       |       
+|       +---modelo
+|       |   |   Cliente.java
+|       |   |   Datos.java
+|       |   |   DobleTerraza.java
+|       |   |   DobleVistaMar.java
+|       |   |   EstadoReserva.java
+|       |   |   FechaReservaInvalidaException.java
+|       |   |   Habitacion.java
+|       |   |   HabitacionNoDisponibleException.java
+|       |   |   Hotel.java
+|       |   |   Reserva.java
+|       |   |   ReservaNoEncontradaException.java
+|       |   |   Suite.java
+|       |   |   TipoDocumento.java
+|       |   |   
+|       |   \---dao
+|       |       |   DAOFactory.java
+|       |       |   
+|       |       +---implementaciones
+|       |       |       ClientesDAO.java
+|       |       |       HabitacionesDAO.java
+|       |       |       HotelesDAO.java
+|       |       |       ReservasDAO.java
+|       |       |       
+|       |       \---interfaces
+|       |               IClientesDAO.java
+|       |               IHabitacionesDAO.java
+|       |               IHotelesDAO.java
+|       |               IReservasDAO.java
+|       |               
+|       +---utilidad
+|       |       Conexion.java
+|       |       ConexionEjemplo.java
+|       |       JPAUtil.java
+|       |       
+|       \---vista
+|               Entrada.java
+|               Main.java
+|               MenuClientes.java
+|               MenuHabitaciones.java
+|               MenuHoteles.java
+|               MenuReservas.java
+|               Vista.java
+|               
+\---test
+    \---dbsuite
+        \---controlador
+                ClienteControllerTest.java
+                HabitacionControllerTest.java
+                HotelControllerTest.java
+                ReservaControllerTest.java
