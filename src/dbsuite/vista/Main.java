@@ -2,6 +2,7 @@ package dbsuite.vista;
 
 import dbsuite.controlador.Controlador;
 import dbsuite.utilidad.JPAUtil;
+import javafx.application.Application;
 
 public class Main
 {
@@ -15,6 +16,7 @@ public class Main
                     new Vista(controlador);
 
             vista.iniciar();
+            //Application.launch(AppJavaFX.class, args);
         } finally {
             JPAUtil.cerrar();
         }
