@@ -358,26 +358,38 @@ public class ReservasTab extends Tab {
     }
 
     private void buscarReservasPorFechaEntrada() {
-        LocalDate fechaEntrada = dpFechaEntrada.getValue();
-        if (fechaEntrada == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Selecciona una fecha de entrada.");
+        if (dpFiltroFechaEntrada == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "El filtro de fecha de entrada no está inicializado.");
             return;
         }
+
+        LocalDate fecha = dpFiltroFechaEntrada.getValue();
+        if (fecha == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Selecciona una fecha de entrada para buscar.");
+            return;
+        }
+
         try {
-            reservasObservable.setAll(controlador.buscarReservasPorFechaEntrada(fechaEntrada));
+            reservasObservable.setAll(controlador.buscarReservasPorFechaEntrada(fecha));
         } catch (Exception ex) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error al buscar por fecha de entrada: " + ex.getMessage());
         }
     }
 
     private void buscarReservasPorFechaSalida() {
-        LocalDate fechaSalida = dpFechaSalida.getValue();
-        if (fechaSalida == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Selecciona una fecha de salida.");
+        if (dpFiltroFechaSalida == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "El filtro de fecha de salida no está inicializado.");
             return;
         }
+
+        LocalDate fecha = dpFiltroFechaSalida.getValue();
+        if (fecha == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Selecciona una fecha de salida para buscar.");
+            return;
+        }
+
         try {
-            reservasObservable.setAll(controlador.buscarReservasPorFechaSalida(fechaSalida));
+            reservasObservable.setAll(controlador.buscarReservasPorFechaSalida(fecha));
         } catch (Exception ex) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error al buscar por fecha de salida: " + ex.getMessage());
         }
