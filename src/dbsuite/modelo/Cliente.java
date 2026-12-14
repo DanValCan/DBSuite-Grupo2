@@ -33,7 +33,7 @@ public class Cliente
     @Column(name = "numeroDocumento", nullable = false, unique = true, length = 30)
     private String numeroDocumento;
 
-    protected Cliente(){}
+    public Cliente(){}
 
     public Cliente(String nombre, String apellido,
                    String telefono, String email, String codigoPostal,

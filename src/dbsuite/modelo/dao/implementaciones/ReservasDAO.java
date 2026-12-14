@@ -10,7 +10,6 @@ import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
-import java.sql.*;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
@@ -38,19 +37,6 @@ public class ReservasDAO implements IReservasDAO {
         }
     }
 
-    /*private Reserva crearReserva(ResultSet resultado) throws SQLException { //metodo interno
-        int idReserva = resultado.getInt("idReserva");
-        int idCliente = resultado.getInt("idCliente");
-
-        LocalDate fechaEntrada = resultado.getObject("fechaEntrada", LocalDate.class);
-        LocalDate fechaSalida = resultado.getObject("fechaSalida", LocalDate.class);
-
-        int numeroPersonas = resultado.getInt("numeroPersonas");
-        double importeTotal = resultado.getDouble("importeTotal");
-        EstadoReserva estadoReserva = EstadoReserva.valueOf(resultado.getString("estadoReserva"));
-
-        return new Reserva(idReserva, idCliente, fechaEntrada, fechaSalida, numeroPersonas, importeTotal, estadoReserva);
-    }*/
 
     @Override
     public Reserva agregarReserva(
@@ -83,41 +69,7 @@ public class ReservasDAO implements IReservasDAO {
         } finally {
             em.close();
         }
-        /*String sql = "{CALL sp_agregarReserva(?,?,?,?,?,?,?,?)}";
 
-        try (Connection conexion = Conexion.conectar()) {
-            CallableStatement sentencia = conexion.prepareCall(sql);
-
-            sentencia.setDate(1, java.sql.Date.valueOf(reserva.getFechaEntrada()));
-            sentencia.setDate(2, java.sql.Date.valueOf(reserva.getFechaSalida()));
-            sentencia.setInt(3, reserva.getNumeroPersonas());
-            sentencia.setString(4, reserva.getEstado().name());
-            sentencia.setDouble(5, reserva.getImporteTotal());
-            sentencia.setInt(6, reserva.getIdCliente());
-
-            // IDs de habitaciones en formato JSON
-            StringJoiner idsHabitaciones = new StringJoiner(",", "[", "]");
-
-            for (Habitacion habitacion : habitaciones) {
-                idsHabitaciones.add(String.valueOf(habitacion.getIdHabitacion()));
-            }
-
-            sentencia.setString(7, idsHabitaciones.toString());
-
-            //Salida
-            sentencia.registerOutParameter(8, Types.INTEGER);
-
-            sentencia.execute();
-
-            int idReserva = sentencia.getInt(8);
-            reserva.setIdReserva(idReserva);
-
-            return reserva;
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }*/
     }
 
     @Override
@@ -132,7 +84,7 @@ public class ReservasDAO implements IReservasDAO {
                     FROM reservas r
                     INNER JOIN detalleReservas dr ON r.idReserva = dr.idReserva
                     WHERE dr.idHabitacion = :idHabitacion
-                      AND r.estado <> :estadoCancelada
+                      AND r.estadoReserva <> :estadoCancelada
                       AND :fechaEntrada < r.fechaSalida
                       AND :fechaSalida > r.fechaEntrada
                       AND (:idReservaIgnorar IS NULL OR r.idReserva <> :idReservaIgnorar)
@@ -474,7 +426,7 @@ public class ReservasDAO implements IReservasDAO {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             TypedQuery<Reserva> query = em.createQuery(
-                    "SELECT r FROM Reserva r WHERE r.estado = :estado ORDER BY r.idReserva",
+                    "SELECT r FROM Reserva r WHERE r.estadoReserva = :estado ORDER BY r.idReserva",
                     Reserva.class
             );
             query.setParameter("estado", estado);

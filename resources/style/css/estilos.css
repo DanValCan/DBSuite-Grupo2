@@ -1,0 +1,154 @@
+
+.root {
+    doradito: #b69d4a;
+    logo_dbSuite: url("../imagenes/LOGO.png");
+}
+
+VBox {
+    -fx-alignment:TOP-CENTER;
+}
+
+/* --------------------------------------------------------------------
+    ESTRUCTURA DE LA PAGINA
+ -------------------------------------------------------------------- */
+
+.panel_lateral {
+    -fx-background-image: url("../imagenes/menu_lateral_fondo.png");
+}
+
+.menu_superior {
+    -fx-background-color: doradito;
+    -fx-alignment: center-left;
+}
+.pie_de_pagina {
+    -fx-background-color: #071120;
+    -fx-alignment: center-left;
+}
+
+/* --------------------------------------------------------------------
+    ICONOS
+ -------------------------------------------------------------------- */
+
+.logo_empresa {
+    -fx-image: logo_dbsuite;
+}
+
+.icono_version {
+    -fx-image: url("../iconos/base-de-datos.png");
+}
+
+.icono_home {
+    -fx-image: url("../iconos/casa.png");
+    -fx-fit-width: 50px;
+}
+.icono_clientes {
+    -fx-image: url("../iconos/users.png");
+}
+
+.icono_hotel {
+    -fx-image: url("../iconos/hotel.png");
+}
+
+.icono_habitaciones {
+    -fx-image: url("../iconos/habitacion.png");
+}
+
+.icono_reservas {
+    -fx-image: url("../iconos/reserva.png");
+}
+.icono_salir {
+    -fx-image: url("../iconos/salir.png");
+    -fx-fit-width: 50px;
+}
+
+.icono_buscar {
+    -fx-image: url("../iconos/buscar_black.png");
+    -fx-fit-width: 25px;
+}
+
+.icono_editar {
+    -fx-image: url("../iconos/editar.png");
+    -fx-fit-width: 50px;
+}
+
+.icono_agregar {
+    -fx-image: url("../iconos/agregar.png");
+    -fx-fit-width: 50px;
+}
+
+.icono_eliminar {
+    -fx-image: url("../iconos/eliminar.png");
+    -fx-fit-width: 50px;
+}
+
+/* --------------------------------------------------------------------
+    TEXTOS
+ -------------------------------------------------------------------- */
+.label_white {
+    -fx-text-fill: white;
+}
+
+.label_black {
+    -fx-text-fill: black;
+}
+
+/* --------------------------------------------------------------------
+    MENUS
+ -------------------------------------------------------------------- */
+
+.menus_inicio {
+    -fx-background-color: #b0875b;
+    -fx-background-radius: 20;
+
+}
+/* --------------------------------------------------------------------
+    BOTONES
+ -------------------------------------------------------------------- */
+.button {
+    -fx-pref-width:300px;
+    -fx-font-size: 14px;
+    -fx-font-weight: regular;
+    -fx-background-radius: 0px;
+    -fx-cursor: hand;
+}
+
+.boton_inicio {
+    -fx-background-color: #b69d4a;
+    -fx-pref-width: 400px;
+    -fx-label-padding: 0 0 0 10;
+    -fx-background-radius: 0 20 20 0;
+    -fx-alignment: center-left;
+    -fx-padding: 0 0 0 10;
+}
+
+.boton_inicio:hover {
+    -fx-background-color: #597abb;
+}
+
+.boton-principal {
+    -fx-background-color: #e6e8e6;
+    -fx-background-radius: 20;
+    -fx-padding: 10;
+
+}
+
+.boton-principal:hover {
+    -fx-background-color: #347D25;
+}
+
+
+.boton-secundario {
+    -fx-background-color: #be2e2e;
+    -fx-text-fill: #333333;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #CCCCCC;
+}
+
+.botones_pagina_clientes {
+    /* agregar, modificar, eliminar */
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 8px; /* separación vertical entre imagen y texto */
+    -fx-background-color: #be8181;
+}

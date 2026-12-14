@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:controller="dbsuite.vista.controladorvista.VC_Hoteles" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" stylesheets="@../css/estilos.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <BorderPane prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <center>
+            <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox prefWidth="1920.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <VBox minWidth="-Infinity" prefWidth="400.0" style="-fx-background-radius: 0;" styleClass="panel_lateral" HBox.hgrow="NEVER">
+                           <children>
+                              <ImageView fitHeight="150.0" fitWidth="250.0" pickOnBounds="true" preserveRatio="true" styleClass="logo_empresa">
+                                 <VBox.margin>
+                                    <Insets bottom="70.0" top="50.0" />
+                                 </VBox.margin>
+                              </ImageView>
+                              <Button fx:id="b_inicio" alignment="CENTER" graphicTextGap="20.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="65.0" style="-fx-label-padding: 0 0 0 10;" styleClass="boton_inicio" text="Inicio" textFill="WHITE">
+                                 <graphic>
+                                    <ImageView pickOnBounds="true" preserveRatio="true" styleClass="icono_home" />
+                                 </graphic>
+                                 <VBox.margin>
+                                    <Insets left="-20.0" top="20.0" />
+                                 </VBox.margin>
+                              </Button>
+                              <Button fx:id="b_salir" alignment="CENTER" graphicTextGap="20.0" layoutX="5.0" layoutY="240.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="65.0" style="-fx-label-padding: 0 0 0 10;" styleClass="boton_inicio" text="Salir" textFill="WHITE">
+                                 <graphic>
+                                    <ImageView pickOnBounds="true" preserveRatio="true" styleClass="icono_salir" />
+                                 </graphic>
+                                 <VBox.margin>
+                                    <Insets left="-20.0" top="15.0" />
+                                 </VBox.margin>
+                              </Button>
+                           </children>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS">
+                           <children>
+                              <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" styleClass="menu_superior">
+                                 <children>
+                                    <Label text="Gestión de hoteles" textFill="WHITE">
+                                       <font>
+                                          <Font size="50.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="60.0" VBox.vgrow="NEVER">
+                                       <children>
+                                          <VBox HBox.hgrow="NEVER">
+                                             <children>
+                                                <Label alignment="TOP_LEFT" text="Buscar por ciudad" />
+                                                <TextField fx:id="tf_buscar_hotel_ciudad" minWidth="-Infinity" prefWidth="500.0" onAction="#buscarHotel">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </TextField>
+                                             </children>
+                                             <HBox.margin>
+                                                <Insets left="20.0" />
+                                             </HBox.margin>
+                                          </VBox>
+                                          <VBox layoutX="10.0" layoutY="10.0">
+                                             <children>
+                                                <Label alignment="TOP_LEFT" text="Buscar por ID" />
+                                                <TextField fx:id="tf_buscar_hotel_id" minWidth="-Infinity" prefWidth="150.0"  onAction="#buscarHotel"/>
+                                             </children>
+                                             <HBox.margin>
+                                                <Insets left="20.0" />
+                                             </HBox.margin>
+                                          </VBox>
+                                          <Button fx:id="b_buscar_hotel" minWidth="-Infinity" mnemonicParsing="false" text="Buscar" onAction="#buscarHotel">
+                                             <HBox.margin>
+                                                <Insets left="20.0" />
+                                             </HBox.margin>
+                                             <graphic>
+                                                <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="icono_buscar" />
+                                             </graphic>
+                                          </Button>
+                                       </children>
+                                    </HBox>
+                                    <HBox spacing="10.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Lista de hoteles" />
+                                                <ListView fx:id="lv_lista_hoteles" minWidth="-Infinity" prefWidth="700.0" VBox.vgrow="ALWAYS">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </ListView>
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="5.0">
+                                             <children>
+                                                <Label text="Datos del hotel" />
+                                                <ListView fx:id="lv_datos_hotel" minWidth="-Infinity" prefWidth="500.0" VBox.vgrow="ALWAYS" />
+                                             </children>
+                                          </VBox>
+                                          <VBox maxWidth="-Infinity" prefWidth="200.0" spacing="10.0">
+                                             <children>
+                                                <Button fx:id="b_crear_hotel" mnemonicParsing="false" styleClass="botones_pagina_clientes" text="Nuevo" onAction="#nuevoHotel">
+                                                   <graphic>
+                                                      <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="icono_agregar" />
+                                                   </graphic>
+                                                </Button>
+                                             </children>
+                                             <HBox.margin>
+                                                <Insets top="20.0" />
+                                             </HBox.margin>
+                                          </VBox>
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                                       </VBox.margin>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </center>
+         <top>
+            <Pane prefHeight="0.0" prefWidth="0.0" BorderPane.alignment="CENTER" />
+         </top>
+         <right>
+            <Pane prefHeight="0.0" prefWidth="0.0" BorderPane.alignment="CENTER" />
+         </right>
+         <left>
+            <Pane prefHeight="0.0" prefWidth="0.0" BorderPane.alignment="CENTER" />
+         </left>
+         <bottom>
+            <HBox prefHeight="100.0" prefWidth="200.0" styleClass="pie_de_pagina" BorderPane.alignment="CENTER">
+               <children>
+                  <Label styleClass="label_white" text="DBSuite v1.0.0">
+                     <graphic>
+                        <ImageView fitHeight="150.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="icono_version" />
+                     </graphic>
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+         </bottom>
+      </BorderPane>
+   </children>
+</AnchorPane>
