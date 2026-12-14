@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="dbsuite.vista.grafica.controladores.FormularioClienteController"
+      spacing="20"
+      prefWidth="600"
+      stylesheets="@../css/estilos.css"
+      style="-fx-background-color: #f3f5f9;">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label fx:id="tituloFormulario"
+           text="Añadir cliente"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <Label text="Introduce los datos del cliente."/>
+
+    <Separator/>
+
+    <GridPane hgap="20" vgap="15">
+
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <VBox spacing="8"
+              GridPane.columnIndex="0"
+              GridPane.rowIndex="0">
+
+            <Label text="Nombre *"/>
+            <TextField fx:id="campoNombre"
+                       promptText="Nombre del cliente"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              GridPane.columnIndex="1"
+              GridPane.rowIndex="0">
+
+            <Label text="Apellido *"/>
+            <TextField fx:id="campoApellido"
+                       promptText="Apellido del cliente"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              GridPane.columnIndex="0"
+              GridPane.rowIndex="1">
+
+            <Label text="Teléfono"/>
+            <TextField fx:id="campoTelefono"
+                       promptText="Teléfono"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              GridPane.columnIndex="1"
+              GridPane.rowIndex="1">
+
+            <Label text="Código postal"/>
+            <TextField fx:id="campoCodigoPostal"
+                       promptText="Código postal"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              GridPane.columnIndex="0"
+              GridPane.rowIndex="2"
+              GridPane.columnSpan="2">
+
+            <Label text="Email"/>
+            <TextField fx:id="campoEmail"
+                       promptText="Correo electrónico"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              GridPane.columnIndex="0"
+              GridPane.rowIndex="3">
+
+            <Label text="Tipo de documento *"/>
+
+            <ComboBox fx:id="comboTipoDocumento"
+                      maxWidth="Infinity"
+                      promptText="Seleccionar tipo"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              GridPane.columnIndex="1"
+              GridPane.rowIndex="3">
+
+            <Label text="Número de documento *"/>
+
+            <TextField fx:id="campoNumeroDocumento"
+                       promptText="Número de documento"/>
+
+        </VBox>
+
+    </GridPane>
+
+    <Label text="* Campos obligatorios"
+           style="-fx-text-fill: #64748b;"/>
+
+    <Separator/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+
+        <Button fx:id="botonCancelar"
+                text="Cancelar"
+                cancelButton="true"
+                prefWidth="110"/>
+
+        <Button fx:id="botonGuardar"
+                text="Guardar cliente"
+                defaultButton="true"
+                prefWidth="150"
+                style="-fx-background-color: #1e293b;
+                       -fx-text-fill: white;"/>
+
+    </HBox>
+
+</VBox>

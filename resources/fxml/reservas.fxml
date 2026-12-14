@@ -1,0 +1,143 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="dbsuite.vista.grafica.controladores.ReservasFXController"
+      spacing="20">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <!-- Encabezado de la sección -->
+    <VBox spacing="5">
+
+        <Label text="Gestión de reservas"
+               styleClass="titulo-seccion"/>
+
+        <Label text="Consulta y administra las reservas de los hoteles."
+               styleClass="subtitulo-seccion"/>
+
+    </VBox>
+
+    <!-- Buscador y filtros -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <ComboBox fx:id="comboTipoBusqueda"
+                  promptText="Tipo de búsqueda"
+                  prefWidth="220"/>
+
+        <TextField fx:id="campoBusqueda"
+                   promptText="Introducir búsqueda..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <ComboBox fx:id="comboCliente"
+                  promptText="Seleccionar cliente"
+                  HBox.hgrow="ALWAYS"
+                  maxWidth="Infinity"
+                  visible="false"
+                  managed="false"/>
+
+        <ComboBox fx:id="comboHotel"
+                  promptText="Seleccionar hotel"
+                  HBox.hgrow="ALWAYS"
+                  maxWidth="Infinity"
+                  visible="false"
+                  managed="false"/>
+
+        <DatePicker fx:id="campoFecha"
+                    promptText="Seleccionar fecha"
+                    visible="false"
+                    managed="false"/>
+
+        <ComboBox fx:id="comboEstado"
+                  promptText="Seleccionar estado"
+                  prefWidth="180"
+                  visible="false"
+                  managed="false"/>
+
+        <Button fx:id="botonBuscar"
+                text="Buscar"
+                styleClass="boton-principal"/>
+
+        <Button fx:id="botonMostrarTodas"
+                text="Mostrar todas"
+                styleClass="boton-secundario"/>
+
+    </HBox>
+
+    <!-- Tabla de reservas -->
+    <TableView fx:id="tablaReservas"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="columnaId"
+                         text="ID"
+                         prefWidth="60"/>
+
+            <TableColumn fx:id="columnaCliente"
+                         text="Cliente"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="columnaHotel"
+                         text="Hotel"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="columnaHabitaciones"
+                         text="Habitaciones"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="columnaFechaEntrada"
+                         text="Entrada"
+                         prefWidth="110"/>
+
+            <TableColumn fx:id="columnaFechaSalida"
+                         text="Salida"
+                         prefWidth="110"/>
+
+            <TableColumn fx:id="columnaPersonas"
+                         text="Personas"
+                         prefWidth="85"/>
+
+            <TableColumn fx:id="columnaImporte"
+                         text="Importe total"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="columnaEstado"
+                         text="Estado"
+                         prefWidth="130"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="No hay reservas para mostrar."/>
+        </placeholder>
+
+    </TableView>
+
+    <!-- Contador de resultados -->
+    <Label fx:id="labelResultados"
+           text="Reservas mostradas: 0"
+           styleClass="subtitulo-seccion"/>
+
+    <!-- Acciones de gestión -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <Button fx:id="botonAgregar"
+                text="+ Añadir reserva"
+                styleClass="boton-principal"/>
+
+        <Button fx:id="botonModificar"
+                text="Modificar"
+                styleClass="boton-secundario"/>
+
+        <Button fx:id="botonCancelar"
+                text="Cancelar reserva"
+                styleClass="boton-peligro"/>
+
+    </HBox>
+
+</VBox>

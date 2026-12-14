@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="dbsuite.vista.grafica.controladores.PrincipalController"
+            prefWidth="1100"
+            prefHeight="700"
+            stylesheets="@../css/estilos.css">
+
+    <left>
+        <VBox prefWidth="220" styleClass="menu-lateral">
+
+            <Label text="DBSuite" styleClass="logo"/>
+
+            <Label text="Gestión hotelera"
+                   styleClass="subtitulo-menu"/>
+
+            <Region prefHeight="20"/>
+
+            <Button text="Inicio" maxWidth="Infinity"
+                    styleClass="boton-menu"
+                    onAction="#mostrarInicio"/>
+
+            <Button text="Clientes" maxWidth="Infinity"
+                    styleClass="boton-menu"
+                    onAction="#mostrarClientes"/>
+
+            <Button text="Hoteles" maxWidth="Infinity"
+                    styleClass="boton-menu"
+                    onAction="#mostrarHoteles"/>
+
+            <Button text="Habitaciones" maxWidth="Infinity"
+                    styleClass="boton-menu"
+                    onAction="#mostrarHabitaciones"/>
+
+            <Button text="Reservas" maxWidth="Infinity"
+                    styleClass="boton-menu"
+                    onAction="#mostrarReservas"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Salir" maxWidth="Infinity"
+                    styleClass="boton-salir"
+                    onAction="#salir"/>
+
+        </VBox>
+    </left>
+
+    <top>
+        <HBox styleClass="cabecera">
+            <Label fx:id="tituloSeccion"
+                   text="Inicio"
+                   styleClass="titulo-seccion"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="contenidoPrincipal"
+                   styleClass="contenido-principal">
+
+            <VBox fx:id="contenidoInicio"
+                  alignment="CENTER" spacing="15">
+
+                <Label text="Bienvenido a DBSuite"
+                       styleClass="titulo-bienvenida"/>
+
+                <Label text="Sistema de gestión hotelera"
+                       styleClass="subtitulo-bienvenida"/>
+
+                <Label text="Selecciona una opción del menú lateral"
+                       styleClass="texto-secundario"/>
+
+            </VBox>
+
+        </StackPane>
+    </center>
+
+</BorderPane>

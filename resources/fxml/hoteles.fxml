@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="dbsuite.vista.grafica.controladores.HotelesFXController"
+      spacing="20">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <Label text="Gestión de hoteles"
+           styleClass="titulo-seccion"/>
+
+    <Label text="Consulta y administra los hoteles registrados."
+           styleClass="subtitulo-seccion"/>
+
+    <!-- Barra de búsqueda -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <ComboBox fx:id="comboTipoBusqueda"
+                  prefWidth="180"/>
+
+        <TextField fx:id="campoBusqueda"
+                   promptText="Introducir búsqueda..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="botonBuscar"
+                text="Buscar"
+                styleClass="boton-principal"/>
+
+        <Button fx:id="botonMostrarTodos"
+                text="Mostrar todos"
+                styleClass="boton-secundario"/>
+
+    </HBox>
+
+    <!-- Tabla de hoteles -->
+    <TableView fx:id="tablaHoteles"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="columnaId"
+                         text="ID" prefWidth="60"/>
+
+            <TableColumn fx:id="columnaNombre"
+                         text="Nombre" prefWidth="280"/>
+
+            <TableColumn fx:id="columnaCiudad"
+                         text="Ciudad" prefWidth="230"/>
+
+            <TableColumn fx:id="columnaCodigoPostal"
+                         text="CP" prefWidth="150"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="No hay hoteles para mostrar."/>
+        </placeholder>
+
+    </TableView>
+
+    <!-- Botones de gestión -->
+    <HBox spacing="10">
+
+        <Button fx:id="botonAgregar"
+                text="+ Añadir hotel"
+                styleClass="boton-principal"/>
+
+    </HBox>
+
+</VBox>

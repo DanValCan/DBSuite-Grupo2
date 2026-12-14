@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="dbsuite.vista.grafica.controladores.HabitacionesFXController"
+      spacing="20">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <!-- Encabezado de la sección -->
+    <VBox spacing="5">
+        <Label text="Gestión de habitaciones"
+               styleClass="titulo-seccion"/>
+
+        <Label text="Consulta y administra las habitaciones de los hoteles."
+               styleClass="subtitulo-seccion"/>
+    </VBox>
+
+    <!-- Selección del hotel -->
+    <VBox spacing="8">
+        <Label text="Seleccionar hotel"/>
+
+        <ComboBox fx:id="comboHotel"
+                  promptText="Seleccionar hotel"
+                  maxWidth="Infinity"/>
+    </VBox>
+
+    <!-- Opciones de búsqueda -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <ComboBox fx:id="comboTipoBusqueda"
+                  prefWidth="220"
+                  promptText="Tipo de búsqueda"/>
+
+        <TextField fx:id="campoBusqueda"
+                   promptText="Introducir búsqueda..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <ComboBox fx:id="comboTipoHabitacion"
+                  promptText="Tipo de habitación"
+                  prefWidth="180"
+                  visible="false"
+                  managed="false"/>
+
+        <Button fx:id="botonBuscar"
+                text="Buscar"
+                styleClass="boton-principal"/>
+
+        <Button fx:id="botonMostrarTodas"
+                text="Mostrar todas"
+                styleClass="boton-secundario"/>
+
+    </HBox>
+
+    <!-- Fechas para las búsquedas de disponibilidad -->
+    <HBox fx:id="contenedorFechas"
+          spacing="15"
+          alignment="CENTER_LEFT"
+          visible="false"
+          managed="false">
+
+        <VBox spacing="5">
+            <Label text="Fecha de entrada"/>
+
+            <DatePicker fx:id="fechaEntrada"
+                        promptText="Seleccionar fecha"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Fecha de salida"/>
+
+            <DatePicker fx:id="fechaSalida"
+                        promptText="Seleccionar fecha"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- Tabla de habitaciones -->
+    <TableView fx:id="tablaHabitaciones"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="columnaId"
+                         text="ID"
+                         prefWidth="60"/>
+
+            <TableColumn fx:id="columnaNumero"
+                         text="Número"
+                         prefWidth="90"/>
+
+            <TableColumn fx:id="columnaTipo"
+                         text="Tipo"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="columnaCapacidad"
+                         text="Capacidad"
+                         prefWidth="90"/>
+
+            <TableColumn fx:id="columnaPrecio"
+                         text="Precio/noche"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="columnaCaracteristicas"
+                         text="Características"
+                         prefWidth="230"/>
+
+            <TableColumn fx:id="columnaHotel"
+                         text="Hotel"
+                         prefWidth="180"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="No hay habitaciones para mostrar."/>
+        </placeholder>
+
+    </TableView>
+
+    <!-- Contador de resultados -->
+    <Label fx:id="labelResultados"
+           text="Habitaciones mostradas: 0"
+           styleClass="subtitulo-seccion"/>
+
+    <!-- Botones de gestión -->
+    <HBox spacing="10">
+
+        <Button fx:id="botonAgregar"
+                text="+ Añadir habitación"
+                styleClass="boton-principal"/>
+
+        <Button fx:id="botonEliminar"
+                text="Eliminar"
+                styleClass="boton-peligro"/>
+
+    </HBox>
+
+</VBox>

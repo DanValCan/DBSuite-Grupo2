@@ -1,3 +1,4 @@
+
 package dbsuite.controlador;
 
 import dbsuite.modelo.*;
@@ -5,12 +6,8 @@ import dbsuite.modelo.*;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Fachada de la aplicación: coordina los controladores que comparten el mismo
- * almacén de datos en memoria.
- */
-public class Controlador
-{
+public class Controlador {
+
     private Datos datos;
 
     private ClienteController clienteController;
@@ -18,8 +15,8 @@ public class Controlador
     private HabitacionController habitacionController;
     private ReservaController reservaController;
 
-    public Controlador()
-    {
+    public Controlador() {
+
         datos = new Datos();
 
         clienteController = new ClienteController(datos);
@@ -28,94 +25,141 @@ public class Controlador
         reservaController = new ReservaController(datos);
     }
 
-    //CLIENTES
-    public List<Cliente> listarClientes()
-    {
+    // ==================== CLIENTES ====================
+
+    public List<Cliente> listarClientes() {
+
         return clienteController.listarClientes();
     }
-    public Cliente buscarClientePorId(int idCliente)
-    {
+
+    public Cliente buscarClientePorId(int idCliente) {
+
         return clienteController.buscarClientePorId(idCliente);
     }
+
     public List<Cliente> buscarClientePorNombreApellido(String texto) {
+
         return clienteController.buscarClientePorNombreApellido(texto);
     }
-    public boolean agregarCliente(Cliente cliente)
-    {
+
+    public boolean agregarCliente(Cliente cliente) {
+
         return clienteController.agregarCliente(cliente);
     }
-    public boolean modificarCliente(Cliente nuevosDatos)
-    {
-        return clienteController.modificarCliente(nuevosDatos);
+
+    public boolean modificarCliente(Cliente cliente) {
+
+        return clienteController.modificarCliente(cliente);
     }
-    public boolean eliminarCliente(int idCliente)
-    {
+
+    public boolean eliminarCliente(int idCliente) {
+
         return clienteController.eliminarCliente(idCliente);
     }
 
-    //HOTELES
-    public List<Hotel> listarHoteles()
-    {
+    // ==================== HOTELES ====================
+
+    public List<Hotel> listarHoteles() {
+
         return hotelController.listarHoteles();
     }
-    public Hotel buscarHotelPorId(int idHotel)
-    {
+
+    public Hotel buscarHotelPorId(int idHotel) {
+
         return hotelController.buscarHotelPorId(idHotel);
     }
-    public List<Hotel> buscarHotelesPorCiudad(String ciudad)
-    {
+
+    public List<Hotel> buscarHotelesPorCiudad(String ciudad) {
+
         return hotelController.buscarHotelesPorCiudad(ciudad);
     }
-    public void agregarHotel(Hotel hotel)
-    {
-        hotelController.agregarHotel(hotel);
+
+    public boolean agregarHotel(Hotel hotel) {
+
+        return hotelController.agregarHotel(hotel);
     }
 
-    //HABITACIONES
-    public List<Habitacion> listarHabitaciones(Hotel hotel)
-    {
+    // ==================== HABITACIONES ====================
+
+    public List<Habitacion> listarHabitaciones(Hotel hotel) {
+
         return habitacionController.listarHabitaciones(hotel);
     }
-    public boolean agregarHabitacion(Hotel hotel, Habitacion habitacion) {
-        return habitacionController.agregarHabitacion(hotel, habitacion);
+
+    public boolean agregarHabitacion(
+            Hotel hotel,
+            Habitacion habitacion) {
+
+        return habitacionController.agregarHabitacion(
+                hotel,
+                habitacion
+        );
     }
+
     public Habitacion buscarHabitacionPorId(int idHabitacion) {
+
         return habitacionController.buscarHabitacionPorId(
                 idHabitacion
         );
     }
+
     public boolean eliminarHabitacion(int idHabitacion) {
+
         return habitacionController.eliminarHabitacion(
                 idHabitacion
         );
     }
-    public List<Habitacion> filtrarHabitacionesPorCapacidad(Hotel hotel, int numeroPersonas) {
+
+    public List<Habitacion> filtrarHabitacionesPorCapacidad(
+            Hotel hotel,
+            int numeroPersonas) {
+
         return habitacionController.filtrarHabitacionesPorCapacidad(
                 hotel,
                 numeroPersonas
         );
     }
-    public List<Habitacion> buscarHabitacionesDisponibles(Hotel hotel, LocalDate fechaEntrada, LocalDate fechaSalida) {
+
+    public List<Habitacion> buscarHabitacionesDisponibles(
+            Hotel hotel,
+            LocalDate fechaEntrada,
+            LocalDate fechaSalida) {
+
         return habitacionController.buscarHabitacionesDisponibles(
                 hotel,
                 fechaEntrada,
                 fechaSalida
         );
     }
-    public int contarHabitacionesDisponibles(Hotel hotel, LocalDate fechaEntrada, LocalDate fechaSalida) {
+
+    public int contarHabitacionesDisponibles(
+            Hotel hotel,
+            LocalDate fechaEntrada,
+            LocalDate fechaSalida) {
+
         return habitacionController.contarHabitacionesDisponibles(
                 hotel,
                 fechaEntrada,
                 fechaSalida
         );
     }
-    public List<Habitacion> filtrarHabitacionesPorTipo(Hotel hotel, Class<? extends Habitacion> tipo) {
+
+    public List<Habitacion> filtrarHabitacionesPorTipo(
+            Hotel hotel,
+            Class<? extends Habitacion> tipo) {
+
         return habitacionController.filtrarHabitacionesPorTipo(
                 hotel,
                 tipo
         );
     }
-    public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(Hotel hotel, LocalDate fechaEntrada, LocalDate fechaSalida, Class<? extends Habitacion> tipo) {
+
+    public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(
+            Hotel hotel,
+            LocalDate fechaEntrada,
+            LocalDate fechaSalida,
+            Class<? extends Habitacion> tipo) {
+
         return habitacionController.buscarHabitacionesDisponiblesPorTipo(
                 hotel,
                 fechaEntrada,
@@ -123,19 +167,55 @@ public class Controlador
                 tipo
         );
     }
-    public List<Habitacion> obtenerHabitacionesPorReserva(Reserva reserva) {
-        return habitacionController.obtenerHabitacionesPorReserva(reserva);
+
+    public List<Habitacion> obtenerHabitacionesPorReserva(
+            Reserva reserva) {
+
+        return habitacionController.obtenerHabitacionesPorReserva(
+                reserva
+        );
     }
 
-    //RESERVAS
-    public List<Reserva> listarReservas()
-    {
+    // Comprobar disponibilidad ignorando una reserva concreta
+    public boolean estaHabitacionDisponible(
+            Habitacion habitacion,
+            LocalDate fechaEntrada,
+            LocalDate fechaSalida,
+            Integer idReservaIgnorar) {
+
+        return habitacionController.estaHabitacionDisponible(
+                habitacion,
+                fechaEntrada,
+                fechaSalida,
+                idReservaIgnorar
+        );
+    }
+
+    // ==================== RESERVAS ====================
+
+    public List<Reserva> listarReservas() {
+
         return reservaController.listarReservas();
     }
-    public Reserva buscarReservaPorId(int idReserva)
-    {
+
+    public Reserva buscarReservaPorId(int idReserva) {
+
         return reservaController.buscarReservaPorId(idReserva);
     }
+
+    // Calcular el importe total de una estancia
+    public double calcularImporte(
+            LocalDate fechaEntrada,
+            LocalDate fechaSalida,
+            List<Habitacion> habitaciones) {
+
+        return reservaController.calcularImporte(
+                fechaEntrada,
+                fechaSalida,
+                habitaciones
+        );
+    }
+
     public Reserva crearReserva(
             Cliente cliente,
             LocalDate fechaEntrada,
@@ -143,8 +223,8 @@ public class Controlador
             int numeroPersonas,
             List<Habitacion> habitaciones)
             throws FechaReservaInvalidaException,
-            HabitacionNoDisponibleException
-    {
+            HabitacionNoDisponibleException {
+
         return reservaController.crearReserva(
                 cliente,
                 fechaEntrada,
@@ -152,58 +232,58 @@ public class Controlador
                 numeroPersonas,
                 habitaciones
         );
-
     }
 
-    public boolean cancelarReserva(int idReserva) throws ReservaNoEncontradaException {
+    public boolean cancelarReserva(int idReserva)
+            throws ReservaNoEncontradaException {
+
         return reservaController.cancelarReserva(idReserva);
     }
 
     public Reserva modificarReserva(
             int idReserva,
-            Reserva nuevosDatos, List<Habitacion> habitaciones)
+            Reserva nuevosDatos,
+            List<Habitacion> habitaciones)
             throws ReservaNoEncontradaException,
             FechaReservaInvalidaException,
-            HabitacionNoDisponibleException
-    {
+            HabitacionNoDisponibleException {
+
         return reservaController.modificarReserva(
                 idReserva,
-                nuevosDatos, habitaciones
+                nuevosDatos,
+                habitaciones
         );
     }
 
-    public List<Reserva> buscarReservasPorCliente(int idCliente)
-    {
+    public List<Reserva> buscarReservasPorCliente(int idCliente) {
+
         return reservaController.buscarReservasPorCliente(idCliente);
     }
 
-    public List<Reserva> buscarReservasPorHotel(int idHotel)
-    {
+    public List<Reserva> buscarReservasPorHotel(int idHotel) {
+
         return reservaController.buscarReservasPorHotel(idHotel);
     }
 
     public List<Reserva> buscarReservasPorFechaEntrada(
-            LocalDate fechaEntrada)
-    {
+            LocalDate fechaEntrada) {
+
         return reservaController.buscarReservasPorFechaEntrada(
                 fechaEntrada
         );
     }
 
     public List<Reserva> buscarReservasPorFechaSalida(
-            LocalDate fechaSalida)
-    {
+            LocalDate fechaSalida) {
+
         return reservaController.buscarReservasPorFechaSalida(
                 fechaSalida
         );
     }
 
     public List<Reserva> buscarReservasPorEstado(
-            EstadoReserva estado)
-    {
-        return reservaController.buscarReservasPorEstado(
-                estado
-        );
-    }
+            EstadoReserva estado) {
 
+        return reservaController.buscarReservasPorEstado(estado);
+    }
 }

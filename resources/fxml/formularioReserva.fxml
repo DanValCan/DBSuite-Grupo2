@@ -1,0 +1,207 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="dbsuite.vista.grafica.controladores.FormularioReservaController"
+            fitToWidth="true"
+            prefViewportWidth="740"
+            prefViewportHeight="680"
+            stylesheets="@../css/estilos.css">
+
+    <content>
+
+        <VBox spacing="15"
+              style="-fx-background-color: #f3f5f9;">
+
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <!-- Encabezado -->
+            <Label fx:id="tituloFormulario"
+                   text="Añadir reserva"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <Label fx:id="subtituloFormulario"
+                   text="Introduce los datos de la nueva reserva."/>
+
+            <Separator/>
+
+            <!-- Datos generales -->
+            <GridPane hgap="20" vgap="15">
+
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <VBox spacing="8"
+                      GridPane.columnIndex="0"
+                      GridPane.rowIndex="0">
+
+                    <Label text="Cliente *"/>
+
+                    <ComboBox fx:id="comboCliente"
+                              promptText="Seleccionar cliente"
+                              maxWidth="Infinity"/>
+
+                </VBox>
+
+                <VBox spacing="8"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="0">
+
+                    <Label text="Hotel *"/>
+
+                    <ComboBox fx:id="comboHotel"
+                              promptText="Seleccionar hotel"
+                              maxWidth="Infinity"/>
+
+                </VBox>
+
+                <VBox spacing="8"
+                      GridPane.columnIndex="0"
+                      GridPane.rowIndex="1">
+
+                    <Label text="Fecha de entrada *"/>
+
+                    <DatePicker fx:id="fechaEntrada"
+                                promptText="Seleccionar fecha"
+                                maxWidth="Infinity"/>
+
+                </VBox>
+
+                <VBox spacing="8"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="1">
+
+                    <Label text="Fecha de salida *"/>
+
+                    <DatePicker fx:id="fechaSalida"
+                                promptText="Seleccionar fecha"
+                                maxWidth="Infinity"/>
+
+                </VBox>
+
+                <VBox spacing="8"
+                      GridPane.columnIndex="0"
+                      GridPane.rowIndex="2">
+
+                    <Label text="Número de personas *"/>
+
+                    <TextField fx:id="campoPersonas"
+                               promptText="Introducir número de personas"/>
+
+                </VBox>
+
+                <VBox spacing="8"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="2">
+
+                    <Label text="Consultar disponibilidad"/>
+
+                    <Button fx:id="botonBuscarHabitaciones"
+                            text="Buscar habitaciones disponibles"
+                            maxWidth="Infinity"
+                            style="-fx-background-color: #1e293b; -fx-text-fill: white;"/>
+
+                </VBox>
+
+            </GridPane>
+
+            <Separator/>
+
+            <!-- Selección de habitaciones -->
+            <Label text="Habitaciones disponibles"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Label text="Selecciona una o varias habitaciones para la reserva."
+                   wrapText="true"/>
+
+            <TableView fx:id="tablaHabitaciones"
+                       prefHeight="180"
+                       editable="true">
+
+                <columns>
+
+                    <TableColumn fx:id="columnaSeleccion"
+                                 text="Seleccionar"
+                                 prefWidth="100"
+                                 sortable="false"/>
+
+                    <TableColumn fx:id="columnaNumero"
+                                 text="Número"
+                                 prefWidth="85"/>
+
+                    <TableColumn fx:id="columnaTipo"
+                                 text="Tipo"
+                                 prefWidth="170"/>
+
+                    <TableColumn fx:id="columnaCapacidad"
+                                 text="Capacidad"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="columnaPrecio"
+                                 text="Precio/noche"
+                                 prefWidth="135"/>
+
+                </columns>
+
+                <placeholder>
+                    <Label text="Consulta las habitaciones disponibles."/>
+                </placeholder>
+
+            </TableView>
+
+            <!-- Resumen de la reserva -->
+            <Label fx:id="labelHabitaciones"
+                   text="Habitaciones seleccionadas: 0"/>
+
+            <Label fx:id="labelCapacidad"
+                   text="Capacidad total: 0 personas"/>
+
+            <Label fx:id="labelNoches"
+                   text="Número de noches: 0"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="15">
+
+                <Label text="Importe total:"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="labelImporte"
+                       text="0,00 €"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            </HBox>
+
+            <Label text="* Campos obligatorios"
+                   style="-fx-text-fill: #64748b;"/>
+
+            <Separator/>
+
+            <!-- Botones -->
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+
+                <Button fx:id="botonCancelar"
+                        text="Cancelar"
+                        prefWidth="110"
+                        cancelButton="true"/>
+
+                <Button fx:id="botonGuardar"
+                        text="Guardar reserva"
+                        prefWidth="170"
+                        defaultButton="true"
+                        style="-fx-background-color: #1e293b; -fx-text-fill: white;"/>
+
+            </HBox>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>
