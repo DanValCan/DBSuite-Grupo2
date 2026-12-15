@@ -1,12 +1,11 @@
 package dbsuite.modelo.dao.implementaciones;
 
 import dbsuite.modelo.Cliente;
-import dbsuite.modelo.TipoDocumento;
 import dbsuite.modelo.dao.interfaces.IClientesDAO;
-import dbsuite.utilidad.Conexion;
+import dbsuite.utilidad.JPAUtil;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
 
-import java.sql.*;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ClientesDAO implements IClientesDAO {
@@ -24,176 +23,101 @@ public class ClientesDAO implements IClientesDAO {
 
     @Override
     public boolean agregarCliente(Cliente c) {
-        String sql = "INSERT INTO clientes(nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numeroDocumento) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            EntityTransaction tx = em.getTransaction();
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-
-            sentencia.setString(1, c.getNombre());
-            sentencia.setString(2, c.getApellido());
-            sentencia.setString(3, c.getTelefono());
-            sentencia.setString(4, c.getEmail());
-            sentencia.setString(5, c.getCodigoPostal());
-            sentencia.setString(6, c.getTipoDocumento().name());
-            sentencia.setString(7, c.getNumeroDocumento());
-
-            int filas = sentencia.executeUpdate();
-
-            if (filas > 0) {
-                try (ResultSet resultado = sentencia.getGeneratedKeys()) {
-                    if (resultado.next()) {
-                        c.setIdCliente(resultado.getInt(1));
-                        return true;
-                    }
+            try {
+                tx.begin();
+                em.persist(c);
+                tx.commit();
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
                 }
+                return false;
             }
-
-            return false;
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
+            return true;
         }
     }
 
     @Override
     public Cliente buscarPorId(int idCliente) {
-        String sql = "SELECT * FROM clientes WHERE idCliente = ?";
+        try (EntityManager em = JPAUtil.getEntityManager()) {
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            return em.find(Cliente.class, idCliente);
 
-            sentencia.setInt(1, idCliente);//dos condiciones en el try
-
-            try (ResultSet resultado = sentencia.executeQuery()) { //este try se usa para CERRAR el proceso de resultset al obtener resultados
-                if (resultado.next()) {
-                    String nombre = resultado.getString("nombre");
-                    String apellido = resultado.getString("apellido");
-                    String telefono = resultado.getString("telefono");
-                    String email = resultado.getString("email");
-                    String codigoPostal = resultado.getString("codigoPostal");
-                    TipoDocumento tipoDocumento = TipoDocumento.valueOf(resultado.getString("tipoDocumento"));
-                    String numeroDocumento = resultado.getString("numeroDocumento");
-
-                    Cliente c = new Cliente(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numeroDocumento);
-                    return c;
-                }
-                return null;
-            }
-        } catch (SQLException e) {
-            e.printStackTrace(); //TODO
-            return null;
         }
     }
 
     @Override
     public List<Cliente> buscarClientePorNombreApellido(String texto) {
-        String sql = "SELECT * FROM clientes WHERE LOWER(apellido) LIKE ? OR LOWER(nombre) LIKE ?";
-        List<Cliente> clientes = new ArrayList<>();
-        texto = texto.toLowerCase();
+        try (EntityManager em = JPAUtil.getEntityManager()) {
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            String patron = "%" + texto.toLowerCase() + "%";
 
-            sentencia.setString(1, texto + "%");
-            sentencia.setString(2, texto + "%");
-
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    int idCliente = resultado.getInt("idCliente");
-                    String nombre = resultado.getString("nombre");
-                    String apellido = resultado.getString("apellido");
-                    String telefono = resultado.getString("telefono");
-                    String email = resultado.getString("email");
-                    String codigoPostal = resultado.getString("codigoPostal");
-                    TipoDocumento tipoDocumento = TipoDocumento.valueOf(resultado.getString("tipoDocumento"));
-                    String numeroDocumento = resultado.getString("numeroDocumento");
-
-                    Cliente c = new Cliente(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numeroDocumento);
-                    clientes.add(c);
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace(); //TODO
-            return clientes; //devuelve lista vacia si da error
-
+            return em.createQuery("SELECT c FROM Cliente c " + "WHERE LOWER(c.nombre) LIKE :texto " + "OR LOWER(c.apellido) LIKE :texto", Cliente.class).setParameter("texto", patron).getResultList();
         }
-        return clientes;
     }
 
     @Override
     public List<Cliente> listarClientes() {
-        String sql = "SELECT * FROM clientes";
-        List<Cliente> clientes = new ArrayList<>();
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
 
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    int idCliente = resultado.getInt("idCliente");
-                    String nombre = resultado.getString("nombre");
-                    String apellido = resultado.getString("apellido");
-                    String telefono = resultado.getString("telefono");
-                    String email = resultado.getString("email");
-                    String codigoPostal = resultado.getString("codigoPostal");
-                    TipoDocumento tipoDocumento = TipoDocumento.valueOf(resultado.getString("tipoDocumento"));
-                    String numeroDocumento = resultado.getString("numeroDocumento");
-
-                    Cliente c = new Cliente(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numeroDocumento);
-                    clientes.add(c);
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace(); //TODO
-            return clientes;
+            return em.createQuery("SELECT c FROM Cliente c", Cliente.class).getResultList();
         }
-        return clientes;
     }
 
     @Override
     public boolean actualizarCliente(Cliente c) {
-        String sql = "UPDATE clientes SET nombre = ?, apellido = ?, telefono = ?, email = ?, codigoPostal = ?, tipoDocumento = ?, numeroDocumento = ? WHERE idCliente = ?";
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            EntityTransaction tx = em.getTransaction();
+            try {
+                tx.begin();
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
+                Cliente existente = em.find(Cliente.class, c.getIdCliente());
 
-            sentencia.setString(1, c.getNombre());
-            sentencia.setString(2, c.getApellido());
-            sentencia.setString(3, c.getTelefono());
-            sentencia.setString(4, c.getEmail());
-            sentencia.setString(5, c.getCodigoPostal());
-            sentencia.setString(6, c.getTipoDocumento().name());
-            sentencia.setString(7, c.getNumeroDocumento());
-            sentencia.setInt(8, c.getIdCliente());
+                if (existente == null) {
+                    tx.rollback();
+                    return false;
+                }
+                em.merge(c);
+                tx.commit();
 
-            return sentencia.executeUpdate() > 0;
-        } catch (SQLException e) {
-            e.printStackTrace(); //TODO
-            return false;
+                return true;
+
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                return false;
+            }
         }
-
     }
 
     @Override
     public boolean eliminarCliente(int idCliente) {
-        String sql = "DELETE FROM clientes WHERE idCliente = ?";
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            EntityTransaction tx = em.getTransaction();
+            try {
+                tx.begin();
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) { //dos condiciones en el try
+                Cliente existente = em.find(Cliente.class, idCliente);
 
-            sentencia.setInt(1, idCliente);
-            return sentencia.executeUpdate() > 0;
-        } catch (SQLException e) {
-            e.printStackTrace(); //TODO
-            return false;
-            //AA
-
+                if (existente == null) {
+                    tx.rollback();
+                    return false;
+                }
+                em.remove(existente);
+                tx.commit();
+                return true;
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                return false;
+            }
 
         }
-
     }
-
 }

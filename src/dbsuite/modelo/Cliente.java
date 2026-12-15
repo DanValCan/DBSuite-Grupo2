@@ -1,23 +1,35 @@
 package dbsuite.modelo;
 
-import java.util.ArrayList;
-import java.util.List;
+import jakarta.persistence.*;
 
-public class Cliente
-{
 
+@Entity
+@Table(name = "clientes")
+public class Cliente {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idCliente;
+    @Column(name = "nombre", length = 50, nullable = false)
     private String nombre;
+    @Column(name = "apellido", length = 50, nullable = false)
     private String apellido;
+    @Column(name = "telefono", length = 20, nullable = false)
     private String telefono;
+    @Column(name = "email", length = 100, nullable = false, unique = true)
     private String email;
+    @Column(name = "codigoPostal", length = 20, nullable = false)
     private String codigoPostal;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipoDocumento", nullable = false)
     private TipoDocumento tipoDocumento;
+    @Column(name = "numeroDocumento", length = 30, nullable = false, unique = true)
     private String numeroDocumento;
 
-    public Cliente(String nombre, String apellido,
-                   String telefono, String email, String codigoPostal,
-                   TipoDocumento tipoDocumento, String numeroDocumento) {
+    protected Cliente() {
+    }
+
+    public Cliente(String nombre, String apellido, String telefono, String email, String codigoPostal, TipoDocumento tipoDocumento, String numeroDocumento) {
 
         this.nombre = nombre;
         this.apellido = apellido;
@@ -28,9 +40,7 @@ public class Cliente
         this.numeroDocumento = numeroDocumento;
     }
 
-    public Cliente(int idCliente, String nombre, String apellido,
-                   String telefono, String email, String codigoPostal,
-                   TipoDocumento tipoDocumento, String numeroDocumento) {
+    public Cliente(int idCliente, String nombre, String apellido, String telefono, String email, String codigoPostal, TipoDocumento tipoDocumento, String numeroDocumento) {
 
         this.idCliente = idCliente;
         this.nombre = nombre;
@@ -107,18 +117,7 @@ public class Cliente
     }
 
     @Override
-    public String toString()
-    {
-        return "Cliente | ID: %d | %s %s | Tel: %s | Email: %s | CP: %s | %s: %s"
-                .formatted(
-                        idCliente,
-                        nombre,
-                        apellido,
-                        telefono,
-                        email,
-                        codigoPostal,
-                        tipoDocumento,
-                        numeroDocumento
-                );
+    public String toString() {
+        return "Cliente | ID: %d | %s %s | Tel: %s | Email: %s | CP: %s | %s: %s".formatted(idCliente, nombre, apellido, telefono, email, codigoPostal, tipoDocumento, numeroDocumento);
     }
 }

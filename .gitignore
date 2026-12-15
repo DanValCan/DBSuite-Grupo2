@@ -34,3 +34,8 @@ Diagramas/
 /todo.md
 src/dbsuite/utilidad/Conexion.java
 /lib/
+# Configuración local de la base de datos
+/resources/META-INF/persistence.xml
+/resources/db.properties
+# Código fuente del conector MySQL
+/mysql-connector-j-26.10.0/

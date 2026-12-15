@@ -95,17 +95,17 @@ public class Datos {
         return habitacionesDAO.filtrarHabitacionesPorTipo(idHotel, tipo);
     }
 
-    public boolean estaHabitacionDisponible(Habitacion habitacion, String fechaEntrada, String fechaSalida, Integer idReservaIgnorar) {
+    public boolean estaHabitacionDisponible(Habitacion habitacion, LocalDate fechaEntrada, LocalDate fechaSalida, Integer idReservaIgnorar) {
         boolean ocupada = reservasDAO.habitacionOcupada(habitacion.getIdHabitacion(), fechaEntrada, fechaSalida, idReservaIgnorar);
 
         return (!ocupada); //ergo, disponible
     }
 
-    public List<Habitacion> buscarHabitacionesDisponibles(Hotel hotel, String fEntrada, String fSalida) {
+    public List<Habitacion> buscarHabitacionesDisponibles(Hotel hotel, LocalDate fEntrada, LocalDate fSalida) {
         return habitacionesDAO.buscarHabitacionesDisponibles(hotel.getIdHotel(), fEntrada, fSalida);
     }
 
-    public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(Hotel hotel, String tipo, String fEntrada, String fSalida) {
+    public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(Hotel hotel, String tipo, LocalDate fEntrada, LocalDate fSalida) {
         return habitacionesDAO.buscarHabitacionesDisponiblesPorTipo(hotel.getIdHotel(), tipo, fEntrada, fSalida);
     }
 

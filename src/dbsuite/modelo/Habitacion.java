@@ -1,104 +1,104 @@
 package dbsuite.modelo;
 
-public abstract class Habitacion
-{
-    private int idHotel;
+import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "habitaciones")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "tipoHabitacion")
+public abstract class Habitacion {
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "idHotel", nullable = false)
+    private Hotel hotel;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idHabitacion;
+    @Column(name = "numeroHabitacion", nullable = false)
     private int numeroHabitacion;
+    @Column(name = "capacidad", nullable = false)
     private int capacidad;
-    private double precioPorNoche;
+    @Column(name = "precioPorNoche", precision = 10, scale = 2, nullable = false)
+    private BigDecimal precioPorNoche;
 
-    public Habitacion(int numeroHabitacion,
-                      int capacidad, double precioPorNoche, int idHotel)
-    {
+    protected Habitacion() {
+
+    }
+
+    public Habitacion(int numeroHabitacion, int capacidad, BigDecimal precioPorNoche, Hotel hotel) {
         this.numeroHabitacion = numeroHabitacion;
         this.capacidad = capacidad;
         this.precioPorNoche = precioPorNoche;
-        this.idHotel = idHotel;
+        this.hotel = hotel;
     }
 
-    public Habitacion(int idHabitacion, int numeroHabitacion,
-                      int capacidad, double precioPorNoche, int idHotel)
-    {
+    public Habitacion(int idHabitacion, int numeroHabitacion, int capacidad, BigDecimal precioPorNoche, Hotel hotel) {
 
         this.idHabitacion = idHabitacion;
         this.numeroHabitacion = numeroHabitacion;
         this.capacidad = capacidad;
         this.precioPorNoche = precioPorNoche;
-        this.idHotel = idHotel;
-    }
-    protected String datosHabitacion()
-    {
-        return "ID: %d | Nº: %d | Capacidad: %d | %.2f €/noche | idHotel: %d"
-                .formatted(
-                        idHabitacion,
-                        numeroHabitacion,
-                        capacidad,
-                        precioPorNoche,
-                        idHotel
-
-                );
+        this.hotel = hotel;
     }
 
-    protected String siNo(boolean valor)
-    {
+    protected String datosHabitacion() {
+        return "ID: %d | Nº: %d | Capacidad: %d | %.2f €/noche | idHotel: %d".formatted(idHabitacion, numeroHabitacion, capacidad, precioPorNoche, hotel.getIdHotel()
+
+        );
+    }
+
+    protected String siNo(boolean valor) {
         return valor ? "Sí" : "No";
     }
 
-    public int getIdHotel()
-    {
-        return idHotel;
+    public int getIdHotel() {
+        return hotel.getIdHotel();
     }
 
-    void setIdHotel(int idHotel)
-    {
-        this.idHotel = idHotel;
+    public Hotel getHotel() {
+        return hotel;
     }
 
-    public int getIdHabitacion()
-    {
+    public void setHotel(Hotel hotel) {
+        this.hotel = hotel;
+    }
+
+    public int getIdHabitacion() {
         return idHabitacion;
     }
 
-    public void setIdHabitacion(int idHabitacion)
-    {
+    public void setIdHabitacion(int idHabitacion) {
         this.idHabitacion = idHabitacion;
     }
 
-    public int getNumeroHabitacion()
-    {
+    public int getNumeroHabitacion() {
         return numeroHabitacion;
     }
 
-    public void setNumeroHabitacion(int numeroHabitacion)
-    {
+    public void setNumeroHabitacion(int numeroHabitacion) {
         this.numeroHabitacion = numeroHabitacion;
     }
 
-    public int getCapacidad()
-    {
+    public int getCapacidad() {
         return capacidad;
     }
 
-    public void setCapacidad(int capacidad)
-    {
+    public void setCapacidad(int capacidad) {
         this.capacidad = capacidad;
     }
 
-    public double getPrecioPorNoche()
-    {
+    public BigDecimal getPrecioPorNoche() {
         return precioPorNoche;
     }
 
-    public void setPrecioPorNoche(double precioPorNoche)
-    {
+    public void setPrecioPorNoche(BigDecimal precioPorNoche) {
         this.precioPorNoche = precioPorNoche;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return "Habitación | " + datosHabitacion();
     }
 }

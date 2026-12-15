@@ -3,27 +3,24 @@ package dbsuite.vista;
 import dbsuite.controlador.Controlador;
 import dbsuite.modelo.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 
-public class MenuHabitaciones
-{
+public class MenuHabitaciones {
     private final Controlador controlador;
     private final Entrada entrada;
 
-    public MenuHabitaciones(Controlador controlador, Scanner scanner)
-    {
+    public MenuHabitaciones(Controlador controlador, Scanner scanner) {
         this.controlador = controlador;
         this.entrada = new Entrada(scanner);
     }
 
-    public void mostrar()
-    {
+    public void mostrar() {
         int opcion;
 
-        do
-        {
+        do {
             System.out.println("""
                     
                     ╭────────────────────────────────────╮
@@ -44,12 +41,9 @@ public class MenuHabitaciones
                     ╰────────────────────────────────────╯
                     """);
 
-            opcion = entrada.leerEntero(
-                    "Selecciona una opción: "
-            );
+            opcion = entrada.leerEntero("Selecciona una opción: ");
 
-            switch (opcion)
-            {
+            switch (opcion) {
                 case 1 -> listarHabitaciones();
                 case 2 -> buscarHabitacionPorId();
                 case 3 -> agregarHabitacion();
@@ -59,24 +53,20 @@ public class MenuHabitaciones
                 case 7 -> contarDisponibles();
                 case 8 -> filtrarPorTipo();
                 case 9 -> buscarDisponiblesPorTipo();
-                case 0 -> { }
+                case 0 -> {
+                }
 
-                default ->
-                        System.out.println("Opción no válida.");
+                default -> System.out.println("Opción no válida.");
             }
 
         } while (opcion != 0);
     }
 
-    private Hotel seleccionarHotel()
-    {
+    private Hotel seleccionarHotel() {
         List<Hotel> hoteles = controlador.listarHoteles();
 
-        if (hoteles.isEmpty())
-        {
-            System.out.println(
-                    "No hay hoteles registrados."
-            );
+        if (hoteles.isEmpty()) {
+            System.out.println("No hay hoteles registrados.");
 
             return null;
         }
@@ -85,40 +75,28 @@ public class MenuHabitaciones
 
         hoteles.forEach(System.out::println);
 
-        int idHotel = entrada.leerEntero(
-                "ID del hotel: "
-        );
+        int idHotel = entrada.leerEntero("ID del hotel: ");
 
-        Hotel hotel =
-                controlador.buscarHotelPorId(idHotel);
+        Hotel hotel = controlador.buscarHotelPorId(idHotel);
 
-        if (hotel == null)
-        {
-            System.out.println(
-                    "Hotel no encontrado."
-            );
+        if (hotel == null) {
+            System.out.println("Hotel no encontrado.");
         }
 
         return hotel;
     }
 
-    private void listarHabitaciones()
-    {
+    private void listarHabitaciones() {
         Hotel hotel = seleccionarHotel();
 
-        if (hotel == null)
-        {
+        if (hotel == null) {
             return;
         }
 
-        List<Habitacion> habitaciones =
-                controlador.listarHabitaciones(hotel);
+        List<Habitacion> habitaciones = controlador.listarHabitaciones(hotel);
 
-        if (habitaciones.isEmpty())
-        {
-            System.out.println(
-                    "El hotel no tiene habitaciones registradas."
-            );
+        if (habitaciones.isEmpty()) {
+            System.out.println("El hotel no tiene habitaciones registradas.");
 
             return;
         }
@@ -126,21 +104,14 @@ public class MenuHabitaciones
         habitaciones.forEach(System.out::println);
     }
 
-    private void buscarHabitacionPorId()
-    {
+    private void buscarHabitacionPorId() {
         //dado que las habitaciones tienen ID Unico no necesitamos saber el hotel
-        int idHabitacion = entrada.leerEntero(
-                "ID de la habitación: "
-        );
-        
-        Habitacion habitacion =
-                controlador.buscarHabitacionPorId(idHabitacion);
+        int idHabitacion = entrada.leerEntero("ID de la habitación: ");
 
-        if (habitacion == null)
-        {
-            System.out.println(
-                    "Habitación no encontrada."
-            );
+        Habitacion habitacion = controlador.buscarHabitacionPorId(idHabitacion);
+
+        if (habitacion == null) {
+            System.out.println("Habitación no encontrada.");
 
             return;
         }
@@ -148,189 +119,112 @@ public class MenuHabitaciones
         System.out.println(habitacion);
     }
 
-    private void eliminarHabitacion()
-    {
-      
-        int idHabitacion = entrada.leerEntero(
-                "ID de la habitación a eliminar: "
-        );
+    private void eliminarHabitacion() {
 
-        boolean eliminada =
-                controlador.eliminarHabitacion(
-                        idHabitacion
-                );
+        int idHabitacion = entrada.leerEntero("ID de la habitación a eliminar: ");
 
-        if (eliminada)
-        {
-            System.out.println(
-                    "Habitación eliminada correctamente."
-            );
-        }
-        else
-        {
-            System.out.println(
-                    "Habitación no encontrada."
-            );
+        boolean eliminada = controlador.eliminarHabitacion(idHabitacion);
+
+        if (eliminada) {
+            System.out.println("Habitación eliminada correctamente.");
+        } else {
+            System.out.println("Habitación no encontrada.");
         }
     }
 
-    private void filtrarPorCapacidad()
-    {
+    private void filtrarPorCapacidad() {
         Hotel hotel = seleccionarHotel();
 
-        if (hotel == null)
-        {
+        if (hotel == null) {
             return;
         }
 
-        int numeroPersonas = entrada.leerEntero(
-                "Número de personas: "
-        );
+        int numeroPersonas = entrada.leerEntero("Número de personas: ");
 
-        if (numeroPersonas <= 0)
-        {
-            System.out.println(
-                    "El número de personas debe ser mayor que 0."
-            );
+        if (numeroPersonas <= 0) {
+            System.out.println("El número de personas debe ser mayor que 0.");
 
             return;
         }
 
-        List<Habitacion> habitaciones =
-                controlador.filtrarHabitacionesPorCapacidad(
-                        hotel,
-                        numeroPersonas
-                );
+        List<Habitacion> habitaciones = controlador.filtrarHabitacionesPorCapacidad(hotel, numeroPersonas);
 
         mostrarHabitaciones(habitaciones);
     }
 
-    private void buscarDisponibles()
-    {
+    private void buscarDisponibles() {
         Hotel hotel = seleccionarHotel();
 
-        if (hotel == null)
-        {
+        if (hotel == null) {
             return;
         }
 
-        LocalDate fechaEntrada =
-                entrada.leerFecha(
-                        "Fecha de entrada (AAAA-MM-DD): "
-                );
+        LocalDate fechaEntrada = entrada.leerFecha("Fecha de entrada (AAAA-MM-DD): ");
 
-        LocalDate fechaSalida =
-                entrada.leerFecha(
-                        "Fecha de salida (AAAA-MM-DD): "
-                );
+        LocalDate fechaSalida = entrada.leerFecha("Fecha de salida (AAAA-MM-DD): ");
 
-        List<Habitacion> habitaciones =
-                controlador.buscarHabitacionesDisponibles(
-                        hotel,
-                        fechaEntrada,
-                        fechaSalida
-                );
+        List<Habitacion> habitaciones = controlador.buscarHabitacionesDisponibles(hotel, fechaEntrada, fechaSalida);
 
         mostrarHabitaciones(habitaciones);
     }
 
-    private void contarDisponibles()
-    {
+    private void contarDisponibles() {
         Hotel hotel = seleccionarHotel();
 
-        if (hotel == null)
-        {
+        if (hotel == null) {
             return;
         }
 
-        LocalDate fechaEntrada =
-                entrada.leerFecha(
-                        "Fecha de entrada (AAAA-MM-DD): "
-                );
+        LocalDate fechaEntrada = entrada.leerFecha("Fecha de entrada (AAAA-MM-DD): ");
 
-        LocalDate fechaSalida =
-                entrada.leerFecha(
-                        "Fecha de salida (AAAA-MM-DD): "
-                );
+        LocalDate fechaSalida = entrada.leerFecha("Fecha de salida (AAAA-MM-DD): ");
 
-        int cantidad =
-                controlador.contarHabitacionesDisponibles(
-                        hotel,
-                        fechaEntrada,
-                        fechaSalida
-                );
+        int cantidad = controlador.contarHabitacionesDisponibles(hotel, fechaEntrada, fechaSalida);
 
-        System.out.println(
-                "Habitaciones disponibles: " + cantidad
-        );
+        System.out.println("Habitaciones disponibles: " + cantidad);
     }
 
-    private void filtrarPorTipo()
-    {
+    private void filtrarPorTipo() {
         Hotel hotel = seleccionarHotel();
 
-        if (hotel == null)
-        {
+        if (hotel == null) {
             return;
         }
 
-        Class<? extends Habitacion> tipo =
-                seleccionarTipoHabitacion();
+        Class<? extends Habitacion> tipo = seleccionarTipoHabitacion();
 
-        if (tipo == null)
-        {
+        if (tipo == null) {
             return;
         }
 
-        List<Habitacion> habitaciones =
-                controlador.filtrarHabitacionesPorTipo(
-                        hotel,
-                        tipo
-                );
+        List<Habitacion> habitaciones = controlador.filtrarHabitacionesPorTipo(hotel, tipo);
 
         mostrarHabitaciones(habitaciones);
     }
 
-    private void buscarDisponiblesPorTipo()
-    {
+    private void buscarDisponiblesPorTipo() {
         Hotel hotel = seleccionarHotel();
 
-        if (hotel == null)
-        {
+        if (hotel == null) {
             return;
         }
 
-        LocalDate fechaEntrada =
-                entrada.leerFecha(
-                        "Fecha de entrada (AAAA-MM-DD): "
-                );
+        LocalDate fechaEntrada = entrada.leerFecha("Fecha de entrada (AAAA-MM-DD): ");
 
-        LocalDate fechaSalida =
-                entrada.leerFecha(
-                        "Fecha de salida (AAAA-MM-DD): "
-                );
+        LocalDate fechaSalida = entrada.leerFecha("Fecha de salida (AAAA-MM-DD): ");
 
-        Class<? extends Habitacion> tipo =
-                seleccionarTipoHabitacion();
+        Class<? extends Habitacion> tipo = seleccionarTipoHabitacion();
 
-        if (tipo == null)
-        {
+        if (tipo == null) {
             return;
         }
 
-        List<Habitacion> habitaciones =
-                controlador.buscarHabitacionesDisponiblesPorTipo(
-                        hotel,
-                        fechaEntrada,
-                        fechaSalida,
-                        tipo
-                );
+        List<Habitacion> habitaciones = controlador.buscarHabitacionesDisponiblesPorTipo(hotel, fechaEntrada, fechaSalida, tipo);
 
         mostrarHabitaciones(habitaciones);
     }
 
-    private Class<? extends Habitacion> seleccionarTipoHabitacion()
-    {
+    private Class<? extends Habitacion> seleccionarTipoHabitacion() {
         System.out.println("""
                 
                 Tipo de habitación:
@@ -340,35 +234,24 @@ public class MenuHabitaciones
                 3. Suite
                 """);
 
-        int opcion = entrada.leerEntero(
-                "Selecciona tipo: "
-        );
+        int opcion = entrada.leerEntero("Selecciona tipo: ");
 
-        return switch (opcion)
-        {
+        return switch (opcion) {
             case 1 -> DobleVistaMar.class;
             case 2 -> DobleTerraza.class;
             case 3 -> Suite.class;
 
-            default ->
-            {
-                System.out.println(
-                        "Tipo de habitación no válido."
-                );
+            default -> {
+                System.out.println("Tipo de habitación no válido.");
 
                 yield null;
             }
         };
     }
 
-    private void mostrarHabitaciones(
-            List<Habitacion> habitaciones)
-    {
-        if (habitaciones.isEmpty())
-        {
-            System.out.println(
-                    "No se encontraron habitaciones."
-            );
+    private void mostrarHabitaciones(List<Habitacion> habitaciones) {
+        if (habitaciones.isEmpty()) {
+            System.out.println("No se encontraron habitaciones.");
 
             return;
         }
@@ -376,171 +259,106 @@ public class MenuHabitaciones
         habitaciones.forEach(System.out::println);
     }
 
-    private void agregarHabitacion()
-    {
+    private void agregarHabitacion() {
         Hotel hotel = seleccionarHotel();
 
-        if (hotel == null)
-        {
+        if (hotel == null) {
             return;
         }
 
-        int numeroHabitacion = entrada.leerEntero(
-                "Número de habitación: "
-        );
+        int numeroHabitacion = entrada.leerEntero("Número de habitación: ");
 
-        if (numeroHabitacion <= 0)
-        {
-            System.out.println(
-                    "El número de habitación debe ser mayor que 0."
-            );
+        if (numeroHabitacion <= 0) {
+            System.out.println("El número de habitación debe ser mayor que 0.");
 
             return;
         }
 
-        int capacidad = entrada.leerEntero(
-                "Capacidad: "
-        );
+        int capacidad = entrada.leerEntero("Capacidad: ");
 
-        if (capacidad <= 0)
-        {
-            System.out.println(
-                    "La capacidad debe ser mayor que 0."
-            );
+        if (capacidad <= 0) {
+            System.out.println("La capacidad debe ser mayor que 0.");
 
             return;
         }
 
-        double precioPorNoche = entrada.leerDouble(
-                "Precio por noche: "
-        );
+        BigDecimal precioPorNoche = BigDecimal.valueOf(entrada.leerDouble("Precio por noche: "));
 
-        if (precioPorNoche <= 0)
-        {
-            System.out.println(
-                    "El precio debe ser mayor que 0."
-            );
+        if (precioPorNoche.compareTo(BigDecimal.ZERO) <= 0) {
+            System.out.println("El precio debe ser mayor que 0.");
 
             return;
         }
 
         System.out.println("""
-            
-            Tipo de habitación:
-            
-            1. Doble vista mar
-            2. Doble terraza
-            3. Suite
-            """);
+                
+                Tipo de habitación:
+                
+                1. Doble vista mar
+                2. Doble terraza
+                3. Suite
+                """);
 
-        int tipo = entrada.leerEntero(
-                "Selecciona tipo: "
-        );
+        int tipo = entrada.leerEntero("Selecciona tipo: ");
 
-        Habitacion habitacion = switch (tipo)
-        {
-            case 1 ->
-            {
-                boolean playaGrande =
-                        leerSiNo("¿Playa grande? (S/N): ");
+        Habitacion habitacion = switch (tipo) {
+            case 1 -> {
+                boolean playaGrande = leerSiNo("¿Playa grande? (S/N): ");
 
-                boolean playaPequena =
-                        leerSiNo("¿Playa pequeña? (S/N): ");
+                boolean playaPequena = leerSiNo("¿Playa pequeña? (S/N): ");
 
-                yield new DobleVistaMar(
-                        playaGrande,
-                        playaPequena,
-                        numeroHabitacion,
-                        capacidad,
-                        precioPorNoche,
-                        hotel.getIdHotel()
-                );
+                yield new DobleVistaMar(playaGrande, playaPequena, numeroHabitacion, capacidad, precioPorNoche, hotel);
             }
 
-            case 2 ->
-            {
-                boolean balcon =
-                        leerSiNo("¿Tiene balcón? (S/N): ");
+            case 2 -> {
+                boolean balcon = leerSiNo("¿Tiene balcón? (S/N): ");
 
-                boolean terraza =
-                        leerSiNo("¿Tiene terraza? (S/N): ");
+                boolean terraza = leerSiNo("¿Tiene terraza? (S/N): ");
 
-                yield new DobleTerraza(
-                        balcon,
-                        terraza,
-                        numeroHabitacion,
-                        capacidad,
-                        precioPorNoche,
-                        hotel.getIdHotel()
-                );
+                yield new DobleTerraza(balcon, terraza, numeroHabitacion, capacidad, precioPorNoche, hotel);
             }
 
-            case 3 ->
-            {
-                boolean kingBed =
-                        leerSiNo("¿Tiene cama King? (S/N): ");
+            case 3 -> {
+                boolean kingBed = leerSiNo("¿Tiene cama King? (S/N): ");
 
-                boolean twinBed =
-                        leerSiNo("¿Tiene camas Twin? (S/N): ");
+                boolean twinBed = leerSiNo("¿Tiene camas Twin? (S/N): ");
 
-                yield new Suite(
-                        kingBed,
-                        twinBed,
-                        numeroHabitacion,
-                        capacidad,
-                        precioPorNoche,
-                        hotel.getIdHotel()
-                );
+                yield new Suite(kingBed, twinBed, numeroHabitacion, capacidad, precioPorNoche, hotel);
             }
 
-            default ->
-            {
-                System.out.println(
-                        "Tipo de habitación no válido."
-                );
+            default -> {
+                System.out.println("Tipo de habitación no válido.");
 
                 yield null;
             }
         };
 
-        if (habitacion == null)
-        {
+        if (habitacion == null) {
             return;
         }
 
-        if (controlador.agregarHabitacion(
-                hotel,
-                habitacion
-        )) {
+        if (controlador.agregarHabitacion(hotel, habitacion)) {
 
-            System.out.println(
-                    "Habitación añadida correctamente."
-            );
-        }else{
-            System.out.println("Error al agregar la habitacion");
+            System.out.println("Habitación añadida correctamente.");
+        } else {
+            System.out.println("Error al agregar la habitación");
         }
 
     }
-    private boolean leerSiNo(String mensaje)
-    {
-        while (true)
-        {
-            String respuesta =
-                    entrada.leerTexto(mensaje);
 
-            if (respuesta.equalsIgnoreCase("S"))
-            {
+    private boolean leerSiNo(String mensaje) {
+        while (true) {
+            String respuesta = entrada.leerTexto(mensaje);
+
+            if (respuesta.equalsIgnoreCase("S")) {
                 return true;
             }
 
-            if (respuesta.equalsIgnoreCase("N"))
-            {
+            if (respuesta.equalsIgnoreCase("N")) {
                 return false;
             }
 
-            System.out.println(
-                    "Introduce S para sí o N para no."
-            );
+            System.out.println("Introduce S para sí o N para no.");
         }
     }
 }

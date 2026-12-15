@@ -1,356 +1,182 @@
 package dbsuite.modelo.dao.implementaciones;
 
-import dbsuite.modelo.DobleTerraza;
-import dbsuite.modelo.DobleVistaMar;
-import dbsuite.modelo.Habitacion;
-import dbsuite.modelo.Suite;
+import dbsuite.modelo.*;
 import dbsuite.modelo.dao.interfaces.IHabitacionesDAO;
-import dbsuite.utilidad.Conexion;
+import dbsuite.utilidad.JPAUtil;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
+import java.time.LocalDate;
 import java.util.List;
 
 public class HabitacionesDAO implements IHabitacionesDAO {
 
-    //MÉTODO AUXILIAR
-    private Habitacion crearHabitacion(ResultSet resultado) throws SQLException {
-        Habitacion h;
-
-        int idHabitacion = resultado.getInt("idHabitacion");
-        int numeroHabitacion = resultado.getInt("numeroHabitacion");
-        int capacidad = resultado.getInt("capacidad");
-        double precioPorNoche = resultado.getDouble("precioPorNoche");
-        String tipoHabitacion = resultado.getString("tipoHabitacion");
-        int idHotel = resultado.getInt("idHotel");
-
-        switch (tipoHabitacion) {
-            case "Suite":
-                boolean kingBed = resultado.getBoolean("kingBed");
-                boolean twinBed = resultado.getBoolean("twinBed");
-                h = new Suite(kingBed, twinBed, idHabitacion, numeroHabitacion, capacidad, precioPorNoche, idHotel);
-                break;
-
-            case "DobleTerraza":
-                boolean balcon = resultado.getBoolean("balcon");
-                boolean terraza = resultado.getBoolean("terraza");
-                h = new DobleTerraza(balcon, terraza, idHabitacion, numeroHabitacion, capacidad, precioPorNoche, idHotel);
-                break;
-
-            case "DobleVistaMar":
-                boolean playaGrande = resultado.getBoolean("playaGrande");
-                boolean playaPequena = resultado.getBoolean("playaPequena");
-                h = new DobleVistaMar(playaGrande, playaPequena, idHabitacion, numeroHabitacion, capacidad, precioPorNoche, idHotel);
-                break;
-
-            default:
-                throw new SQLException("Tipo de habitación desconocido: " + tipoHabitacion);
-        }
-        return h;
-
-    }
-
     @Override
     public boolean agregarHabitacion(Habitacion habitacion, int idHotel) {
-        String sql = "INSERT INTO habitaciones (numeroHabitacion, capacidad, precioPorNoche, idHotel, tipoHabitacion, kingBed, twinBed, balcon, terraza, playaGrande, playaPequena) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            EntityTransaction tx = em.getTransaction();
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setInt(1, habitacion.getNumeroHabitacion());
-            sentencia.setInt(2, habitacion.getCapacidad());
-            sentencia.setDouble(3, habitacion.getPrecioPorNoche());
-            sentencia.setInt(4, idHotel);
+            try {
 
-            if (habitacion instanceof Suite) {
-                sentencia.setString(5, "Suite");
-                sentencia.setBoolean(6, ((Suite) habitacion).isKingBed());
-                sentencia.setBoolean(7, ((Suite) habitacion).isTwinBed());
-                sentencia.setNull(8, java.sql.Types.BOOLEAN);
-                sentencia.setNull(9, java.sql.Types.BOOLEAN);
-                sentencia.setNull(10, java.sql.Types.BOOLEAN);
-                sentencia.setNull(11, java.sql.Types.BOOLEAN);
+                tx.begin();
+                Hotel hotel = em.getReference(Hotel.class, idHotel);
 
-            } else if (habitacion instanceof DobleTerraza) {
-                sentencia.setString(5, "DobleTerraza");
-                sentencia.setNull(6, java.sql.Types.BOOLEAN);
-                sentencia.setNull(7, java.sql.Types.BOOLEAN);
-                sentencia.setBoolean(8, ((DobleTerraza) habitacion).isBalcon());
-                sentencia.setBoolean(9, ((DobleTerraza) habitacion).isTerraza());
-                sentencia.setNull(10, java.sql.Types.BOOLEAN);
-                sentencia.setNull(11, java.sql.Types.BOOLEAN);
-            } else if (habitacion instanceof DobleVistaMar) {
-                sentencia.setString(5, "DobleVistaMar");
-                sentencia.setNull(6, java.sql.Types.BOOLEAN);
-                sentencia.setNull(7, java.sql.Types.BOOLEAN);
-                sentencia.setNull(8, java.sql.Types.BOOLEAN);
-                sentencia.setNull(9, java.sql.Types.BOOLEAN);
-                sentencia.setBoolean(10, ((DobleVistaMar) habitacion).isPlayaGrande());
-                sentencia.setBoolean(11, ((DobleVistaMar) habitacion).isPlayaPequena());
+                habitacion.setHotel(hotel);
+                em.persist(habitacion);
+                tx.commit();
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                return false;
             }
-            return sentencia.executeUpdate() > 0;
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
+            return true;
         }
     }
 
     @Override
     public List<Habitacion> obtenerListaHabitaciones() {
-        String sql = "SELECT * FROM habitaciones";
-        List<Habitacion> listaHabitaciones = new ArrayList<>();
-
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    Habitacion h = crearHabitacion(resultado);
-                    listaHabitaciones.add(h);
-
-                }
-            }
-            return listaHabitaciones;
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al obtener las habitaciones", e);
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            return em.createQuery("SELECT h FROM Habitacion h", Habitacion.class).getResultList();
         }
     }
 
     @Override
     public List<Habitacion> obtenerHabitacionesHotel(int idHotel) {
-        String sql = "SELECT * FROM habitaciones WHERE idHotel = ?";
-        List<Habitacion> listaHabitaciones = new ArrayList<>();
+        try (EntityManager em = JPAUtil.getEntityManager()) {
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setInt(1, idHotel);
-
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    Habitacion h = crearHabitacion(resultado);
-                    listaHabitaciones.add(h);
-
-                }
-            }
-            return listaHabitaciones;
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al obtener las habitaciones", e);
+            return em.createQuery("SELECT h FROM Habitacion h WHERE h.hotel.idHotel = :idHotel", Habitacion.class).setParameter("idHotel", idHotel).getResultList();
         }
     }
 
     @Override
     public Habitacion obtenerHabitacionPorId(int idHabitacion) {
-        String sql = "SELECT * FROM habitaciones WHERE idHabitacion = ?";
-
-        Habitacion h = null;
-
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setInt(1, idHabitacion);
-
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                if (resultado.next()) {
-                    h = crearHabitacion(resultado);
-                }
-            }
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al obtener las habitaciones", e);
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            return em.find(Habitacion.class, idHabitacion);
         }
-        return h;
     }
 
     @Override
     public List<Habitacion> obtenerHabitacionesCapacidad(int idHotel, int capacidad) {
-        String sql = "SELECT * FROM habitaciones WHERE idHotel = ? AND capacidad >= ?";
-        List<Habitacion> listaHabitaciones = new ArrayList<>();
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setInt(1, idHotel);
-            sentencia.setInt(2, capacidad);
+        try (EntityManager em = JPAUtil.getEntityManager()) {
 
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    Habitacion h = crearHabitacion(resultado);
-                    listaHabitaciones.add(h);
-
-                }
-            }
-            return listaHabitaciones;
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al obtener las habitaciones", e);
+            return em.createQuery("SELECT h FROM Habitacion h WHERE h.hotel.idHotel = :idHotel AND h.capacidad >= :capacidad", Habitacion.class).setParameter("idHotel", idHotel).setParameter("capacidad", capacidad).getResultList();
         }
     }
 
     @Override
     public List<Habitacion> filtrarHabitacionesPorTipo(int idHotel, String tipoHabitacion) {
-        String sql = "SELECT * FROM habitaciones WHERE idHotel = ? AND tipoHabitacion = ?";
-        List<Habitacion> listaHabitaciones = new ArrayList<>();
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            Class<? extends Habitacion> tipo;
+            switch (tipoHabitacion) {
+                case "Suite":
+                    tipo = Suite.class;
+                    break;
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setInt(1, idHotel);
-            sentencia.setString(2, tipoHabitacion);
+                case "DobleTerraza":
+                    tipo = DobleTerraza.class;
+                    break;
 
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    Habitacion h = crearHabitacion(resultado);
-                    listaHabitaciones.add(h);
+                case "DobleVistaMar":
+                    tipo = DobleVistaMar.class;
+                    break;
 
-                }
+                default:
+                    return List.of();
             }
-            return listaHabitaciones;
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al obtener las habitaciones", e);
+            return em.createQuery("SELECT h FROM Habitacion h " + "WHERE TYPE(h) = :tipo " + "AND h.hotel.idHotel = :idHotel", Habitacion.class).setParameter("tipo", tipo).setParameter("idHotel", idHotel).getResultList();
         }
     }
 
     @Override
     public boolean eliminarHabitacion(int idHabitacion) {
-        String sql = "DELETE FROM habitaciones WHERE idHabitacion = ?";
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            EntityTransaction tx = em.getTransaction();
+            try {
+                tx.begin();
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+                Habitacion existente = em.find(Habitacion.class, idHabitacion);
 
-            sentencia.setInt(1, idHabitacion);
-            return sentencia.executeUpdate() > 0;
+                if (existente == null) {
+                    tx.rollback();
+                    return false;
+                }
+                em.remove(existente);
+                tx.commit();
+                return true;
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                return false;
+            }
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
         }
     }
 
     @Override
-    public List<Habitacion> buscarHabitacionesDisponibles(int idHotel, String fechaEntrada, String fechaSalida) {
-        String sql = """
-                SELECT *
-                FROM habitaciones
-                WHERE idHotel = ?
-                    AND habitaciones.idHabitacion NOT IN (
-                        SELECT detallereservas.idHabitacion
-                        FROM detalleReservas
-                        JOIN reservas ON detallereservas.idReserva = reservas.idReserva
-                        WHERE reservas.estadoReserva <> 'CANCELADA'
-                            AND reservas.fechaEntrada < ?
-                            AND reservas.fechaSalida > ?
-                        );
-                """;
-        List<Habitacion> habitacionesDisponibles = new ArrayList<>();
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setInt(1, idHotel);
-            sentencia.setString(2, fechaSalida);
-            sentencia.setString(3, fechaEntrada);
+    public List<Habitacion> buscarHabitacionesDisponibles(int idHotel, LocalDate fechaEntrada, LocalDate fechaSalida) {
 
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    Habitacion h = crearHabitacion(resultado);
-                    habitacionesDisponibles.add(h);
-                }
-            }
+        try (EntityManager em = JPAUtil.getEntityManager()) {
 
-        } catch (SQLException e) {
-            e.printStackTrace();
+            return em.createQuery("SELECT h FROM Habitacion h WHERE h.hotel.idHotel = :idHotel AND h.idHabitacion NOT IN ( SELECT ho.idHabitacion FROM Reserva r JOIN r.habitaciones ho WHERE r.estado <> :estadoCancelado AND r.fechaEntrada < :fechaSalida AND r.fechaSalida > :fechaEntrada)", Habitacion.class).setParameter("estadoCancelado", EstadoReserva.CANCELADA).setParameter("idHotel", idHotel).setParameter("fechaEntrada", fechaEntrada).setParameter("fechaSalida", fechaSalida).getResultList();
+
         }
-        return habitacionesDisponibles;
     }
 
-    public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(int idHotel, String tipo, String fEntrada, String fSalida) {
-        String sql = """
-                SELECT *
-                FROM habitaciones
-                WHERE idHotel = ?
-                    AND habitaciones.tipoHabitacion = ?
-                    AND habitaciones.idHabitacion NOT IN (
-                        SELECT detallereservas.idHabitacion
-                        FROM detalleReservas
-                        JOIN reservas ON detallereservas.idReserva = reservas.idReserva
-                        WHERE reservas.estadoReserva <> 'CANCELADA'
-                            AND reservas.fechaEntrada < ?
-                            AND reservas.fechaSalida > ?
-                        );""";
+    @Override
+    public List<Habitacion> buscarHabitacionesDisponiblesPorTipo(int idHotel, String tipoHabitacion, LocalDate fechaEntrada, LocalDate fechaSalida) {
 
-        List<Habitacion> habitacionesDisponibles = new ArrayList<>();
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setInt(1, idHotel);
-            sentencia.setString(2, tipo);
-            sentencia.setString(3, fSalida);
-            sentencia.setString(4, fEntrada);
+        Class<? extends Habitacion> tipo;
 
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    Habitacion h = crearHabitacion(resultado);
-                    habitacionesDisponibles.add(h);
-                }
-            }
+        switch (tipoHabitacion) {
+            case "Suite":
+                tipo = Suite.class;
+                break;
 
-        } catch (SQLException e) {
-            e.printStackTrace();
+            case "DobleTerraza":
+                tipo = DobleTerraza.class;
+                break;
+
+            case "DobleVistaMar":
+                tipo = DobleVistaMar.class;
+                break;
+
+            default:
+                return List.of();
         }
-        return habitacionesDisponibles;
+
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+
+            return em.createQuery("""
+                    SELECT h FROM Habitacion h
+                    WHERE h.hotel.idHotel = :idHotel
+                    AND TYPE(h) = :tipo
+                    AND h.idHabitacion NOT IN (
+                        SELECT ho.idHabitacion
+                        FROM Reserva r
+                        JOIN r.habitaciones ho
+                        WHERE r.estado <> :estadoCancelado
+                        AND r.fechaEntrada < :fechaSalida
+                        AND r.fechaSalida > :fechaEntrada
+                    )
+                    """, Habitacion.class).setParameter("idHotel", idHotel).setParameter("tipo", tipo).setParameter("estadoCancelado", EstadoReserva.CANCELADA).setParameter("fechaEntrada", fechaEntrada).setParameter("fechaSalida", fechaSalida).getResultList();
+        }
     }
 
     @Override
     public List<Habitacion> obtenerHabitacionesPorReserva(int idReserva) {
-        String sql = """
-                SELECT *
-                FROM habitaciones
-                JOIN detalleReservas ON habitaciones.idHabitacion = detalleReservas.idHabitacion
-                WHERE detalleReservas.idReserva = ?
-                """;
-        List<Habitacion> habitaciones = new ArrayList<>();
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-
-            sentencia.setInt(1, idReserva);
-
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                while (resultado.next()) {
-                    Habitacion h = crearHabitacion(resultado);
-                    habitaciones.add(h);
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            return em.createQuery("SELECT h FROM Reserva r JOIN r.habitaciones h WHERE r.idReserva = :idReserva", Habitacion.class).setParameter("idReserva", idReserva).getResultList();
         }
-        return habitaciones;
     }
 
     @Override
     public int obtenerCapacidadListaHabitaciones(int idReserva) {
-        String sql = """
-                SELECT
-                    SUM(habitaciones.capacidad)
-                    FROM habitaciones
-                    JOIN detalleReservas ON habitaciones.idHabitacion = detalleReservas.idHabitacion
-                    WHERE
-                        detalleReservas.idReserva = ?
-                """;
-        int capacidadTotal = 0;
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setInt(1, idReserva);
-            try (ResultSet resultado = sentencia.executeQuery()) {
-                if (resultado.next()) {
-                    capacidadTotal = resultado.getInt(1);//si la consulta no diese resultados obtendriamos un 0 igualmente
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            Long capacidadTotal = em.createQuery("SELECT SUM(h.capacidad) FROM Reserva r JOIN r.habitaciones h WHERE r.idReserva = :idReserva", Long.class).setParameter("idReserva", idReserva).getSingleResult();
+            return capacidadTotal == null ? 0 : Math.toIntExact(capacidadTotal);
         }
-        return capacidadTotal;
-
     }
 }

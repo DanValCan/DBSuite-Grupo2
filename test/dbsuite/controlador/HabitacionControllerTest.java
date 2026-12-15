@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -32,9 +33,9 @@ class HabitacionControllerTest {
         assertTrue(hotel.getIdHotel() > 0, "El hotel no ha recibido un ID válido");
 
         // Crear habitaciones temporales.
-        suite = new Suite(true, false, 901, 2, 150.0, hotel.getIdHotel());
-        dobleTerraza = new DobleTerraza(true, true, 902, 2, 100.0, hotel.getIdHotel());
-        dobleVistaMar = new DobleVistaMar(true, false, 903, 3, 120.0, hotel.getIdHotel());
+        suite = new Suite(true, false, 901, 2, BigDecimal.valueOf(150.0), hotel);
+        dobleTerraza = new DobleTerraza(true, true, 902, 2, BigDecimal.valueOf(100.0), hotel);
+        dobleVistaMar = new DobleVistaMar(true, false, 903, 3, BigDecimal.valueOf(120.0), hotel);
     }
 
     @AfterEach
@@ -58,8 +59,7 @@ class HabitacionControllerTest {
 
         List<Habitacion> habitaciones = controlador.listarHabitaciones(hotel);
 
-        assertTrue(habitaciones.stream()
-                .anyMatch(h -> h.getNumeroHabitacion() == 901));
+        assertTrue(habitaciones.stream().anyMatch(h -> h.getNumeroHabitacion() == 901));
     }
 
     @Test
@@ -78,14 +78,9 @@ class HabitacionControllerTest {
     void buscarHabitacionPorId() {
         controlador.agregarHabitacion(hotel, suite);
 
-        Habitacion habitacion = controlador.listarHabitaciones(hotel)
-                .stream()
-                .filter(h -> h.getNumeroHabitacion() == 901)
-                .findFirst()
-                .orElseThrow();
+        Habitacion habitacion = controlador.listarHabitaciones(hotel).stream().filter(h -> h.getNumeroHabitacion() == 901).findFirst().orElseThrow();
 
-        Habitacion resultado = controlador.buscarHabitacionPorId(
-                habitacion.getIdHabitacion());
+        Habitacion resultado = controlador.buscarHabitacionPorId(habitacion.getIdHabitacion());
 
         assertNotNull(resultado);
         assertInstanceOf(Suite.class, resultado);
@@ -102,8 +97,7 @@ class HabitacionControllerTest {
     void eliminarHabitacion() {
         controlador.agregarHabitacion(hotel, suite);
 
-        Habitacion habitacion = controlador.listarHabitaciones(hotel)
-                .getFirst();
+        Habitacion habitacion = controlador.listarHabitaciones(hotel).getFirst();
 
         assertTrue(controlador.eliminarHabitacion(habitacion.getIdHabitacion()));
         assertNull(controlador.buscarHabitacionPorId(habitacion.getIdHabitacion()));
@@ -121,8 +115,7 @@ class HabitacionControllerTest {
         controlador.agregarHabitacion(hotel, suite);
         controlador.agregarHabitacion(hotel, dobleVistaMar);
 
-        List<Habitacion> resultado =
-                controlador.filtrarHabitacionesPorCapacidad(hotel, 3);
+        List<Habitacion> resultado = controlador.filtrarHabitacionesPorCapacidad(hotel, 3);
 
         assertEquals(1, resultado.size());
         assertEquals(903, resultado.getFirst().getNumeroHabitacion());
@@ -135,8 +128,7 @@ class HabitacionControllerTest {
         controlador.agregarHabitacion(hotel, dobleTerraza);
         controlador.agregarHabitacion(hotel, dobleVistaMar);
 
-        List<Habitacion> resultado =
-                controlador.filtrarHabitacionesPorTipo(hotel, Suite.class);
+        List<Habitacion> resultado = controlador.filtrarHabitacionesPorTipo(hotel, Suite.class);
 
         assertEquals(1, resultado.size());
         assertInstanceOf(Suite.class, resultado.getFirst());

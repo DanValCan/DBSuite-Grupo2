@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservasDAO {
-    boolean habitacionOcupada(int idHabitacion, String fechaEntrada, String fechaSalida, Integer idReservaIgnorar);
+    boolean habitacionOcupada(int idHabitacion, LocalDate fechaEntrada, LocalDate fechaSalida, Integer idReservaIgnorar);
 
     Reserva agregarReserva(Reserva reserva, List<Habitacion> habitaciones);
 

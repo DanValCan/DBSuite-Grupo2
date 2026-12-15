@@ -1,80 +1,71 @@
 package dbsuite.modelo;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import jakarta.persistence.*;
 
-public class Hotel
-{
+@Entity
+@Table(name = "hoteles")
+public class Hotel {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idHotel;
+    @Column(name = "nombre", length = 50, nullable = false)
     private String nombre;
+    @Column(name = "ciudad", length = 50, nullable = false)
     private String ciudad;
+    @Column(name = "codigoPostal", length = 20, nullable = false)
     private String codigoPostal;
-    Datos datos;
 
-    public Hotel(String nombre, String ciudad, String codigoPostal)
-    {
+    protected Hotel() {
+    }
+
+    public Hotel(String nombre, String ciudad, String codigoPostal) {
         this.nombre = nombre;
         this.ciudad = ciudad;
         this.codigoPostal = codigoPostal;
-        datos = new Datos();
     }
 
-    public Hotel(int idHotel, String nombre, String ciudad, String codigoPostal)
-    {
+    public Hotel(int idHotel, String nombre, String ciudad, String codigoPostal) {
         this.idHotel = idHotel;
         this.nombre = nombre;
         this.ciudad = ciudad;
         this.codigoPostal = codigoPostal;
-        datos = new Datos();
     }
 
-    public int getIdHotel()
-    {
+    public int getIdHotel() {
         return idHotel;
     }
-    public void setIdHotel(int idHotel)
-    {
+
+    public void setIdHotel(int idHotel) {
         this.idHotel = idHotel;
     }
 
-    public String getNombre()
-    {
+    public String getNombre() {
         return nombre;
     }
-    public void setNombre(String nombre)
-    {
+
+    public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
-    public String getCiudad()
-    {
+    public String getCiudad() {
         return ciudad;
     }
-    public void setCiudad(String ciudad)
-    {
+
+    public void setCiudad(String ciudad) {
         this.ciudad = ciudad;
     }
 
-    public String getCodigoPostal()
-    {
+    public String getCodigoPostal() {
         return codigoPostal;
     }
-    public void setCodigoPostal(String codigoPostal)
-    {
+
+    public void setCodigoPostal(String codigoPostal) {
         this.codigoPostal = codigoPostal;
     }
 
     @Override
-    public String toString()
-    {
-        return "Hotel | ID: %d | %s | Ciudad: %s | CP: %s"
-                .formatted(
-                        idHotel,
-                        nombre,
-                        ciudad,
-                        codigoPostal
-                );
+    public String toString() {
+        return "Hotel | ID: %d | %s | Ciudad: %s | CP: %s".formatted(idHotel, nombre, ciudad, codigoPostal);
     }
 }
